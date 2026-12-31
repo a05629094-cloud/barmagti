@@ -87,10 +87,14 @@ main{padding:20px;min-width:0}.page{display:none}.page.active{display:block}.her
 </section>
 <section class="page" id="page-chapters">
 <div class="qback"><button class="btn" onclick="go('langs')">← الأقسام</button></div>
+<div class="qterms" id="termTabs"></div>
 <div class="qchap">
 <aside class="qside" id="qSide"></aside>
 <div class="qmain" id="qMain"></div>
 </div>
+</section>
+<section class="page" id="page-exam">
+<div id="examHost"></div>
 </section>
 </main></div>
 <div class="toast" id="toast"></div>
@@ -129,8 +133,11 @@ function saveCanvas(){let c=document.getElementById('mainCanvas');let a=document
 window.addEventListener('resize',()=>['mainCanvas','drawerCanvas'].forEach(resizeCanvas));
 renderLessons();renderCerts();runMainCode();runDrawerCode();setTimeout(()=>resizeCanvas('mainCanvas'),80);
 </script>
+<script src="assets/quiz-js.js"></script>
+<script src="assets/quiz-py.js"></script>
 <script src="assets/studio.js"></script>
 <script src="assets/screens.js"></script>
 <script src="assets/board.js"></script>
 <script src="assets/books.js"></script>
+<script src="assets/exams.js"></script>
 </body></html>
