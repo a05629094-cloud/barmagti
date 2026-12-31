@@ -14,7 +14,7 @@ main{padding:20px;min-width:0}.page{display:none}.page.active{display:block}.her
 @media(max-width:950px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.editorgrid{grid-template-columns:1fr}.topmid{display:none}}
 @media(max-width:650px){header{height:auto;flex-wrap:wrap;gap:8px}.layout{display:block}aside{flex-direction:row;overflow:auto;padding:8px}.nav{width:auto;white-space:nowrap;padding:9px}.asidefoot{display:none}main{padding:12px}.grid{grid-template-columns:1fr}.hero{padding:22px;min-height:220px}.hero:after{font-size:100px}.lesson-tools{left:7px}.drawer{left:58px;top:20%;height:65vh}.row{flex-direction:column}.item{align-items:flex-start;flex-direction:column}}
 </style>
-<link rel="stylesheet" href="assets/screens.css">
+<link rel="stylesheet" href="assets/screens.css?v=9">
 <style>.mark{background:transparent!important;overflow:hidden}.mark img{width:100%;height:100%;object-fit:contain;display:block}</style>
 </head>
 <body>
@@ -22,7 +22,7 @@ main{padding:20px;min-width:0}.page{display:none}.page.active{display:block}.her
 <div class="layout">
 <aside>
 <button class="nav active" data-page="home"><i>⌂</i> الرئيسية</button>
-<button class="nav" data-page="langs"><i>☰</i> الشرح</button>
+<button class="nav" data-page="langs"><i>☰</i> الدروس</button>
 <button class="nav" data-page="books"><i>▭</i> الكتب</button>
 <button class="nav" data-page="board"><i>✎</i> السبورة المستقلة</button>
 <button class="nav" data-page="editor"><i>‹/›</i> محرر الأكواد</button>
@@ -72,10 +72,16 @@ main{padding:20px;min-width:0}.page{display:none}.page.active{display:block}.her
 <div id="certPreviewBox" class="card" style="display:none;margin-top:15px"><h3>معاينة وإصدار الشهادة</h3><label>اسم المستلم</label><input class="field" id="recipient" placeholder="اكتب الاسم هنا"><div class="certificate" id="certificatePreview"><div style="font-size:14px;letter-spacing:3px">شهادة</div><h2 id="previewCertTitle">شهادة تقدير</h2><p id="previewOrg">برمجها صح</p><p id="previewCertText"></p><div class="certname" id="previewRecipient">اسم المستلم</div><p style="color:#c5d5e7">التاريخ: <span id="certDate"></span></p></div><div class="toolbar"><button class="btn primary" onclick="printCertificate()">طباعة / حفظ PDF</button><button class="btn" onclick="document.getElementById('certPreviewBox').style.display='none'">إغلاق</button></div></div>
 </section>
 <section class="page" id="page-langs">
-<div class="qwrap" id="qPick">
+<div class="qpick" id="qPick">
+<div class="qp-bar">
+<div class="qp-brand"><img src="ali-logo.png" alt="برمجها صح"><span>برمجها صح</span></div>
+<div class="qp-user"><span class="qp-num">ع</span><span class="qp-id">أستاذ علي</span></div>
+<button class="qp-out" onclick="go('home')" title="خروج">خروج <span class="qp-outi">⏻</span></button>
+</div>
+<div class="qp-body">
 <div id="qShapes"></div>
 <div class="qcards" id="qCards"></div>
-<div class="qhint">اختار القسم اللي هتشرحه</div>
+</div>
 </div>
 <div class="qflow" id="qFlow" hidden>
 <div class="qbar">
@@ -83,6 +89,7 @@ main{padding:20px;min-width:0}.page{display:none}.page.active{display:block}.her
 <div class="qswitch" id="qSwitch"></div>
 <div class="qterms" id="termTabs"></div>
 </div>
+<div class="qband" id="qBand" hidden>قائمة الفصول</div>
 <div class="qchap">
 <aside class="qside" id="qSide"></aside>
 <div class="qmain" id="qMain"></div>
@@ -105,7 +112,7 @@ main{padding:20px;min-width:0}.page{display:none}.page.active{display:block}.her
 let lessons=JSON.parse(localStorage.getItem('ca_lessons')||'[]'),certs=JSON.parse(localStorage.getItem('ca_certs')||'[]'),editingLesson=null,activeCert=null,boardMode='draw';
 function toast(t){let e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2300)}
 function toggleSidebar(){document.body.classList.toggle('sidebar-collapsed');}
-function go(p){if(p==='chapters')p='langs';document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===(p==='lesson-view'?'lessons':p)));document.getElementById('topTitle').textContent=({home:'استوديو تدريس البرمجة',lessons:'إدارة الدروس',langs:'الشرح',board:'السبورة الذكية',editor:'محرر الأكواد',certificates:'إدارة الشهادات','lesson-view':'وضع الشرح'})[p]||'شرح';if(p==='board')resizeCanvas('mainCanvas');if(p==='lesson-view'){resizeCanvas('drawerCanvas')}if(p==='langs'&&window.sharhRenderFlow)window.sharhRenderFlow()}
+function go(p){if(p==='chapters')p='langs';document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===(p==='lesson-view'?'lessons':p)));document.getElementById('topTitle').textContent=({home:'استوديو تدريس البرمجة',lessons:'إدارة الدروس',langs:'الدروس',board:'السبورة الذكية',editor:'محرر الأكواد',certificates:'إدارة الشهادات','lesson-view':'وضع الشرح'})[p]||'شرح';if(p==='board')resizeCanvas('mainCanvas');if(p==='lesson-view'){resizeCanvas('drawerCanvas')}if(p==='langs'&&window.sharhRenderFlow)window.sharhRenderFlow()}
 document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>go(b.dataset.page));
 function persistLessons(){localStorage.setItem('ca_lessons',JSON.stringify(lessons));renderLessons()}
 function renderLessons(){let box=document.getElementById('lessonList');box.innerHTML='';if(!lessons.length){box.innerHTML='<div class="empty">لا توجد دروس بعد. اضغط «إضافة درس» لإنشاء أول درس.</div>';return}lessons.forEach((l,i)=>{let d=document.createElement('div');d.className='item';d.innerHTML=`<div><strong>${escapeHtml(l.name)}</strong><small>${escapeHtml(l.desc||'بدون وصف')}</small></div><div class="itemactions"><button class="smallbtn" onclick="openLesson(${i})">فتح وشرح</button><button class="smallbtn" onclick="editLesson(${i})">تعديل</button><button class="smallbtn" onclick="deleteLesson(${i})">حذف</button></div>`;box.appendChild(d)})}
@@ -139,7 +146,7 @@ renderLessons();renderCerts();runMainCode();runDrawerCode();setTimeout(()=>resiz
 <script src="assets/quiz-py.js"></script>
 <script src="assets/studio.js"></script>
 <script src="assets/lesson-view.js"></script>
-<script src="assets/screens.js"></script>
+<script src="assets/screens.js?v=9"></script>
 <script src="assets/board.js"></script>
 <script src="assets/books.js"></script>
 <script src="assets/exams.js"></script>
