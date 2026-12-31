@@ -482,3 +482,18 @@ main{background:transparent}
 .ex-sub{color:#6b7280}
 .ex-bar{background:#eef0f4}
 .ex-bar span{background:linear-gradient(90deg,#1a195b,#C89B45)}
+/* موبايل: قائمة الفصول تظهر فوق كيرو */
+@media(max-width:650px){
+  #qFlow{display:flex;flex-direction:column;gap:10px}
+  .qside{order:1;max-height:290px;overflow:auto;border-radius:12px}
+  #qMain{order:2}
+  .qside-head{position:sticky;top:0;z-index:2}
+  .qcoursebar{flex-direction:column;align-items:stretch;gap:8px}
+  .qcb-left,.qcb-right{justify-content:space-between}
+  .qchead{flex-direction:column;align-items:stretch;gap:10px}
+  .qchead .btn.primary{width:100%}
+}
+@media(max-width:650px){
+  .qside{display:block!important;flex-direction:column!important;max-height:300px;overflow-y:auto}
+  .qside .qside-item{width:100%;display:flex}
+}
