@@ -26,14 +26,16 @@
 
   /* ---------- 1) شاشة اختيار القسم ---------- */
   var SHAPES = [
-    { c: "sq", s: "width:190px;height:190px;left:-40px;top:-30px" },
-    { c: "sq2", s: "width:150px;height:150px;right:-30px;top:40px" },
-    { c: "tri", s: "width:120px;height:110px;left:60px;bottom:70px" },
-    { c: "tri2", s: "width:130px;height:130px;right:90px;bottom:20px" },
-    { c: "dot", s: "width:70px;height:70px;left:34%;top:18px" },
-    { c: "sq", s: "width:60px;height:60px;right:26%;top:60%;border-radius:18px" },
-    { c: "tri", s: "width:80px;height:70px;left:14%;top:26%" },
-    { c: "sq2", s: "width:110px;height:110px;left:44%;bottom:-40px;border-radius:28px" }
+    { c: "sq", s: "width:150px;height:150px;left:-46px;top:-34px" },
+    { c: "sq2", s: "width:120px;height:120px;right:-38px;top:34px" },
+    { c: "tri", s: "width:96px;height:88px;left:52px;bottom:96px" },
+    { c: "tri2", s: "width:104px;height:104px;right:64px;bottom:60px" },
+    { c: "dot", s: "width:54px;height:54px;left:32%;top:10px" },
+    { c: "sq", s: "width:46px;height:46px;right:24%;top:66%;border-radius:14px" },
+    { c: "tri", s: "width:64px;height:58px;left:11%;top:22%" },
+    { c: "sq2", s: "width:88px;height:88px;left:42%;bottom:-34px;border-radius:26px" },
+    { c: "sq", s: "width:70px;height:70px;right:6%;bottom:16%" },
+    { c: "dot", s: "width:40px;height:40px;left:22%;bottom:8%" }
   ];
 
   function codeWin(lines) { return '<div class="bar"><i></i><i></i><i></i></div><pre>' + esc(lines) + "</pre>"; }
@@ -53,6 +55,7 @@
         '<div class="qc-name">' + esc(c.title) + "</div>" +
         '<div class="qc-win a">' + codeWin(code) + "</div>" +
         '<div class="qc-win b">' + codeWin(code2) + "</div>" +
+        '<img class="qc-av" src="vio-avatar.png" alt="">' +
         "</button>";
     }).join("");
   };
@@ -69,9 +72,11 @@
 
   /* ---------- شاشة واحدة: اختيار القسم + الفصول والدروس ---------- */
   window.sharhRenderFlow = function () {
-    var pick = document.getElementById("qPick"), flow = document.getElementById("qFlow");
+    var pick = document.getElementById("qPick"), flow = document.getElementById("qFlow"), band = document.getElementById("qBand");
     if (!pick || !flow) return;
-    if (!state.chosen) { pick.hidden = false; flow.hidden = true; window.sharhRenderLangs(); return; }
+    if (band) band.hidden = !state.chosen;
+    if (!state.chosen) { pick.hidden = false; flow.hidden = true; document.body.classList.add("qpickmode"); window.sharhRenderLangs(); return; }
+    document.body.classList.remove("qpickmode");
     pick.hidden = true; flow.hidden = false;
     var sw = document.getElementById("qSwitch");
     if (sw) {
@@ -139,8 +144,9 @@
         var isRev = /^مراجعة/.test(l.title || "");
         return '<div class="qside-item' + (active ? " active" : "") + (isRev ? " rev-ch" : "") + '" onclick="sharhPickChapter(\'' + l.id + '\')">' +
           (done ? '<span class="qs-badge">CLEAR</span>' : "") +
+          (active ? '<span class="qs-chev">◀</span>' : locked ? '<span class="qs-lock">🔒</span>' : '<span class="qs-lock" style="opacity:0">🔒</span>') +
           '<span class="qs-title">' + esc(l.title) + "</span>" +
-          (active ? '<span class="qs-chev">◀</span>' : locked ? '<span class="qs-lock">🔒</span>' : "") + "</div>";
+          '<span class="qs-num">' + (i + 1) + "</span></div>";
       }).join("");
 
     var cur = null, curIdx = 0;
