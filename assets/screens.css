@@ -584,3 +584,83 @@ main{background:transparent}
   .qchap .qside-item{width:100%!important;display:flex!important}
   .qchap .qchead2,.qchap .qrow,.qchap .qcoursebar{width:100%!important;max-width:100%!important}
 }
+/* ===== شاشة اختيار القسم على شكل كيرو ===== */
+.qpick{background:#fff;position:relative;border-radius:0;padding:0;overflow:hidden;min-height:calc(100vh - 150px)}
+.qpick .qp-bar{display:flex;direction:ltr;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid #eef0f4;background:#fff;position:relative;z-index:3}
+.qpick .qp-brand{display:flex;align-items:center;gap:9px}
+.qpick .qp-brand img{width:42px;height:42px;border-radius:11px;object-fit:contain;background:#fff}
+.qpick .qp-brand span{font-weight:800;color:#1a195b;font-size:19px;direction:rtl;font-family:Tahoma,Arial,sans-serif}
+.qpick .qp-user{display:flex;align-items:center;gap:10px;flex:1;justify-content:center}
+.qpick .qp-num{width:42px;height:42px;border-radius:50%;background:#2f6fd0;color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;font-family:Tahoma,Arial,sans-serif}
+.qpick .qp-id{font-weight:800;color:#26303f;font-size:17px;direction:rtl;font-family:Tahoma,Arial,sans-serif}
+.qpick .qp-out{direction:rtl;display:flex;align-items:center;gap:8px;background:none;border:0;color:#1a195b;font-weight:800;font-size:14px;font-family:Tahoma,Arial,sans-serif}
+.qpick .qp-outi{font-size:15px}
+.qpick .qp-body{position:relative;background:#fbfcfe;min-height:560px;padding:40px 18px 70px;display:flex;justify-content:center;align-items:flex-start;overflow:hidden}
+.qpick #qShapes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.qpick #qShapes .qshape{opacity:1}
+.qpick .qshape.sq{background:#eaf1fb}
+.qpick .qshape.sq2{background:#eef2fc}
+.qpick .qshape.tri{background:#e9f5ec}
+.qpick .qshape.tri2{background:#f0ecfb}
+.qpick .qshape.dot{background:#e8f1fe}
+.qpick .qcards{display:flex;gap:26px;position:relative;z-index:2;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.qpick .qcard{width:252px;height:344px;border-radius:18px;border:0;position:relative;overflow:hidden;padding:0;box-shadow:0 10px 26px rgba(20,31,61,.20);transition:transform .15s,box-shadow .15s}
+.qpick .qcard:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(20,31,61,.26)}
+.qpick .qcard.js{background:linear-gradient(165deg,#3b31a6,#1a195b 72%)}
+.qpick .qcard.py{background:linear-gradient(165deg,#1389a0,#0a4a60 72%)}
+.qpick .qc-name{position:absolute;top:20px;left:0;right:0;text-align:center;color:#fff;font-weight:800;font-size:22px;letter-spacing:.3px;font-family:Tahoma,Arial,sans-serif}
+.qpick .qc-win{position:absolute;background:#0b1a2e;border-radius:8px;box-shadow:0 6px 16px rgba(0,0,0,.35);overflow:hidden;direction:ltr}
+.qpick .qc-win.a{left:14px;top:108px;width:150px;height:78px}
+.qpick .qc-win.b{left:14px;top:158px;width:176px;height:104px}
+.qpick .qc-win .bar{height:12px;display:flex;align-items:center;gap:3px;padding:0 5px;background:#122740}
+.qpick .qc-win .bar i{width:4px;height:4px;border-radius:50%;background:#4f7fa8;display:block}
+.qpick .qc-win pre{margin:0;padding:5px 7px;color:#cfe6ff;font:7.5px/1.5 Consolas,monospace;white-space:pre;text-align:left}
+.qpick .qc-av{position:absolute;right:2px;bottom:18px;width:104px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+@media(max-width:700px){
+ .qpick .qp-body{padding:26px 12px 50px;min-height:auto}
+ .qpick .qcards{gap:16px}
+ .qpick .qcard{width:160px;height:230px}
+ .qpick .qc-name{font-size:16px;top:12px}
+ .qpick .qc-win.a{left:8px;top:64px;width:104px;height:54px}
+ .qpick .qc-win.b{left:8px;top:100px;width:120px;height:70px}
+ .qpick .qc-win pre{font-size:5.6px}
+ .qpick .qc-av{width:66px;bottom:8px}
+ .qpick .qp-brand span{font-size:16px}
+ .qpick .qp-id{font-size:14px}
+}
+.qpick #qShapes .qshape{position:absolute;display:block}
+body.qpickmode header,body.qpickmode aside{display:none!important}
+body.qpickmode .layout{grid-template-columns:1fr!important;min-height:100vh}
+body.qpickmode main{padding:0!important}
+.qpick .qc-av{right:4px!important;bottom:10px!important;width:112px!important;z-index:3}
+.qpick .qc-win{z-index:2}
+body.qpickmode{background:#fff!important}
+body.qpickmode .layout{background:#fff!important}
+.qpick{min-height:100vh!important}
+.qpick .qp-body{min-height:calc(100vh - 70px)!important;background:#fdfdff}
+.qpick #qShapes .qshape{border-radius:44px;opacity:.75;filter:blur(.2px)}
+.qpick #qShapes .qshape.tri,.qpick #qShapes .qshape.tri2{border-radius:0}
+/* الباند الغامق «قائمة الفصول» بعرض الشاشة زي كيرو */
+.qband{background:#1a195b;color:#fff;font-weight:800;font-size:15.5px;padding:13px 20px;border-radius:10px 10px 0 0;text-align:right;letter-spacing:.2px}
+.qflow .qchap .qside-head{display:none!important}
+.qflow .qchap .qside{border-radius:0 0 12px 12px!important;border-top:0!important}
+.qside-item{min-height:52px;padding:12px 12px!important;gap:9px}
+.qside-item .qs-num{font-weight:800;font-size:17px;color:#3a3f4d;min-width:26px;text-align:center;order:3}
+.qside-item.active .qs-num{color:#fff}
+.qside-item .qs-title{order:2;flex:1;font-size:14px;font-weight:700;color:#2b3345;line-height:1.45}
+.qside-item .qs-chev{order:1;color:#fff;font-size:13px;margin-inline-end:2px}
+.qside-item .qs-lock{order:1;font-size:14px;filter:grayscale(1) opacity(.7)}
+.qside-item .qs-badge{order:0;margin:0;background:#2f6fd0;color:#fff;font-size:9px;padding:2px 6px;border-radius:4px;align-self:flex-start}
+.qside-item.active{background:#1a195b!important;color:#fff!important}
+/* ترتيب صف القائمة: رقم يمين، عنوان، قفل/سهم شمال، CLEAR أقصى الشمال */
+.qside-item .qs-num{order:1!important;margin-inline-start:0!important}
+.qside-item .qs-title{order:2!important}
+.qside-item .qs-chev,.qside-item .qs-lock{order:3!important}
+.qside-item .qs-badge{order:4!important;margin-inline-start:2px!important}
+/* على التابلت: عمودين زي كيرو (قائمة يمين + محتوى) */
+@media(min-width:561px) and (max-width:900px){
+  .qchap{display:flex!important;flex-direction:row!important;align-items:flex-start!important;gap:10px!important;padding:10px!important}
+  .qchap .qside{flex:0 0 222px!important;width:222px!important;max-width:222px!important;max-height:none!important;overflow:visible!important;order:1!important}
+  .qchap .qmain{flex:1 1 auto!important;width:auto!important;max-width:none!important;min-width:0!important;order:2!important}
+  .qchap .qside-item{width:100%!important;display:flex!important}
+}
