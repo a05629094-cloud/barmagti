@@ -160,7 +160,7 @@
     var chapDone = isDone(l.id);
     var chapLocked = curIdx > 0 && !isDone(tLessons[curIdx - 1].lesson.id) && !chapDone;
     var dros = (l.dros || []).map(function (d, i) {
-      var cls = chapLocked ? "locked" : chapDone ? "done" : "open";
+      var cls = chapLocked ? "locked" : chapDone ? "done" : (i === 0 ? "open" : "locked");
       return '<div class="qrow ' + cls + '" onclick="sharhOpenLesson(\'' + l.id + '\')">' +
         '<span class="qnum">' + (i + 1) + "</span>" +
         '<span class="qt">' + esc(d) + '</span><span class="qcheck">' + (chapDone ? "✓" : "") + "</span></div>";
