@@ -395,3 +395,81 @@ body.sidebar-collapsed main{grid-column:1/-1}
 #page-langs .qsw.active{background:#1a195b;color:#fff}
 #page-langs .qterm{background:#fff;color:#2a2f3a;border:1px solid #dfe3ea}
 #page-langs .qterm.active{background:#C89B45;color:#fff}
+/* صفحة الدرس: خلفية فاتحة زي كيرو */
+#page-lesson-view{background:#f2f4f8}
+#page-lesson-view .lessonhead{background:#fff;border:1px solid #e2e6ee;border-radius:14px;padding:12px 16px;margin-bottom:12px}
+#page-lesson-view .lessonhead h2,#page-lesson-view .lessonhead .muted{color:#2a2f3a}
+#page-lesson-view .toolbar .btn{background:#fff;color:#1a195b;border:1px solid #dfe3ea}
+#page-lesson-view .toolbar .btn.primary{background:#1a195b;color:#fff;border-color:#1a195b}
+.ls-card{background:#fff;border:1px solid #dfe3ea;box-shadow:0 3px 10px rgba(20,31,61,.07)}
+.ls-crumb{color:#6b7280}
+.ls-steps span{background:#eef0f4;color:#5a6376}
+.ls-steps span.on{background:#1a195b;color:#fff}
+
+/* ============================================================
+   ثيم كيرو الفاتح — يغطي كل الشاشات (برمجها صح بهويتنا)
+   ============================================================ */
+:root{
+  --bg:#f2f4f8; --panel:#ffffff; --panel2:#ffffff; --line:#dfe3ea;
+  --blue:#1a195b; --orange:#C89B45; --txt:#2a2f3a; --muted:#6b7280;
+}
+body{background:#f2f4f8;color:#2a2f3a}
+header{background:#fff;border-bottom:1px solid #e6e9ef}
+.brand{color:#1a195b}
+.brand small{color:#6b7280}
+.topmid{background:#f6f8fc;border:1px solid #e2e6ee;color:#2a2f3a}
+.topbtn,.btn{background:#fff;border:1px solid #dfe3ea;color:#1a195b;border-radius:10px;font-weight:600}
+.topbtn:hover,.btn:hover{border-color:#1a195b}
+.btn.primary,.primary{background:#1a195b;color:#fff;border:0}
+.btn.blue,.blue{background:#2f6fd0;color:#fff;border:0}
+aside{background:#fff;border-left:1px solid #e6e9ef}
+.nav{color:#3a3f4d}
+.nav i{color:#1a195b}
+.nav.active{background:#eef1f8;border-color:#dfe3ea;color:#1a195b;box-shadow:inset -3px 0 #C89B45}
+.asidefoot{background:#f7f9fc;border:1px solid #e2e6ee;color:#6b7280}
+main{background:transparent}
+.page{color:#2a2f3a}
+.hero{background:#fff;border:1px solid #e2e6ee;box-shadow:0 3px 12px rgba(20,31,61,.06)}
+.hero:after{color:rgba(26,25,91,.06)}
+.hero h1,.hero h1 em{color:#1a195b}
+.hero p{color:#5a6376}
+.eyebrow{background:#C89B45;color:#fff}
+.card{background:#fff;border:1px solid #e2e6ee;color:#2a2f3a;box-shadow:0 3px 12px rgba(20,31,61,.06)}
+.card h3{color:#1a195b}
+.card p,.muted{color:#6b7280}
+.bigicon{color:#1a195b}
+.item{background:#fff;border:1px solid #e2e6ee;color:#2a2f3a}
+.item small{color:#6b7280}
+.smallbtn{background:#fff;border:1px solid #dfe3ea;color:#1a195b}
+.field{background:#fff;border:1px solid #dfe3ea;color:#2a2f3a}
+.field:focus{border-color:#1a195b}
+.lessoncontent{background:#fff;border:1px solid #e2e6ee;color:#2a2f3a}
+.lessoncontent h1,.lessoncontent h2{color:#1a195b}
+.drawer{background:#fff;border:1px solid #dfe3ea}
+.drawerhead{background:#f6f8fc;border-bottom:1px solid #e6e9ef;color:#1a195b}
+.certificate{background:#fff;border:5px double #C89B45;color:#2a2f3a}
+.certificate h2{color:#1a195b}
+.certificate .certname{color:#1a195b;border-bottom:1px solid #dfe3ea}
+.empty{border:1px dashed #dfe3ea;color:#6b7280}
+.boardtools button{background:#fff;border:1px solid #dfe3ea;color:#1a195b}
+.floattool{background:#fff;border:1px solid #dfe3ea;color:#1a195b;box-shadow:0 4px 14px rgba(20,31,61,.12)}
+.toast{background:#fff;border:1px solid #1a195b;color:#2a2f3a;box-shadow:0 8px 24px rgba(20,31,61,.15)}
+.sectionhead h2{color:#1a195b}
+/* الاختبارات */
+#page-exam{background:#f2f4f8}
+.ex-wrap,.ex-card{background:#fff;border:1px solid #e2e6ee;color:#2a2f3a;box-shadow:0 3px 12px rgba(20,31,61,.06)}
+.ex-title,.ex-q{color:#1a195b}
+.ex-sub,.ex-lab{color:#6b7280}
+.ex-opt{background:#fff;border:1px solid #dfe3ea;color:#2a2f3a;border-radius:12px}
+.ex-opt:hover{border-color:#1a195b;background:#f7f9fc}
+.ex-opt.sel,.ex-opt.on{border-color:#1a195b;background:#eef1f8}
+.ex-input{background:#fff;border:1px solid #dfe3ea;color:#2a2f3a}
+.ex-code{background:#0d1730;color:#d7e6ff;border-radius:10px}
+.ex-result{background:#fff;border:1px solid #e2e6ee;color:#2a2f3a}
+.ex-rev{background:#f7f9fc;border:1px solid #e6e9ef}
+.ex-rev-q{color:#1a195b}
+.ex-score{color:#1a195b}
+.ex-pct{color:#6b7280}
+.ex-target{color:#6b7280}
+/* الكتب والشهادات */
+#page-books,#page-certificates,#page-board,#page-editor,#page-home{background:transparent}
