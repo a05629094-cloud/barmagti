@@ -25,6 +25,7 @@ main{padding:20px;min-width:0}.page{display:none}.page.active{display:block}.her
 <button class="nav" data-page="lessons"><i>▤</i> إدارة الدروس</button>
 <button class="nav" data-page="langs"><i>◧</i> اختيار القسم</button>
 <button class="nav" data-page="chapters"><i>☰</i> الفصول والدروس</button>
+<button class="nav" data-page="books"><i>▭</i> الكتب</button>
 <button class="nav" data-page="board"><i>✎</i> السبورة المستقلة</button>
 <button class="nav" data-page="editor"><i>‹/›</i> محرر الأكواد</button>
 <button class="nav" data-page="certificates"><i>✦</i> إدارة الشهادات</button>
@@ -35,19 +36,19 @@ main{padding:20px;min-width:0}.page{display:none}.page.active{display:block}.her
 <div class="hero"><div class="content"><span class="eyebrow">لوحة الأستاذ</span><h1>استوديو <em>تدريس البرمجة</em></h1><p>جهّز دروسك، اشرح بطريقتك، واستخدم أدواتك في مساحة واحدة.</p><button class="btn primary" onclick="go('lessons')">＋ إدارة الدروس</button></div></div>
 <div class="sectionhead"><h2>مساحة عملك</h2><span class="muted">أدوات مستقلة ومنظمة</span></div>
 <div class="grid">
-<div class="card"><div class="bigicon">▤</div><h3>إدارة الدروس</h3><p>أضف دروسك بنفسك، اكتب الشرح، ورتّب محتوى المنهج.</p><button class="btn" onclick="go('lessons')">فتح إدارة الدروس ←</button></div>
+<div class="card"><div class="bigicon">▤</div><h3>إدارة الدروس</h3><p>الدروس جاهزة ومرتبة بوحداتها، افتح أي درس واشرحه على طول.</p><button class="btn" onclick="go('lessons')">فتح إدارة الدروس ←</button></div>
 <div class="card"><div class="bigicon">◧</div><h3>شاشة الشرح</h3><p>اختار JavaScript أو Python، وبعدها الفصول والدروس بترتيبها.</p><button class="btn" onclick="go('langs')">فتح شاشة الشرح ←</button></div>
+<div class="card"><div class="bigicon">▭</div><h3>الكتب</h3><p>كتاب JavaScript وكتاب Python — شرح كامل تقراه أو تطبعه PDF.</p><button class="btn" onclick="go('books')">فتح الكتب ←</button></div>
 <div class="card"><div class="bigicon">✎</div><h3>السبورة الذكية</h3><p>صفحة مستقلة للرسم والكتابة والتوضيح أثناء الشرح.</p><button class="btn" onclick="go('board')">فتح السبورة ←</button></div>
 <div class="card"><div class="bigicon">‹/›</div><h3>محرر الأكواد</h3><p>اكتب HTML وشغّله واعرض النتيجة مباشرة.</p><button class="btn" onclick="go('editor')">فتح المحرر ←</button></div>
 <div class="card"><div class="bigicon">✦</div><h3>الشهادات</h3><p>صمّم شهاداتك وأضفها بنفسك واطبعها أو امنحها لمن تختاره.</p><button class="btn" onclick="go('certificates')">إدارة الشهادات ←</button></div>
 </div>
 </section>
 <section class="page" id="page-lessons">
-<div class="sectionhead"><h2>إدارة الدروس</h2><button class="btn primary" onclick="newLesson()">＋ إضافة درس</button></div>
-<p class="muted">أنت من ينشئ الدروس ويكتب محتواها ويحدد ترتيبها. لا توجد حسابات أو بوابة للطلاب.</p>
+<div class="sectionhead"><h2>إدارة الدروس</h2><span class="muted">الدروس جاهزة ومرتبة</span></div>
+<p class="muted">الدروس جاهزة ومرتبة بوحداتها، تفتح الدرس وتشرحه من هنا.</p>
 <div id="lessonList" class="list"></div>
-<div id="lessonForm" class="card formbox" style="display:none;margin-top:15px">
-<h3 id="lessonFormTitle">إضافة درس جديد</h3><label>عنوان الدرس</label><input class="field" id="lessonName" placeholder="مثال: مقدمة في HTML"><label>وصف مختصر</label><input class="field" id="lessonDesc" placeholder="ماذا ستشرح في هذا الدرس؟"><label>محتوى الشرح (يمكنك استخدام تنسيق HTML)</label><textarea class="field" id="lessonBody" rows="9" placeholder="<h2>عنوان الفكرة</h2><p>اكتب شرحك هنا...</p>"></textarea><div class="toolbar"><button class="btn primary" onclick="saveLesson()">حفظ الدرس</button><button class="btn" onclick="cancelLesson()">إلغاء</button></div></div>
+
 </section>
 <section class="page" id="page-lesson-view">
 <div class="lessonhead"><div><div class="muted">وضع الشرح</div><h2 id="viewTitle" style="margin:5px 0">عنوان الدرس</h2></div><button class="btn" onclick="go('chapters')">← العودة للفصل</button></div>
@@ -58,7 +59,7 @@ main{padding:20px;min-width:0}.page{display:none}.page.active{display:block}.her
 <div class="drawer" id="boardDrawer"><div class="drawerhead"><b>السبورة داخل الدرس</b><button class="smallbtn" onclick="toggleDrawer('boardDrawer')">✕</button></div><div class="drawerbody"><div class="boardtools"><button onclick="boardMode='draw'">✎ قلم</button><button onclick="boardMode='erase'">⌫ ممحاة</button><button onclick="clearCanvas('drawerCanvas')">مسح</button><input type="color" id="drawerColor" value="#0879d1"></div><div class="boardwrap" style="height:330px"><canvas id="drawerCanvas"></canvas></div></div></div>
 </section>
 <section class="page" id="page-board">
-<div class="sectionhead"><h2>السبورة الذكية</h2><span class="muted">صفحة مستقلة</span></div><div class="card"><div class="boardtools"><button onclick="boardMode='draw'">✎ قلم</button><button onclick="boardMode='erase'">⌫ ممحاة</button><label>لون القلم</label><input type="color" id="mainColor" value="#0879d1"><button onclick="clearCanvas('mainCanvas')">مسح السبورة</button><button onclick="saveCanvas()">حفظ صورة السبورة</button></div><div class="boardwrap"><canvas id="mainCanvas"></canvas></div></div>
+<div id="boardHost"></div>
 </section>
 <section class="page" id="page-editor">
 <div class="sectionhead"><h2>محرر الأكواد</h2><span class="muted">صفحة مستقلة للتجربة والتطبيق</span></div><div class="card"><div class="toolbar"><button class="btn blue" onclick="runMainCode()">▶ تشغيل الكود</button><button class="btn" onclick="document.getElementById('mainCode').value='';runMainCode()">مسح</button><button class="btn" onclick="copyMainCode()">نسخ</button></div><div class="editorgrid"><textarea class="code" id="mainCode"><!DOCTYPE html>
@@ -79,6 +80,10 @@ main{padding:20px;min-width:0}.page{display:none}.page.active{display:block}.her
 <div class="qcards" id="qCards"></div>
 <div class="qhint">اختار القسم اللي هتشرحه</div>
 </div>
+</section>
+<section class="page" id="page-books">
+<div class="sectionhead"><h2>الكتب</h2><span class="muted">شرح كامل — للقراءة والطباعة</span></div>
+<div id="booksHost"></div>
 </section>
 <section class="page" id="page-chapters">
 <div class="qback"><button class="btn" onclick="go('langs')">← الأقسام</button></div>
@@ -126,4 +131,6 @@ renderLessons();renderCerts();runMainCode();runDrawerCode();setTimeout(()=>resiz
 </script>
 <script src="assets/studio.js"></script>
 <script src="assets/screens.js"></script>
+<script src="assets/board.js"></script>
+<script src="assets/books.js"></script>
 </body></html>

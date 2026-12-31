@@ -1,6 +1,6 @@
 /* شرح — service worker (الشبكة الأول، والكاش لو مفيش نت) */
-const CACHE = 'sharh-v4';
-const ASSETS = ['./', './index.html', './assets/lessons.js', './assets/lessons-python.js', './assets/studio.js', './assets/screens.css', './assets/screens.js', './ali-logo.png', './icon-128.png', './icon-192.png', './icon-512.png', './manifest.webmanifest'];
+const CACHE = 'sharh-v6';
+const ASSETS = ['./', './index.html', './assets/lessons.js', './assets/lessons-python.js', './assets/studio.js', './assets/screens.css', './assets/screens.js', './assets/board.js', './assets/books.js', './ali-logo.png', './icon-128.png', './icon-192.png', './icon-512.png', './manifest.webmanifest'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
