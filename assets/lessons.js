@@ -1,4 +1,4 @@
-/* برمجتي — منهج الدروس (JavaScript) */
+/* شرح — منهج الدروس (JavaScript) */
 window.UNITS = [
   {
     id: "u1",
