@@ -138,7 +138,7 @@
   function isCodeType(t) { return t === "predict" || t === "fill" || t === "fix" || t === "write"; }
 
   /* اختيار الأسئلة: يخلط الأنواع عشان كل امتحان فيه كود مش اختيار بس */
-  function pickFor(lessons, seedBase, want) {
+  function pickFor(lessons, seedBase, want, hard) {
     var pool = [];
     lessons.forEach(function (l) {
       (BANK[l.id] || []).forEach(function (raw, qi) {
@@ -154,11 +154,12 @@
         if (pred(c)) { c.used = true; chosen.push(c); got++; }
       }
     }
-    take(function (c) { return c.t === "write"; }, 2);
-    take(function (c) { return c.t === "fix"; }, 2);
-    take(function (c) { return c.t === "fill"; }, 2);
-    take(function (c) { return c.t === "predict"; }, 2);
-    take(function (c) { return c.t === "pickcode"; }, 1);
+    var lim = hard ? { write: 4, fix: 4, fill: 4, predict: 3, pickcode: 2 } : { write: 2, fix: 2, fill: 2, predict: 2, pickcode: 1 };
+    take(function (c) { return c.t === "write"; }, lim.write);
+    take(function (c) { return c.t === "fix"; }, lim.fix);
+    take(function (c) { return c.t === "fill"; }, lim.fill);
+    take(function (c) { return c.t === "predict"; }, lim.predict);
+    take(function (c) { return c.t === "pickcode"; }, lim.pickcode);
     take(function (c) { return c.t === "mcq"; }, want);
     var order = shuffleOrder(chosen.length, seedBase);
     return order.map(function (oi, k) {
@@ -170,7 +171,8 @@
   function questionsFor(def) {
     var seedBase = 0;
     def.id.split("").forEach(function (ch) { seedBase = (seedBase * 31 + ch.charCodeAt(0)) % 99991; });
-    return pickFor(def.lessons, seedBase, def.kind === "quiz" ? 8 : 10);
+    var want = def.kind === "quiz" ? 8 : def.kind === "mid" ? 14 : 20;
+    return pickFor(def.lessons, seedBase, want, def.kind !== "quiz");
   }
 
   /* تقدير النتيجة: PERFECT / CLEAR / RETRY زي كيرو */
@@ -181,8 +183,8 @@
       return "RETRY";
     }
     var pct = total ? score / total : 0;
-    if (pct >= 0.9) return "PERFECT";
-    if (pct >= 0.7) return "CLEAR";
+    if (pct >= 0.95) return "PERFECT";
+    if (pct >= 0.75) return "CLEAR";
     return "RETRY";
   }
   function diamonds(score, total) {
