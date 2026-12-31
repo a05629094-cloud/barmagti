@@ -137,11 +137,10 @@
         var active = l.id === state.lessonId;
         var locked = i > 0 && !isDone(tLessons[i - 1].lesson.id) && !done;
         var isRev = /^مراجعة/.test(l.title || "");
-        return '<div class="qside-item' + (active ? " active" : "") + (isRev ? " rev-ch" : "") + (locked ? " lk" : "") + '" onclick="sharhPickChapter(\'' + l.id + '\')">' +
-          '<span class="qs-lock">' + (locked ? "🔒" : "") + "</span>" +
-          '<span class="qs-title">' + esc(l.title) + "</span>" +
+        return '<div class="qside-item' + (active ? " active" : "") + (isRev ? " rev-ch" : "") + '" onclick="sharhPickChapter(\'' + l.id + '\')">' +
           (done ? '<span class="qs-badge">CLEAR</span>' : "") +
-          '<span class="qs-num">' + (l.ch || (i + 1)) + "</span></div>";
+          '<span class="qs-title">' + esc(l.title) + "</span>" +
+          (active ? '<span class="qs-chev">◀</span>' : locked ? '<span class="qs-lock">🔒</span>' : "") + "</div>";
       }).join("");
 
     var cur = null, curIdx = 0;
@@ -150,12 +149,11 @@
 
     var chDm = "";
     for (var dmi = 0; dmi < 5; dmi++) chDm += '<span class="chdm' + (chapDone ? " on" : "") + '">◆</span>';
-    var crumb = '<div class="qcrumb">الصفحة الرئيسية › الفصل ' + (l.ch || curIdx + 1) + " › " + esc(l.title) + "</div>";
-    var head = crumb + '<div class="qchead">' +
-      '<div class="qch-body"><div class="qch-dm">' + chDm + "</div>" +
-      '<h2>الفصل ' + (l.ch || curIdx + 1) + " — " + esc(l.title) + "</h2>" +
-      '<small>دعنا نتعلم ' + esc(l.title) + " · " + esc(c.title) + "</small></div>" +
-      '<button class="btn primary" onclick="sharhOpenLesson(\'' + l.id + '\')">افتح الدرس ←</button></div>';
+    var head = '<div class="qchead qchead2">' +
+      '<div class="qch-band"><span class="qch-dm">' + chDm + "</span>" +
+      '<span class="qch-t">الفصل ' + (l.ch || curIdx + 1) + " " + esc(l.title) + "</span></div>" +
+      '<div class="qch-desc"><div class="qch-txt">دعنا نتعلم ' + esc(l.title) + " في " + esc(c.title) + ".</div>" +
+      '<img class="qch-av" src="vio-avatar.png" alt=""></div></div>';
 
     var chapDone = isDone(l.id);
     var chapLocked = curIdx > 0 && !isDone(tLessons[curIdx - 1].lesson.id) && !chapDone;
@@ -189,7 +187,7 @@
       '<button class="btn" onclick="sharhFreeEditor(\'' + (isPy(c) ? "python" : "javascript") + '\')">افتح المحرر الحر</button>' +
       "</div></div>";
 
-    main.innerHTML = bar + head + (dros || '<div class="qempty">الفصل ده شرح بس.</div>') + reviewRow + examRows;
+    main.innerHTML = head + (dros || '<div class="qempty">الفصل ده شرح بس.</div>') + reviewRow + examRows;
   };
 
   /* ---------- المحرر الحر ---------- */
