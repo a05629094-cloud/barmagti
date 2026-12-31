@@ -347,3 +347,51 @@ body.sidebar-collapsed main{grid-column:1/-1}
 .freestate{color:#8fa6c2;font-size:13px}
 .freeout{background:#0a1226;color:#9fe6b4;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px;
   min-height:70px;max-height:220px;overflow:auto;font-family:ui-monospace,Menlo,monospace;font-size:13px;direction:ltr;text-align:left;white-space:pre-wrap;margin:0}
+
+/* ===== مطابقة شكل كيرو: صفحة الفصل بخلفية فاتحة ===== */
+#page-langs{background:#f2f4f8;min-height:100vh}
+#page-langs .wrap,#page-langs .pagewrap{padding-top:10px}
+#page-langs h1,#page-langs h2,#page-langs p,#page-langs small{color:#2a2f3a}
+.qcoursebar{background:#fff;border:1px solid #e2e6ee;border-radius:14px;box-shadow:0 2px 8px rgba(20,31,61,.06)}
+.qcb-lab{color:#2a2f3a}.qcb-num{color:#5a6376}.qcb-dm{color:#c9ced8}
+.qcb-dm .cdm.on{color:#C89B45}
+/* كارت الفصل */
+.qchead{background:#fff;color:#2a2f3a;border:1px solid #dfe3ea;border-radius:14px;box-shadow:0 3px 10px rgba(20,31,61,.08);
+  display:flex;align-items:center;gap:14px;padding:16px 18px;flex-wrap:wrap}
+.qchead h2{color:#1a195b;font-size:18px}
+.qchead small{color:#6b7280}
+.qch-dm{letter-spacing:2px;font-size:16px;color:#cfd5e0;order:2}
+.qch-dm .chdm.on{color:#4aa3f0}
+.qch-body{flex:1;order:1;text-align:right}
+/* صفوف الدروس */
+.qrow{background:#fff;border:1px solid #dfe3ea;border-radius:12px;box-shadow:0 2px 8px rgba(20,31,61,.07)}
+.qrow .qnum{background:#eef0f4;color:#3a3f4d;border-radius:6px;font-size:16px}
+.qrow .qt{color:#2a2f3a}
+.qrow .qcheck{width:26px;height:26px;background:#dfe3ea;color:transparent}
+.qrow.done .qcheck{background:#5aa9f0;color:#fff;font-size:15px;font-weight:900}
+.qrow.locked{background:#d5d5d5;border-color:#c9c9c9}
+.qrow.locked .qnum{background:#c2c2c2;color:#f4f4f4}
+.qrow.locked .qt{color:#5f5f5f}
+.qrow.locked .qcheck{background:#c9c9c9}
+.qrow.reviewrow{background:#fff;border:1px solid #dfe3ea}
+.qrow.reviewrow .qnum{background:#eef0f4;color:#3a3f4d}
+/* القايمة الجانبية */
+.qside{background:#fff;border:1px solid #e2e6ee;border-radius:14px;overflow:hidden;box-shadow:0 3px 10px rgba(20,31,61,.08)}
+.qside-head{background:#1a195b;color:#fff}
+.qside-item{background:#fff;border-bottom:1px solid #eceef3;color:#3a3f4d}
+.qside-item:nth-child(even){background:#fff}
+.qside-item:hover{background:#f5f8fd}
+.qside-item.active{background:#1a195b;color:#fff;border-radius:10px;margin:2px 6px}
+.qside-item.rev-ch{background-image:repeating-linear-gradient(135deg,#fdf6e3 0 8px,#f8eed2 8px 16px)}
+.qside-item.rev-ch .qs-title{color:#8a6a12;font-weight:800;text-decoration:underline;text-decoration-color:#e8b93b}
+.qside-item.active.rev-ch{background-image:none;background:#1a195b}
+.qside-item.active .qs-title{color:#fff}
+.qside-item .qs-badge{background:#2f6fd0;color:#fff}
+.qch-body{display:flex;flex-direction:column;gap:4px}
+.qch-dm{order:0;text-align:right;margin-bottom:2px}
+.qcrumb{color:#6b7280;font-size:12.5px;margin:0 4px 8px;text-align:right}
+.qside-item .qs-lock{font-size:14px;filter:grayscale(1) opacity(.75)}
+#page-langs .qsw{background:#fff;color:#2a2f3a;border:1px solid #dfe3ea}
+#page-langs .qsw.active{background:#1a195b;color:#fff}
+#page-langs .qterm{background:#fff;color:#2a2f3a;border:1px solid #dfe3ea}
+#page-langs .qterm.active{background:#C89B45;color:#fff}
