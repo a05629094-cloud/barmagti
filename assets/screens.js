@@ -38,9 +38,30 @@
     { c: "dot", s: "width:40px;height:40px;left:22%;bottom:8%" }
   ];
 
+  /* بناء هيكل شاشة الأقسام (زي كيرو) لو مش موجود في الصفحة */
+  function ensureChrome() {
+    var pick = document.getElementById("qPick");
+    if (pick && !pick.querySelector(".qp-bar")) {
+      pick.innerHTML =
+        '<div class="qp-bar">' +
+          '<div class="qp-brand"><img src="ali-logo.png" alt="برمجها صح"><span>برمجها صح</span></div>' +
+          '<div class="qp-user"><span class="qp-num">ع</span><span class="qp-id">أستاذ علي</span></div>' +
+          '<button class="qp-out" onclick="go(\'home\')" title="خروج">خروج <span class="qp-outi">⏻</span></button>' +
+        '</div>' +
+        '<div class="qp-body"><div id="qShapes"></div><div class="qcards" id="qCards"></div></div>';
+    }
+    var flow = document.getElementById("qFlow");
+    if (flow && !document.getElementById("qBand")) {
+      var b = document.createElement("div");
+      b.className = "qband"; b.id = "qBand"; b.hidden = true; b.textContent = "قائمة الفصول";
+      flow.parentNode.insertBefore(b, flow);
+    }
+  }
+
   function codeWin(lines) { return '<div class="bar"><i></i><i></i><i></i></div><pre>' + esc(lines) + "</pre>"; }
 
   window.sharhRenderLangs = function () {
+    ensureChrome();
     var host = document.getElementById("qCards");
     if (!host) return;
     var bg = document.getElementById("qShapes");
@@ -72,6 +93,7 @@
 
   /* ---------- شاشة واحدة: اختيار القسم + الفصول والدروس ---------- */
   window.sharhRenderFlow = function () {
+    ensureChrome();
     var pick = document.getElementById("qPick"), flow = document.getElementById("qFlow"), band = document.getElementById("qBand");
     if (!pick || !flow) return;
     if (band) band.hidden = !state.chosen;
