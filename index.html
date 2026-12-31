@@ -23,8 +23,7 @@ main{padding:20px;min-width:0}.page{display:none}.page.active{display:block}.her
 <aside>
 <button class="nav active" data-page="home"><i>⌂</i> الرئيسية</button>
 <button class="nav" data-page="lessons"><i>▤</i> إدارة الدروس</button>
-<button class="nav" data-page="langs"><i>◧</i> اختيار القسم</button>
-<button class="nav" data-page="chapters"><i>☰</i> الفصول والدروس</button>
+<button class="nav" data-page="langs"><i>☰</i> الشرح</button>
 <button class="nav" data-page="books"><i>▭</i> الكتب</button>
 <button class="nav" data-page="board"><i>✎</i> السبورة المستقلة</button>
 <button class="nav" data-page="editor"><i>‹/›</i> محرر الأكواد</button>
@@ -75,24 +74,28 @@ main{padding:20px;min-width:0}.page{display:none}.page.active{display:block}.her
 <div id="certPreviewBox" class="card" style="display:none;margin-top:15px"><h3>معاينة وإصدار الشهادة</h3><label>اسم المستلم</label><input class="field" id="recipient" placeholder="اكتب الاسم هنا"><div class="certificate" id="certificatePreview"><div style="font-size:14px;letter-spacing:3px">شهادة</div><h2 id="previewCertTitle">شهادة تقدير</h2><p id="previewOrg">شرح</p><p id="previewCertText"></p><div class="certname" id="previewRecipient">اسم المستلم</div><p style="color:#c5d5e7">التاريخ: <span id="certDate"></span></p></div><div class="toolbar"><button class="btn primary" onclick="printCertificate()">طباعة / حفظ PDF</button><button class="btn" onclick="document.getElementById('certPreviewBox').style.display='none'">إغلاق</button></div></div>
 </section>
 <section class="page" id="page-langs">
-<div class="qwrap">
+<div class="qwrap" id="qPick">
 <div id="qShapes"></div>
 <div class="qcards" id="qCards"></div>
 <div class="qhint">اختار القسم اللي هتشرحه</div>
+</div>
+<div class="qflow" id="qFlow" hidden>
+<div class="qbar">
+<button class="btn" onclick="sharhBackToPick()">← الأقسام</button>
+<div class="qswitch" id="qSwitch"></div>
+<div class="qterms" id="termTabs"></div>
+</div>
+<div class="qchap">
+<aside class="qside" id="qSide"></aside>
+<div class="qmain" id="qMain"></div>
+</div>
 </div>
 </section>
 <section class="page" id="page-books">
 <div class="sectionhead"><h2>الكتب</h2><span class="muted">شرح كامل — للقراءة والطباعة</span></div>
 <div id="booksHost"></div>
 </section>
-<section class="page" id="page-chapters">
-<div class="qback"><button class="btn" onclick="go('langs')">← الأقسام</button></div>
-<div class="qterms" id="termTabs"></div>
-<div class="qchap">
-<aside class="qside" id="qSide"></aside>
-<div class="qmain" id="qMain"></div>
-</div>
-</section>
+
 <section class="page" id="page-exam">
 <div id="examHost"></div>
 </section>
@@ -103,7 +106,7 @@ main{padding:20px;min-width:0}.page{display:none}.page.active{display:block}.her
 <script>
 let lessons=JSON.parse(localStorage.getItem('ca_lessons')||'[]'),certs=JSON.parse(localStorage.getItem('ca_certs')||'[]'),editingLesson=null,activeCert=null,boardMode='draw';
 function toast(t){let e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2300)}
-function go(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===(p==='lesson-view'?'lessons':p)));document.getElementById('topTitle').textContent=({home:'استوديو تدريس البرمجة',lessons:'إدارة الدروس',board:'السبورة الذكية',editor:'محرر الأكواد',certificates:'إدارة الشهادات','lesson-view':'وضع الشرح'})[p]||'شرح';if(p==='board')resizeCanvas('mainCanvas');if(p==='lesson-view'){resizeCanvas('drawerCanvas')} }
+function go(p){if(p==='chapters')p='langs';document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===(p==='lesson-view'?'lessons':p)));document.getElementById('topTitle').textContent=({home:'استوديو تدريس البرمجة',lessons:'إدارة الدروس',langs:'الشرح',board:'السبورة الذكية',editor:'محرر الأكواد',certificates:'إدارة الشهادات','lesson-view':'وضع الشرح'})[p]||'شرح';if(p==='board')resizeCanvas('mainCanvas');if(p==='lesson-view'){resizeCanvas('drawerCanvas')}if(p==='langs'&&window.sharhRenderFlow)window.sharhRenderFlow()}
 document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>go(b.dataset.page));
 function persistLessons(){localStorage.setItem('ca_lessons',JSON.stringify(lessons));renderLessons()}
 function renderLessons(){let box=document.getElementById('lessonList');box.innerHTML='';if(!lessons.length){box.innerHTML='<div class="empty">لا توجد دروس بعد. اضغط «إضافة درس» لإنشاء أول درس.</div>';return}lessons.forEach((l,i)=>{let d=document.createElement('div');d.className='item';d.innerHTML=`<div><strong>${escapeHtml(l.name)}</strong><small>${escapeHtml(l.desc||'بدون وصف')}</small></div><div class="itemactions"><button class="smallbtn" onclick="openLesson(${i})">فتح وشرح</button><button class="smallbtn" onclick="editLesson(${i})">تعديل</button><button class="smallbtn" onclick="deleteLesson(${i})">حذف</button></div>`;box.appendChild(d)})}
