@@ -162,7 +162,60 @@
 
     var examRows = (afterMap[curIdx] || []).map(function (d) { return window.sharhExamRow(d); }).join("");
 
-    main.innerHTML = head + (dros || '<div class="qempty">الفصل ده شرح بس.</div>') + reviewRow + examRows;
+    /* شريط الكورس: ألماسات + ابدأ التعلم + المحرر الحر */
+    var doneN = tLessons.filter(function (x) { return isDone(x.lesson.id); }).length;
+    var totN = tLessons.length;
+    var filled = totN ? Math.round((doneN / totN) * 10) : 0, dm = "";
+    for (var di = 0; di < 10; di++) dm += '<span class="cdm' + (di < filled ? " on" : "") + '">◆</span>';
+    var nextUndone = null;
+    tLessons.forEach(function (x) { if (!nextUndone && !isDone(x.lesson.id)) nextUndone = x; });
+    var startId = (nextUndone || tLessons[0]).lesson.id;
+    var bar = '<div class="qcoursebar">' +
+      '<div class="qcb-left"><span class="qcb-lab">تقدمك في ' + esc(c.title) + '</span>' +
+      '<span class="qcb-dm">' + dm + "</span>" +
+      '<span class="qcb-num">' + doneN + " / " + totN + " فصل</span></div>" +
+      '<div class="qcb-right">' +
+      '<button class="btn primary" onclick="sharhOpenLesson(\'' + startId + '\')">' +
+      (doneN ? "كمّل التعلم ←" : "ابدأ التعلم ←") + "</button>" +
+      '<button class="btn" onclick="sharhFreeEditor(\'' + (isPy(c) ? "python" : "javascript") + '\')">افتح المحرر الحر</button>' +
+      "</div></div>";
+
+    main.innerHTML = bar + head + (dros || '<div class="qempty">الفصل ده شرح بس.</div>') + reviewRow + examRows;
+  };
+
+  /* ---------- المحرر الحر ---------- */
+  window.sharhFreeEditor = function (lang) {
+    var old = document.getElementById("freeEd");
+    if (old) old.parentNode.removeChild(old);
+    var d = document.createElement("div");
+    d.id = "freeEd"; d.className = "freemask";
+    d.innerHTML = '<div class="freebox">' +
+      '<div class="freehead"><b>المحرر الحر</b>' +
+      '<select id="freeLang"><option value="javascript"' + (lang === "javascript" ? " selected" : "") + '>JavaScript</option>' +
+      '<option value="python"' + (lang === "python" ? " selected" : "") + '>Python</option></select>' +
+      '<button class="iconbtn" onclick="document.getElementById(\'freeEd\').remove()">✕</button></div>' +
+      '<textarea id="freeCode" spellcheck="false">' + (lang === "python" ? "x = 5\nprint(x + 3)" : "const x = 5;\nconsole.log(x + 3);") + '</textarea>' +
+      '<div class="freefoot"><button class="btn primary" id="freeRun">▶ شغّل الكود</button>' +
+      '<span id="freeState" class="freestate"></span></div>' +
+      '<pre id="freeOut" class="freeout">النتيجة هتظهر هنا.</pre></div>';
+    document.body.appendChild(d);
+    d.addEventListener("click", function (e) { if (e.target === d) d.remove(); });
+    document.getElementById("freeLang").addEventListener("change", function () {
+      document.getElementById("freeCode").value = this.value === "python" ? "x = 5\nprint(x + 3)" : "const x = 5;\nconsole.log(x + 3);";
+    });
+    document.getElementById("freeRun").addEventListener("click", function () {
+      var out = document.getElementById("freeOut"), st = document.getElementById("freeState");
+      var lg = document.getElementById("freeLang").value;
+      if (!window.sharhRunCode) { out.textContent = "التشغيل مش متاح دلوقتي."; return; }
+      st.textContent = "بيشتغل…"; out.textContent = "";
+      window.sharhRunCode(lg, document.getElementById("freeCode").value).then(function (r) {
+        st.textContent = "";
+        if (r && r.error) { out.textContent = "خطأ: " + r.error; return; }
+        var lines = (r && r.logs) ? r.logs.slice() : [];
+        (r && r.results || []).forEach(function (v) { lines.push(String(v)); });
+        out.textContent = lines.length ? lines.join("\n") : "(الكود اشتغل من غير طباعة)";
+      }).catch(function (e) { st.textContent = ""; out.textContent = "خطأ: " + e; });
+    });
   };
 
   window.sharhOpenLesson = function (id) {

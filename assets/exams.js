@@ -170,7 +170,26 @@
   function questionsFor(def) {
     var seedBase = 0;
     def.id.split("").forEach(function (ch) { seedBase = (seedBase * 31 + ch.charCodeAt(0)) % 99991; });
-    return pickFor(def.lessons, seedBase, 10);
+    return pickFor(def.lessons, seedBase, def.kind === "quiz" ? 8 : 10);
+  }
+
+  /* تقدير النتيجة: PERFECT / CLEAR / RETRY زي كيرو */
+  function grade(score, total, kind) {
+    if (kind === "quiz") {
+      if (score >= 8) return "PERFECT";
+      if (score === 7) return "CLEAR";
+      return "RETRY";
+    }
+    var pct = total ? score / total : 0;
+    if (pct >= 0.9) return "PERFECT";
+    if (pct >= 0.7) return "CLEAR";
+    return "RETRY";
+  }
+  function diamonds(score, total) {
+    var n = 5, filled = total ? Math.round((score / total) * n) : 0;
+    var out = "";
+    for (var i = 0; i < n; i++) out += '<span class="dm' + (i < filled ? " on" : "") + '">◆</span>';
+    return out;
   }
 
   /* ---------- تشغيل الكود للتصحيح ---------- */
@@ -315,7 +334,9 @@
       var total = cur.qs.length;
       saveResult(cur.def.id, score, total);
       var pct = Math.round((score / total) * 100);
-      var msg = pct >= 90 ? "ممتاز" : pct >= 75 ? "جيد جدًا" : pct >= 50 ? "مقبول — راجع الأخطاء" : "محتاج مراجعة تاني";
+      var g = grade(score, total, cur.def.kind);
+      var msg = g === "PERFECT" ? "أداء كامل" : g === "CLEAR" ? "عدّيت" : "محتاج محاولة تانية";
+      var target = cur.def.kind === "quiz" ? '<div class="ex-target">هدفك: 7 أو أكثر</div>' : "";
       var review = cur.qs.map(function (item, i) {
         var q = item.q, r = res[i], a = cur.answers[i];
         var mine, right;
@@ -327,9 +348,18 @@
           mine = esc((q.opts && q.opts[a && a.oi]) || "—");
           right = "<pre>" + esc(q.opts[q.a]) + "</pre>";
         }
+        var optsList = "";
+        if (q.opts) {
+          optsList = '<div class="ex-rev-opts">' + q.opts.map(function (o, oi) {
+            var isRight = oi === q.a, isMine = a && a.oi === oi;
+            return '<div class="ex-rev-opt' + (isRight ? " right" : isMine ? " wrong" : "") + '">' +
+              (isRight ? "✓ " : isMine ? "✗ " : "· ") + esc(o) + "</div>";
+          }).join("") + "</div>";
+        }
         return '<div class="ex-rev ' + (r.ok ? "ok" : "no") + '">' +
           '<div class="ex-rev-q">' + (i + 1) + ". " + esc(q.q) + ' <span class="ex-type">' + esc(TYPE_LABEL[q.type] || "") + "</span></div>" +
           '<div class="ex-rev-a">إجابتك: <b>' + mine + "</b>" + (r.ok ? "" : " · الصح: <b>" + right + "</b>") + "</div>" +
+          optsList +
           (q.why ? '<div class="ex-rev-w">' + esc(q.why) + "</div>" : "") +
           '<div class="ex-rev-l">من درس: ' + esc(item.lesson) + "</div></div>";
       }).join("");
@@ -337,7 +367,10 @@
         '<div class="ex-wrap"><div class="ex-head"><div class="ex-title">' + esc(cur.def.title) + "</div></div>" +
         '<div class="ex-card ex-result">' +
           '<div class="ex-score">' + score + " / " + total + "</div>" +
+          '<div class="ex-grade ' + g + '">' + g + "</div>" +
+          '<div class="ex-diamonds">' + diamonds(score, total) + "</div>" +
           '<div class="ex-pct">' + pct + "% — " + msg + "</div>" +
+          target +
           '<div class="ex-actions">' +
             '<button class="btn primary" onclick="sharhRetryExam(\'' + cur.def.id + '\')">إعادة المحاولة</button>' +
             '<button class="btn" onclick="sharhExitExam()">رجوع للفصل</button>' +
