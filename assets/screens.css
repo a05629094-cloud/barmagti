@@ -529,3 +529,58 @@ main{background:transparent}
 .qch-desc{display:flex;align-items:center;gap:12px;margin:10px;border:1px solid #dfe3ea;border-radius:8px;padding:12px 14px;background:#fbfbfc}
 .qch-txt{flex:1;color:#3a3f4d;font-size:13.5px;line-height:1.9;text-align:right}
 .qch-av{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid #e2e6ee;flex:0 0 auto}
+/* من 560 لـ 900: عمودين زي كيرو (القايمة يمين والمحتوى شمال) */
+@media(min-width:560px) and (max-width:900px){
+  #qFlow{display:flex!important;flex-direction:row!important;gap:10px;align-items:flex-start}
+  .qside{order:1!important;width:34%!important;max-width:300px;max-height:none!important;overflow:visible!important;
+    border-radius:0 0 10px 10px;box-shadow:none;border:0;border-top:2px solid #1a195b}
+  .qmain{order:2!important;width:66%!important;flex:1}
+  .qside-head{padding:10px 12px;font-size:13.5px;border-radius:0}
+  .qside-item{padding:11px 12px 11px 30px;min-height:44px;font-size:12.5px}
+  .qside-item .qs-chev{left:6px;font-size:12px}
+  .qside-item .qs-lock{left:8px;font-size:12px}
+  .qside-item .qs-badge{font-size:8px;padding:1px 4px;left:4px}
+  .qch-band{padding:8px 10px}
+  .qch-band .qch-t{font-size:13px}
+  .qch-av{width:56px;height:56px}
+  .qrow{padding:12px 10px;margin-bottom:9px}
+  .qrow .qnum{width:34px;height:34px;font-size:14px}
+  .qrow .qt{font-size:13px}
+}
+@media(max-width:900px){
+  .layout{display:block!important}
+  aside{flex-direction:row!important;overflow-x:auto;padding:8px;border-left:0;border-bottom:1px solid #e6e9ef;gap:6px}
+  .nav{width:auto!important;white-space:nowrap;padding:9px 12px}
+  .asidefoot{display:none!important}
+  main{padding:12px!important}
+}
+/* إصلاح: على التابلت نرجع للترتيب الرأسي (القايمة فوق المحتوى) بدل العمودين المتراكبين */
+@media(min-width:560px) and (max-width:900px){
+  #qFlow{display:flex!important;flex-direction:column!important;gap:10px}
+  .qside{order:1!important;width:100%!important;max-width:none!important;max-height:300px;overflow-y:auto!important;
+    border:1px solid #e2e6ee;border-radius:12px}
+  .qmain{order:2!important;width:100%!important;flex:none!important}
+  .qchead2{margin-top:0}
+}
+@media(max-width:900px){
+  #qFlow{display:flex!important;flex-direction:column!important;gap:10px;width:100%!important}
+  .qside{display:block!important;width:100%!important;max-width:none!important;max-height:300px;overflow-y:auto!important;
+    border:1px solid #e2e6ee!important;border-radius:12px!important;box-shadow:none!important}
+  .qside .qside-item{width:100%!important;display:flex!important}
+  .qmain{display:block!important;width:100%!important;flex:none!important;min-width:0}
+  .qchead2{width:100%!important}
+}
+@media(max-width:900px){
+  #qFlow{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;width:100%!important;max-width:100%!important}
+  #qFlow>*{grid-column:1!important;width:100%!important;max-width:100%!important;min-width:0!important}
+  .qside{order:1!important;max-height:300px;overflow-y:auto!important}
+  .qmain{order:2!important}
+  .qside .qside-item{display:flex!important;width:100%!important}
+}
+@media(max-width:900px){
+  .qchap{display:flex!important;flex-direction:column!important;gap:10px!important;padding:10px!important;width:100%!important;max-width:100%!important;overflow:hidden}
+  .qchap .qside{order:1!important;flex:none!important;width:100%!important;max-width:100%!important;max-height:300px;overflow-y:auto!important}
+  .qchap .qmain{order:2!important;flex:none!important;width:100%!important;max-width:100%!important;min-width:0!important}
+  .qchap .qside-item{width:100%!important;display:flex!important}
+  .qchap .qchead2,.qchap .qrow,.qchap .qcoursebar{width:100%!important;max-width:100%!important}
+}
