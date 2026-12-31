@@ -243,6 +243,10 @@
     window.renderLessons();
     window.renderCerts();
   }
+  /* تشغيل كود من برة (تصحيح أسئلة الكود في الامتحانات) */
+  window.sharhRunCode = function (lang, code) {
+    return (lang === "python" ? runPY : runJS)(code, []);
+  };
   window.sharhCheck = check;
   window.sharhRun = runOnly;
 

@@ -169,3 +169,107 @@ window.QUESTION_BANK = {
     ["لو المصفوفة فاضية وقسمت على صفر، النتيجة إيه؟", ["NaN — مش رقم", "0", "خطأ فوري", "1"], 0]
   ]
 };
+
+/* شرح — أسئلة كود JavaScript (أكمل / صلّح / توقّع الناتج / اختار الكود / اكتب الكود كله) */
+(function () {
+  var CODE = {
+    "u1l1": [
+      { type: "write", q: "اكتب برنامج يطبع تلات سطور: Hello وبعدها World وبعدها Bye", out: "Hello\nWorld\nBye", must: ["console.log"], accept: ['console.log("Hello");\nconsole.log("World");\nconsole.log("Bye");'], answer: 'console.log("Hello");\nconsole.log("World");\nconsole.log("Bye");', why: "كل أمر console.log في سطر، والتنفيذ من فوق لتحت." },
+      { type: "fix", q: "الكود ده بيعمل خطأ. صلّحه يطبع: Done", code: 'console.log("Done);', tmpl: 'console.log("Done);', out: "Done", accept: ['console.log("Done");'], answer: 'console.log("Done");', why: "علامة التنصيص لازم تتقفل، والبعدها قوسين." }
+    ],
+    "u1l2": [
+      { type: "predict", q: "إيه اللي الكود ده بيطبعه؟", code: 'console.log("5 + 3");', out: "5 + 3", why: "بين علامتي تنصيص يبقى نص، فبيتطبع زي ما هو." },
+      { type: "fill", q: "كمّل الفراغ عشان يطبع: أهلاً علي", code: 'let name = "علي";\nconsole.log("أهلاً " + ____);', tmpl: 'let name = "علي";\nconsole.log("أهلاً " + name);', out: "أهلاً علي", must: ["name"], accept: ['let name = "علي";\nconsole.log("أهلاً " + name);'], answer: 'let name = "علي";\nconsole.log("أهلاً " + name);', why: "بنستخدم اسم المتغير من غير تنصيص عشان يطبع قيمته." }
+    ],
+    "u1l3": [
+      { type: "write", q: "اطبع ناتج 12 * 3 (الرقم نفسه)", out: "36", must: ["console.log"], accept: ["console.log(12 * 3);"], answer: "console.log(12 * 3);", why: "من غير تنصيص جافاسكريبت بتحسب." },
+      { type: "predict", q: "إيه اللي الكود ده بيطبعه؟", code: "console.log(7 + 5);", out: "12", why: "الاتنين أرقام، فبيتحسبوا." }
+    ],
+    "u2l1": [
+      { type: "write", q: "اعمل متغير اسمه count يبدأ بـ 5 واطبع قيمته", out: "5", must: ["let"], accept: ["let count = 5;\nconsole.log(count);"], answer: "let count = 5;\nconsole.log(count);", why: "let بتعرّف متغير، وconsole.log بتطبع قيمته." },
+      { type: "fill", q: "كمّل الفراغ عشان يطبع 20", code: "let price = ____;\nconsole.log(price);", tmpl: "let price = 20;\nconsole.log(price);", out: "20", accept: ["let price = 20;\nconsole.log(price);"], answer: "let price = 20;\nconsole.log(price);", why: "من غير تنصيص القيمة رقم." }
+    ],
+    "u2l2": [
+      { type: "write", q: "متغير score = 10، زوّد عليه 5، واطبع القيمة", out: "15", must: ["score"], accept: ["let score = 10;\nscore = score + 5;\nconsole.log(score);"], answer: "let score = 10;\nscore = score + 5;\nconsole.log(score);", why: "القيمة الجديدة بتتخزن في نفس المتغير." },
+      { type: "predict", q: "إيه اللي الكود ده بيطبعه؟", code: "let n = 3;\nn = n * 2;\nconsole.log(n);", out: "6", why: "n بقت 6 بعد الضرب." }
+    ],
+    "u2l3": [
+      { type: "write", q: "متغير name فيه \"علي\"، واطبع: أهلاً علي", out: "أهلاً علي", must: ["console.log"], accept: ['let name = "علي";\nconsole.log("أهلاً " + name);'], answer: 'let name = "علي";\nconsole.log("أهلاً " + name);', why: "بنلزق النص بالمتغير بـ +." },
+      { type: "predict", q: "إيه اللي الكود ده بيطبعه؟", code: 'let x = 5;\nconsole.log("x = " + x);', out: "x = 5", why: "النص بيتطبع زي ما هو والقيمة بتتحط مكان المتغير." }
+    ],
+    "u3l1": [
+      { type: "write", q: "اطبع ناتج (10 + 2) * 3", out: "36", must: ["console.log"], accept: ["console.log((10 + 2) * 3);"], answer: "console.log((10 + 2) * 3);", why: "الأقواس بتخلي الجمع يحصل الأول." },
+      { type: "predict", q: "إيه اللي الكود ده بيطبعه؟", code: "console.log(10 + 2 * 3);", out: "16", why: "الضرب قبل الجمع." }
+    ],
+    "u3l2": [
+      { type: "write", q: "اطبع باقي قسمة 17 على 5", out: "2", must: ["%"], accept: ["console.log(17 % 5);"], answer: "console.log(17 % 5);", why: "علامة % بترجع الباقي." },
+      { type: "predict", q: "إيه اللي الكود ده بيطبعه؟", code: "console.log(10 % 3);", out: "1", why: "10 على 3 = 3 والباقي 1." }
+    ],
+    "u3l3": [
+      { type: "predict", q: "إيه اللي الكود ده بيطبعه؟", code: "console.log(2 + 3 * 4);", out: "14", why: "الضرب الأول (12) وبعده الجمع." },
+      { type: "fix", q: "الكود ده المفروض يطبع 20 (نجمع الأول بعدين نضرب). صلّحه", code: "console.log(2 + 3 * 4);", tmpl: "console.log(2 + 3 * 4);", out: "20", accept: ["console.log((2 + 3) * 4);"], answer: "console.log((2 + 3) * 4);", why: "الأقواس بتغيّر ترتيب الحساب." }
+    ],
+    "u4l1": [
+      { type: "write", q: "متغير age = 20: لو age أكبر من أو يساوي 18 اطبع: بالغ", out: "بالغ", must: ["if"], accept: ['let age = 20;\nif (age >= 18) {\n  console.log("بالغ");\n}'], answer: 'let age = 20;\nif (age >= 18) {\n  console.log("بالغ");\n}', why: "الشرط بين قوسين، والكود جوه { }." },
+      { type: "fill", q: "كمّل الفراغ عشان يطبع: سبعة", code: 'let n = 7;\nif (n ____ 7) {\n  console.log("سبعة");\n}', tmpl: 'let n = 7;\nif (n === 7) {\n  console.log("سبعة");\n}', out: "سبعة", accept: ['let n = 7;\nif (n === 7) {\n  console.log("سبعة");\n}'], answer: 'let n = 7;\nif (n === 7) {\n  console.log("سبعة");\n}', why: "المقارنة بـ === مش =." }
+    ],
+    "u4l2": [
+      { type: "write", q: "متغير score = 40: لو score أكبر من أو يساوي 50 اطبع ناجح، وإلا اطبع راسب", out: "راسب", must: ["else"], accept: ['let score = 40;\nif (score >= 50) {\n  console.log("ناجح");\n} else {\n  console.log("راسب");\n}'], answer: 'let score = 40;\nif (score >= 50) {\n  console.log("ناجح");\n} else {\n  console.log("راسب");\n}', why: "else بتمسك الحالة التانية." },
+      { type: "predict", q: "إيه اللي الكود ده بيطبعه؟", code: "let x = 5;\nif (x === 4) {\n  console.log(\"أ\");\n}\nconsole.log(\"ب\");", out: "ب", why: "الشرط غلط، والطباعة اللي برة if بتنفذ عادي." }
+    ],
+    "u4l3": [
+      { type: "write", q: "متغير grade = 60: 90 أو أكتر اطبع A، 60 أو أكتر اطبع B، غير كده C", out: "B", must: ["else if"], accept: ['let grade = 60;\nif (grade >= 90) {\n  console.log("A");\n} else if (grade >= 60) {\n  console.log("B");\n} else {\n  console.log("C");\n}'], answer: 'let grade = 60;\nif (grade >= 90) {\n  console.log("A");\n} else if (grade >= 60) {\n  console.log("B");\n} else {\n  console.log("C");\n}', why: "else if بتضيف شرط تاني بعد الأول." },
+      { type: "pickcode", q: "أنهي كود يطبع «زوجي» لو الرقم 4 زوجي؟", opts: ['let n = 4;\nif (n % 2 === 0) {\n  console.log("زوجي");\n}', 'let n = 4;\nif (n % 2 === 1) {\n  console.log("زوجي");\n}', 'let n = 4;\nif (n = 0) {\n  console.log("زوجي");\n}', 'let n = 4;\nif (n > 0) {\n  console.log("زوجي");\n}'], a: 0, why: "باقي القسمة على 2 بصفر معناه زوجي." }
+    ],
+    "u5l1": [
+      { type: "write", q: "اكتب حلقة تطبع الأرقام من 1 لـ 5، كل رقم في سطر", out: "1\n2\n3\n4\n5", must: ["for"], accept: ['for (let i = 1; i <= 5; i++) {\n  console.log(i);\n}'], answer: 'for (let i = 1; i <= 5; i++) {\n  console.log(i);\n}', why: "بنبدأ من 1 وبنقف عند 5 بالشرط i <= 5." },
+      { type: "fill", q: "كمّل الفراغ عشان يطبع 0 و1 و2", code: "for (let i = 0; i ____ 3; i++) {\n  console.log(i);\n}", tmpl: "for (let i = 0; i < 3; i++) {\n  console.log(i);\n}", out: "0\n1\n2", must: ["<"], accept: ["for (let i = 0; i < 3; i++) {\n  console.log(i);\n}"], answer: "for (let i = 0; i < 3; i++) {\n  console.log(i);\n}", why: "الشرط i < 3 بيوقف عند 2." }
+    ],
+    "u5l2": [
+      { type: "write", q: "اكتب حلقة تعد تنازلي من 3 لـ 1 (كل رقم في سطر)", out: "3\n2\n1", must: ["for"], accept: ["for (let i = 3; i >= 1; i--) {\n  console.log(i);\n}"], answer: "for (let i = 3; i >= 1; i--) {\n  console.log(i);\n}", why: "بنبدأ من 3 وبننقص i--." },
+      { type: "predict", q: "إيه اللي الكود ده بيطبعه؟", code: "for (let i = 2; i > 0; i--) {\n  console.log(i);\n}", out: "2\n1", why: "من 2 لحد ما i يبقى أكبر من 0." }
+    ],
+    "u5l3": [
+      { type: "write", q: "اجمع الأرقام من 1 لـ 4 باستخدام while واطبع المجموع", out: "10", must: ["while"], accept: ["let i = 1;\nlet total = 0;\nwhile (i <= 4) {\n  total = total + i;\n  i++;\n}\nconsole.log(total);"], answer: "let i = 1;\nlet total = 0;\nwhile (i <= 4) {\n  total = total + i;\n  i++;\n}\nconsole.log(total);", why: "لازم نزوّد i جوه الحلقة عشان ما تلفش للأبد." },
+      { type: "predict", q: "إيه اللي الكود ده بيطبعه؟", code: "let i = 0;\nwhile (i < 2) {\n  console.log(\"مرحبا\");\n  i++;\n}", out: "مرحبا\nمرحبا", why: "الحلقة بتلف مرتين." }
+    ],
+    "u6l1": [
+      { type: "write", q: "اعمل دالة اسمها greet بتطبع: أهلاً، وبعدها نادي عليها", out: "أهلاً", must: ["function"], accept: ['function greet() {\n  console.log("أهلاً");\n}\ngreet();'], answer: 'function greet() {\n  console.log("أهلاً");\n}\ngreet();', why: "الكود جوه الدالة مش بيتنفذ غير لما تنادي عليها." },
+      { type: "fix", q: "الكود ده مش بينادي على الدالة. صلّحه يطبع: تمام", code: 'function done() {\n  console.log("تمام");\n}', tmpl: 'function done() {\n  console.log("تمام");\n}', out: "تمام", accept: ['function done() {\n  console.log("تمام");\n}\ndone();'], answer: 'function done() {\n  console.log("تمام");\n}\ndone();', why: "الدالة لازم تتنادي بعد تعريفها." }
+    ],
+    "u6l2": [
+      { type: "write", q: "اعمل دالة add بتاخد رقمين وتطبع مجموعهم، ونادي عليها بـ 2 و3", out: "5", must: ["function"], accept: ["function add(a, b) {\n  console.log(a + b);\n}\nadd(2, 3);"], answer: "function add(a, b) {\n  console.log(a + b);\n}\nadd(2, 3);", why: "الوسائط بتتبعت بين القوسين." },
+      { type: "fill", q: "كمّل الفراغ عشان يطبع 9", code: "function square(n) {\n  console.log(n * n);\n}\nsquare(____);", tmpl: "function square(n) {\n  console.log(n * n);\n}\nsquare(3);", out: "9", accept: ["function square(n) {\n  console.log(n * n);\n}\nsquare(3);"], answer: "function square(n) {\n  console.log(n * n);\n}\nsquare(3);", why: "3 * 3 = 9." }
+    ],
+    "u6l3": [
+      { type: "write", q: "اعمل دالة square بترجع مربع الرقم بـ return، واطبع square(4)", out: "16", must: ["return"], accept: ["function square(n) {\n  return n * n;\n}\nconsole.log(square(4));"], answer: "function square(n) {\n  return n * n;\n}\nconsole.log(square(4));", why: "return بترجع القيمة بدل ما تطبعها." },
+      { type: "predict", q: "إيه اللي الكود ده بيطبعه؟", code: "function add(a, b) {\n  return a + b;\n}\nconsole.log(add(1, 4));", out: "5", why: "الدالة بترجع 5 وconsole.log بتطبعها." }
+    ],
+    "u7l1": [
+      { type: "write", q: "اعمل مصفوفة فيها 10 و20 و30 واطبع أول عنصر", out: "10", must: ["console.log"], accept: ["let nums = [10, 20, 30];\nconsole.log(nums[0]);"], answer: "let nums = [10, 20, 30];\nconsole.log(nums[0]);", why: "فهرس أول عنصر 0." },
+      { type: "predict", q: "إيه اللي الكود ده بيطبعه؟", code: "let nums = [5, 6, 7];\nconsole.log(nums[2]);", out: "7", why: "الفهرس 2 هو العنصر التالت." }
+    ],
+    "u7l2": [
+      { type: "write", q: "مصفوفة فيها 4 و8 و12 — اطبع طولها", out: "3", must: ["length"], accept: ["let nums = [4, 8, 12];\nconsole.log(nums.length);"], answer: "let nums = [4, 8, 12];\nconsole.log(nums.length);", why: "length بترجع عدد العناصر." },
+      { type: "fill", q: "كمّل الفراغ عشان يطبع 6", code: "let nums = [1, 2, 3];\nnums.____(6);\nconsole.log(nums[3]);", tmpl: "let nums = [1, 2, 3];\nnums.push(6);\nconsole.log(nums[3]);", out: "6", must: ["push"], accept: ["let nums = [1, 2, 3];\nnums.push(6);\nconsole.log(nums[3]);"], answer: "let nums = [1, 2, 3];\nnums.push(6);\nconsole.log(nums[3]);", why: "push بتضيف عنصر في آخر المصفوفة." }
+    ],
+    "u7l3": [
+      { type: "write", q: "مصفوفة فيها 2 و4 و6 — اطبع كل عنصر في سطر", out: "2\n4\n6", must: ["for"], accept: ["let nums = [2, 4, 6];\nfor (let i = 0; i < nums.length; i++) {\n  console.log(nums[i]);\n}"], answer: "let nums = [2, 4, 6];\nfor (let i = 0; i < nums.length; i++) {\n  console.log(nums[i]);\n}", why: "بنلف على الفهارس من 0 لحد length - 1." },
+      { type: "predict", q: "إيه اللي الكود ده بيطبعه؟", code: "let nums = [1, 2];\nfor (let i = 0; i < nums.length; i++) {\n  console.log(nums[i] * 10);\n}", out: "10\n20", why: "كل عنصر مضروب في 10." }
+    ],
+    "u8l1": [
+      { type: "write", q: "اعمل دالة square بترجع مربع الرقم، واطبع مربع 6", out: "36", must: ["return"], accept: ["function square(n) {\n  return n * n;\n}\nconsole.log(square(6));"], answer: "function square(n) {\n  return n * n;\n}\nconsole.log(square(6));", why: "6 * 6 = 36." },
+      { type: "predict", q: "إيه اللي الكود ده بيطبعه؟", code: "function double(n) {\n  return n * 2;\n}\nconsole.log(double(7));", out: "14", why: "7 * 2 = 14." }
+    ],
+    "u8l2": [
+      { type: "write", q: "اعمل دالة bigger بتاخد رقمين وبترجع الأكبر، واطبع bigger(3, 9)", out: "9", must: ["if"], accept: ["function bigger(a, b) {\n  if (a > b) {\n    return a;\n  }\n  return b;\n}\nconsole.log(bigger(3, 9));"], answer: "function bigger(a, b) {\n  if (a > b) {\n    return a;\n  }\n  return b;\n}\nconsole.log(bigger(3, 9));", why: "بنقارن الرقمين ونرجع الأكبر." },
+      { type: "predict", q: "إيه اللي الكود ده بيطبعه؟", code: "function max2(a, b) {\n  return a > b ? a : b;\n}\nconsole.log(max2(4, 2));", out: "4", why: "الشرط بيسأل: a أكبر؟ فبيرجع 4." }
+    ],
+    "u8l3": [
+      { type: "write", q: "مصفوفة فيها 10 و20 و30 — اطبع المتوسط", out: "20", must: ["for"], accept: ["let nums = [10, 20, 30];\nlet total = 0;\nfor (let i = 0; i < nums.length; i++) {\n  total = total + nums[i];\n}\nconsole.log(total / nums.length);"], answer: "let nums = [10, 20, 30];\nlet total = 0;\nfor (let i = 0; i < nums.length; i++) {\n  total = total + nums[i];\n}\nconsole.log(total / nums.length);", why: "المتوسط = المجموع ÷ عدد العناصر." },
+      { type: "fill", q: "كمّل الفراغ عشان يطبع 15", code: "let nums = [10, 20];\nlet total = 0;\nfor (let i = 0; i < nums.length; i++) {\n  total = total + nums[i];\n}\nconsole.log(total ____ nums.length);", tmpl: "let nums = [10, 20];\nlet total = 0;\nfor (let i = 0; i < nums.length; i++) {\n  total = total + nums[i];\n}\nconsole.log(total / nums.length);", out: "15", must: ["/"], accept: ["let nums = [10, 20];\nlet total = 0;\nfor (let i = 0; i < nums.length; i++) {\n  total = total + nums[i];\n}\nconsole.log(total / nums.length);"], answer: "let nums = [10, 20];\nlet total = 0;\nfor (let i = 0; i < nums.length; i++) {\n  total = total + nums[i];\n}\nconsole.log(total / nums.length);", why: "30 ÷ 2 = 15." }
+    ]
+  };
+  var bank = window.QUESTION_BANK || (window.QUESTION_BANK = {});
+  Object.keys(CODE).forEach(function (k) { bank[k] = (bank[k] || []).concat(CODE[k]); });
+})();
