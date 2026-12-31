@@ -185,3 +185,18 @@ body.isfs #page-board .bpages{padding:4px 2px}
 .ex-rev-a{color:#a9c2da}
 .ex-rev-l{color:#6f8aa6;font-size:11.5px;margin-top:5px}
 @media(max-width:650px){.ex-card{padding:16px}.ex-q{font-size:15.5px}.ex-opt{font-size:13.5px}}
+/* صفحة الكتب — عرض ملف الكتاب نفسه */
+.bk-viewer{background:#0d1a2b;border-radius:12px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.bk-frame{width:100%;height:calc(100vh - 210px);min-height:520px;border:0;border-radius:8px;background:#fff}
+.bk-toolbar a.btn{text-decoration:none;display:inline-flex;align-items:center}
+@media(max-width:650px){.bk-frame{height:calc(100vh - 250px);min-height:420px}}
+/* شاشة واحدة: اختيار القسم ثم الفصول والدروس */
+.qflow{padding:4px 0 0}
+.qbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.qswitch{display:flex;gap:8px}
+.qsw{background:#16263c;color:#cfe0f5;border:1px solid #2b4160;border-radius:999px;padding:9px 20px;font:inherit;font-weight:700;cursor:pointer;transition:.15s}
+.qsw:hover{background:#1d3450}
+.qsw.active{background:linear-gradient(135deg,#ffb02e,#ff8a00);color:#10203a;border-color:transparent}
+.qbar .qterms{margin:0;margin-inline-start:auto}
+@media(max-width:650px){.qbar{gap:8px}.qbar .qterms{margin-inline-start:0;width:100%}}
+#qPick[hidden],#qFlow[hidden]{display:none!important}

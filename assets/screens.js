@@ -4,7 +4,7 @@
 
   var COURSES = window.COURSES || [{ id: "js", title: "JavaScript", emoji: "🟨", units: window.UNITS || [] }];
 
-  var state = { course: COURSES[0] ? COURSES[0].id : "js", unit: 0, term: 0 };
+  var state = { course: COURSES[0] ? COURSES[0].id : "js", unit: 0, term: 0, chosen: false };
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function course(id) { var c = null; COURSES.forEach(function (x) { if (x.id === id) c = x; }); return c || COURSES[0]; }
@@ -58,8 +58,28 @@
   };
 
   window.sharhOpenCourse = function (id) {
-    state.course = id; state.unit = 0; state.term = 0;
-    window.go("chapters");
+    state.course = id; state.unit = 0; state.term = 0; state.chosen = true;
+    window.sharhRenderFlow();
+    window.scrollTo(0, 0);
+  };
+  window.sharhBackToPick = function () {
+    state.chosen = false;
+    window.sharhRenderFlow();
+  };
+
+  /* ---------- شاشة واحدة: اختيار القسم + الفصول والدروس ---------- */
+  window.sharhRenderFlow = function () {
+    var pick = document.getElementById("qPick"), flow = document.getElementById("qFlow");
+    if (!pick || !flow) return;
+    if (!state.chosen) { pick.hidden = false; flow.hidden = true; window.sharhRenderLangs(); return; }
+    pick.hidden = true; flow.hidden = false;
+    var sw = document.getElementById("qSwitch");
+    if (sw) {
+      sw.innerHTML = COURSES.map(function (c) {
+        return '<button class="qsw' + (c.id === state.course ? " active" : "") + '" onclick="sharhOpenCourse(\'' + c.id + '\')">' + esc(c.title) + "</button>";
+      }).join("");
+    }
+    window.sharhRenderChapters();
   };
   window.sharhSetTerm = function (t) {
     state.term = t; state.unit = 0;
@@ -96,7 +116,7 @@
     var idxOf = {};
     tLessons.forEach(function (x, i) { idxOf[x.lesson.id] = i; });
 
-    side.innerHTML = '<div class="qside-head">قائمة الفصول</div>' +
+    side.innerHTML = '<div class="qside-head">الوحدات</div>' +
       units.map(function (u, i) {
         var d = unitDoneCount(u), locked = d === 0;
         return '<div class="qside-item' + (i === state.unit ? " active" : "") + '" onclick="sharhOpenUnit(' + i + ')">' +
@@ -106,7 +126,7 @@
       }).join("");
 
     var u = units[state.unit];
-    var head = '<div class="qchead"><div><h2>' + esc(u.title) + '</h2><small>' + esc(u.subtitle || "") + " · " + esc(c.title) + " · الفصل " + (offset + state.unit + 1) + " · " + u.lessons.length + ' دروس</small></div></div>';
+    var head = '<div class="qchead"><div><h2>' + esc(u.title) + '</h2><small>' + esc(u.subtitle || "") + " · " + esc(c.title) + " · " + u.lessons.length + ' فصول</small></div></div>';
 
     var next = -1;
     tLessons.forEach(function (x, i) { if (next < 0 && !isDone(x.lesson.id)) next = i; });
@@ -115,7 +135,7 @@
       var done = isDone(l.id), open = !done && ti === next;
       var cls = done ? "done" : (open ? "open" : "locked");
       var row = '<div class="qrow ' + cls + '" onclick="sharhOpenLesson(\'' + l.id + '\')">' +
-        '<span class="qnum">' + (ti + 1) + "</span>" +
+        '<span class="qnum">' + (l.ch || (ti + 1)) + "</span>" +
         '<span class="qt">' + esc(l.title) + "</span>" +
         '<span class="qcheck">' + (done ? "✓" : "") + "</span></div>";
       (afterMap[ti] || []).forEach(function (d) { row += window.sharhExamRow(d); });
@@ -168,10 +188,8 @@
   if (typeof origGo === "function") {
     window.go = function (p) {
       origGo(p);
-      var t = { langs: "اختيار القسم", chapters: "الفصول والدروس", books: "الكتب" }[p];
+      var t = { langs: "الشرح", books: "الكتب" }[p];
       if (t) { var el = document.getElementById("topTitle"); if (el) el.textContent = t; }
-      if (p === "langs") window.sharhRenderLangs();
-      if (p === "chapters") window.sharhRenderChapters();
       if (p === "board" && window.sharhBoardFit) setTimeout(window.sharhBoardFit, 40);
     };
   }

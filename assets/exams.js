@@ -36,8 +36,9 @@
       defs.push({
         id: "q:" + c.id + ":" + term + ":" + k,
         kind: "quiz",
-        title: "امتحان بعد الدرسين: " + pair.map(function (x) { return x.lesson.title; }).join(" + "),
-        short: "امتحان الدرسين " + (k * 2 + 1) + " و" + (k * 2 + 2),
+        title: "اختبار منتصف الطريق — الدرسين: " + pair.map(function (x) { return x.lesson.title; }).join(" + "),
+        short: "اختبار منتصف الطريق",
+        pair: "الدرسين " + (k * 2 + 1) + " و" + (k * 2 + 2),
         lessons: pair.map(function (x) { return x.lesson; }),
         after: k * 2 + 1
       });
@@ -211,7 +212,7 @@
     var icon = def.kind === "quiz" ? "؟" : def.kind === "mid" ? "◈" : "★";
     return '<div class="qrow examrow ' + def.kind + '" onclick="sharhStartExam(\'' + def.id + '\')">' +
       '<span class="qnum">' + icon + "</span>" +
-      '<span class="qt">' + esc(def.short) + '<small class="exsmall"> · 10 أسئلة · تصحيح تلقائي</small></span>' +
+      '<span class="qt">' + esc(def.short) + '<small class="exsmall">' + (def.pair ? " · " + esc(def.pair) : "") + " · 10 أسئلة · تصحيح تلقائي</small></span>" +
       (r ? '<span class="exscore">' + r.score + "/" + r.total + "</span>" : '<span class="exstart">ابدأ</span>') +
       "</div>";
   };
