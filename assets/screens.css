@@ -508,3 +508,24 @@ main{background:transparent}
   .qchead{flex-direction:column;align-items:stretch;gap:10px}
   .qchead .btn.primary{width:100%}
 }
+/* ===== كارت الفصل والقائمة زي كيرو بالمليمتر ===== */
+.qside-item{position:relative;padding:14px 16px 14px 44px;min-height:52px;font-size:14px;border-bottom:1px solid #eceef3}
+.qside-item .qs-title{font-weight:700;color:#3a3f4d}
+.qside-item .qs-chev{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#fff;font-size:15px}
+.qside-item.active{border-radius:0;margin:0;background:#1a195b}
+.qside-item.active:before{display:none}
+.qside-item.active .qs-title{color:#fff}
+.qside-item .qs-lock{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:15px;opacity:.8}
+.qside-item .qs-badge{position:absolute;left:6px;top:4px;background:#2f6fd0;color:#fff;border-radius:3px;font-size:9px;font-weight:800;padding:1px 5px;letter-spacing:.5px}
+.qside-item.rev-ch .qs-title{color:#8a6a12;text-decoration:underline;text-decoration-color:#e8b93b;text-decoration-thickness:2px;text-underline-offset:4px}
+.qside-item.active.rev-ch .qs-title{color:#fff;text-decoration-color:#e8b93b}
+/* كارت الفصل: باند غامق بألماسات + صندوق وصف فيه الشخصية */
+.qchead2{padding:0;overflow:hidden;display:block}
+.qch-band{background:#1f1f24;color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px;
+  clip-path:polygon(0 0,100% 0,100% 78%,94% 100%,0 100%)}
+.qch-band .qch-dm{letter-spacing:3px;font-size:15px;color:#6c6c78}
+.qch-band .qch-dm .chdm.on{color:#fff}
+.qch-band .qch-t{font-weight:800;font-size:15px;color:#fff}
+.qch-desc{display:flex;align-items:center;gap:12px;margin:10px;border:1px solid #dfe3ea;border-radius:8px;padding:12px 14px;background:#fbfbfc}
+.qch-txt{flex:1;color:#3a3f4d;font-size:13.5px;line-height:1.9;text-align:right}
+.qch-av{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid #e2e6ee;flex:0 0 auto}
