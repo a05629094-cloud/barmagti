@@ -144,12 +144,55 @@
   if (typeof origGo === "function") {
     window.go = function (p) {
       origGo(p);
-      var t = { langs: "اختيار القسم", chapters: "الفصول والدروس" }[p];
+      var t = { langs: "اختيار القسم", chapters: "الفصول والدروس", books: "الكتب" }[p];
       if (t) { var el = document.getElementById("topTitle"); if (el) el.textContent = t; }
       if (p === "langs") window.sharhRenderLangs();
       if (p === "chapters") window.sharhRenderChapters();
+      if (p === "board" && window.sharhBoardFit) setTimeout(window.sharhBoardFit, 40);
     };
   }
+
+
+  /* ---------- ملء الشاشة ---------- */
+  function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function enterFs(el) {
+    var fn = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+    if (!fn) return null;
+    try { var r = fn.call(el); return (r && r.then) ? r : Promise.resolve(); } catch (e) { return null; }
+  }
+  function exitFs() {
+    var fn = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+    if (!fn) return;
+    try { fn.call(document); } catch (e) {}
+  }
+  function afterFs() {
+    var btn = document.getElementById("fsBtn");
+    if (btn) btn.textContent = fsEl() ? "⛶ خروج من ملء الشاشة" : "⛶ ملء الشاشة";
+    document.body.classList.toggle("isfs", !!fsEl());
+    if (window.sharhBoardFit) setTimeout(window.sharhBoardFit, 120);
+    window.dispatchEvent(new Event("resize"));
+  }
+  window.sharhToggleFullscreen = function () {
+    if (fsEl()) { exitFs(); setTimeout(afterFs, 150); return; }
+    var p = enterFs(document.documentElement);
+    if (p) p.then(function () { setTimeout(afterFs, 150); }).catch(function () { fakeFs(); });
+    else fakeFs();
+  };
+  function fakeFs() {
+    document.body.classList.toggle("isfs");
+    var btn = document.getElementById("fsBtn");
+    if (btn) btn.textContent = document.body.classList.contains("isfs") ? "⛶ خروج من ملء الشاشة" : "⛶ ملء الشاشة";
+    if (window.sharhBoardFit) setTimeout(window.sharhBoardFit, 120);
+  }
+  window.toggleFullscreen = window.sharhToggleFullscreen;
+  document.addEventListener("fullscreenchange", afterFs);
+  document.addEventListener("webkitfullscreenchange", afterFs);
+  window.addEventListener("load", function () {
+    var btns = document.querySelectorAll("header .topbtn");
+    for (var i = 0; i < btns.length; i++) {
+      if (/ملء الشاشة/.test(btns[i].textContent)) { btns[i].id = "fsBtn"; btns[i].setAttribute("onclick", "window.sharhToggleFullscreen()"); break; }
+    }
+  });
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { window.sharhRenderLangs(); });
   else window.sharhRenderLangs();

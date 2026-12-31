@@ -70,3 +70,81 @@
   .qmain{width:100%;order:1}
   .qside-item.active:before{display:none}
 }
+
+/* ============ 3) السبورة الذكية ============ */
+.btop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#0d192a;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:10px}
+.btool{background:#11243a;border:1px solid var(--line);color:#cfe0f1;border-radius:9px;min-width:38px;height:36px;padding:0 10px;font-size:15px;cursor:pointer}
+.btool:hover{border-color:#3f6f9c}
+.btool.active{background:#ff9826;border-color:#ff9826;color:#101827;font-weight:bold}
+.bsep{width:1px;height:24px;background:var(--line);margin:0 3px}
+.bpal{display:flex;gap:6px;align-items:center}
+.bsw{width:26px;height:26px;border-radius:50%;border:2px solid #ffffff33;cursor:pointer;padding:0}
+.bsw.active{outline:3px solid #fff;outline-offset:1px}
+.bmore{width:30px;height:28px;border:1px solid var(--line);border-radius:8px;background:#11243a;padding:2px;cursor:pointer}
+.bwidths{display:flex;gap:4px}
+.bw{width:34px;height:34px;border-radius:9px;background:#11243a;border:1px solid var(--line);display:grid;place-items:center;cursor:pointer}
+.bw span{display:block;background:#cfe0f1;border-radius:50%}
+.bw.active{border-color:#ff9826;background:#1b2f49}
+.bw.active span{background:#ffb35c}
+.bspacer{flex:1}
+.bhint{color:var(--muted);font-size:12px}
+.bcanvas{position:relative;background:#fff;border-radius:12px;overflow:hidden;height:calc(100vh - 290px);min-height:380px;box-shadow:0 6px 18px #0006}
+.bcanvas canvas{display:block;position:absolute;inset:0;touch-action:none;cursor:crosshair}
+.bpages{display:flex;gap:8px;overflow-x:auto;padding:10px 2px}
+.bpage{position:relative;width:66px;height:46px;border-radius:8px;background:#fff;border:2px solid var(--line);cursor:pointer;flex:0 0 auto}
+.bpage.active{border-color:#ff9826;box-shadow:0 0 0 2px #ff982655}
+.bpn{position:absolute;inset:0;display:grid;place-items:center;color:#1a2a44;font-weight:bold;font-size:14px}
+.bpx{position:absolute;top:-7px;left:-7px;width:20px;height:20px;border-radius:50%;background:#ef4444;color:#fff;border:0;font-size:13px;line-height:1;cursor:pointer;padding:0}
+.bpageadd{width:46px;height:46px;border-radius:8px;border:2px dashed #3f6f9c;background:transparent;color:#9fc4e8;font-size:18px;cursor:pointer;flex:0 0 auto}
+@media(max-width:650px){.bcanvas{height:calc(100vh - 340px);min-height:320px}.bsw{width:24px;height:24px}.btool{height:34px;min-width:34px;font-size:14px}}
+
+/* ============ 4) الكتب ============ */
+.bk-lib{display:flex;gap:26px;flex-wrap:wrap;justify-content:center;padding:22px 6px 6px}
+.bk-card{position:relative;width:260px;border-radius:16px;cursor:pointer;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.35);transition:transform .16s,box-shadow .16s;background:#12233a}
+.bk-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.45)}
+.bk-card.js{background:linear-gradient(150deg,#8f5fd0,#6b46b0)}
+.bk-card.py{background:linear-gradient(150deg,#12a3ad,#0a6f84)}
+.bk-spine{position:absolute;top:0;bottom:0;right:0;width:14px;background:rgba(0,0,0,.22)}
+.bk-cover{padding:30px 24px 22px;min-height:210px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px}
+.bk-t{color:#fff;font-size:27px;font-weight:800;letter-spacing:.4px}
+.bk-sub{color:#f0eaff;font-size:13px}
+.bk-author{margin-top:8px;color:#fff;font-size:13px;border-top:1px solid rgba(255,255,255,.45);padding-top:9px;font-weight:bold}
+.bk-meta{background:rgba(0,0,0,.25);color:#dbe7f6;font-size:12px;padding:9px;text-align:center}
+.bk-toolbar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.bk-paper{background:#fffdf8;color:#1a2437;border-radius:12px;padding:38px 42px;max-width:900px;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.3);line-height:1.95;font-size:15px}
+.bk-head{border-bottom:3px double #c89b45;padding-bottom:16px;margin-bottom:22px;text-align:center}
+.bk-head-t{font-size:30px;font-weight:800;color:#14203d}
+.bk-head-s{color:#4a5a76;font-size:14px;margin-top:6px}
+.bk-head-a{margin-top:10px;font-weight:bold;color:#8a6a1f}
+.bk-h2{font-size:20px;color:#14203d;border-right:5px solid #c89b45;padding-right:10px}
+.bk-toc{color:#33415c;font-size:14px;line-height:2}
+.bk-unit{margin-top:30px;page-break-inside:auto}
+.bk-unit-h{font-size:21px;color:#14203d;background:#f2ecdd;border-radius:8px;padding:8px 12px}
+.bk-unit-sub{color:#6b7a92;font-size:13px;margin:6px 2px 14px}
+.bk-lesson{margin:16px 0 22px;page-break-inside:avoid}
+.bk-lesson h3{font-size:16px;color:#1d3a6b;margin:0 0 8px}
+.bk-lesson p{margin:0 0 10px}
+.bk-code{background:#0f1c30;border-radius:9px;padding:10px 12px;margin:10px 0 4px}
+.bk-code-t{color:#8fb6dd;font-size:11px;margin-bottom:6px}
+.bk-code pre{margin:0;direction:ltr;text-align:left;color:#d9efff;font:13px/1.75 Consolas,monospace;white-space:pre-wrap;unicode-bidi:plaintext}
+.bk-end{margin-top:34px;border-top:1px solid #d8cba9;padding-top:12px;text-align:center;color:#8a6a1f;font-size:13px}
+@media(max-width:650px){.bk-paper{padding:22px 16px}.bk-t{font-size:23px}.bk-lib{gap:16px}.bk-card{width:100%;max-width:320px}}
+@media print{
+  body{background:#fff!important}
+  header,aside,.topmid,.asidefoot,.bk-toolbar,#sharhStats,.qback{display:none!important}
+  .layout{display:block!important}
+  main{padding:0!important}
+  .page{display:none!important}
+  #page-books{display:block!important}
+  .bk-paper{box-shadow:none;max-width:none;border-radius:0;padding:0;background:#fff;font-size:12pt}
+  .bk-unit-h{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bk-code{background:#f4f4f4!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bk-code pre{color:#111!important}
+}
+
+/* ملء الشاشة */
+body.isfs header,body.isfs aside{display:none!important}
+body.isfs .layout{display:block!important}
+body.isfs main{padding:8px!important}
+body.isfs .bcanvas{height:calc(100vh - 96px)!important}
+body.isfs #page-board .bpages{padding:4px 2px}

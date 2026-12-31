@@ -42,17 +42,6 @@
   window.renderLessons = function () {
     var box = document.getElementById("lessonList");
     if (!box) return;
-    var mine = myLessons();
-    var mineHtml = "";
-    if (mine.length) {
-      mineHtml = '<div class="sectionhead" style="margin:0 0 8px"><h2 style="font-size:17px">✍️ دروسي اللي كتبتها</h2><span class="muted">' + mine.length + ' درس</span></div>' +
-        '<div class="list" style="margin-bottom:18px">' + mine.map(function (l, i) {
-          return '<div class="item"><div><strong>' + esc(l.name) + "</strong><small>" + esc(l.desc || "بدون وصف") + "</small></div>" +
-            '<div class="itemactions"><button class="smallbtn" onclick="openLesson(' + i + ')">فتح وشرح</button>' +
-            '<button class="smallbtn" onclick="editLesson(' + i + ')">تعديل</button>' +
-            '<button class="smallbtn" onclick="deleteLesson(' + i + ')">حذف</button></div></div>';
-        }).join("") + "</div>";
-    }
     var courseHtml = COURSES.map(function (co) {
       var units = co.units.map(function (u, ui) {
         var rows = u.lessons.map(function (l, li) {
@@ -65,7 +54,7 @@
       }).join("");
       return '<div class="sectionhead" style="margin:16px 0 8px"><h2 style="font-size:17px">' + co.emoji + " " + esc(co.title) + '</h2><span class="muted">' + co.units.reduce(function (a, u) { return a + u.lessons.length; }, 0) + " درس</span></div>" + units;
     }).join("");
-    box.innerHTML = mineHtml + (courseHtml || '<div class="empty">لا توجد دروس.</div>');
+    box.innerHTML = courseHtml || '<div class="empty">لا توجد دروس.</div>';
   };
 
   /* ---------- وضع الشرح ---------- */
