@@ -269,3 +269,50 @@ body.sidebar-collapsed main{grid-column:1/-1}
 .ls-ava.s{background:#2a1a4d;border:2px solid #7c5cff;overflow:hidden;padding:0}
 .ls-ava .ls-ini{font-size:18px;font-weight:800;color:#ffd07a}
 .ls-ava.t{background:linear-gradient(135deg,#2b3f63,#1b2c44);border:2px solid #3d5b82}
+/* ===== صفحة الدرس: شكل كيرو الفاتح بألوان هويتنا ===== */
+#page-lesson-view{background:#eef1f6}
+#page-lesson-view .lessonhead{background:#fff;border:1px solid #d7dce6;border-radius:10px;padding:14px 18px;margin-bottom:14px}
+#page-lesson-view .lessonhead h2{color:#141F3D}
+#page-lesson-view .lessonhead .muted{color:#6b7688}
+.ls-wrap{max-width:880px}
+.ls-card{background:#fff;border:1px solid #d7dce6;border-radius:12px;padding:24px;box-shadow:0 2px 8px rgba(20,31,61,.06);color:#26303f}
+.ls-h{color:#141F3D;font-size:20px;font-weight:800}
+.ls-crumb{color:#6b7688;font-size:13px}
+.ls-stepdot{width:34px;height:34px;background:#eef1f6;color:#6b7688;border:1px solid #d7dce6;font-weight:800}
+.ls-stepdot.done{background:#4aa3f0;color:#fff;border-color:#4aa3f0}
+.ls-stepdot.now{background:#141F3D;color:#ffd07a;border-color:#141F3D}
+.ls-objs{color:#2c3546}
+.ls-objs li::marker{color:#C89B45}
+.ls-bub .ls-msg{background:#f7f9fc;border:1px solid #dde3ec;color:#26303f}
+.ls-bub.s .ls-msg{background:#fffaf0;border-color:#f0e2c2}
+.ls-who{color:#8a6a1f}
+.ls-ava.t{background:#141F3D;border-color:#141F3D}
+.ls-ava .ls-ini{color:#ffd07a}
+.ls-ava.s{background:#fff;border:2px solid #C89B45}
+.ls-q{color:#141F3D;font-weight:700}
+.ls-opt{background:#fff;border:1px solid #d7dce6;color:#26303f}
+.ls-opt:hover{border-color:#141F3D;background:#f7f9fc}
+.ls-opt.sel{border-color:#141F3D;background:#eef2fb;box-shadow:0 0 0 2px rgba(20,31,61,.08)}
+.ls-fb .ok{color:#1e8a4c}.ls-fb .no{color:#c0562a}
+.ls-sub{color:#6b7688}
+.ls-code{background:#0b1626;border:1px solid #0b1626}
+.ls-task{background:#f7f9fc;border:1px solid #dde3ec;border-inline-start:4px solid #C89B45;color:#26303f}
+.ls-out{background:#f2f4f8;border:1px dashed #c9d1de}
+.ls-out-t{color:#5c6b80}
+.ls-out pre{color:#1f7a4d}
+.ls-editor{background:#0b1626;border:1px solid #0b1626;color:#e6f0ff}
+.ls-console{background:#0b1626;border:1px solid #0b1626}
+.ls-console .ls-out-t{color:#8fb6dd}
+.ls-console pre{color:#9ff2c9}
+.ls-card .btn{background:#fff;border:1px solid #cfd6e2;color:#141F3D}
+.ls-card .btn:hover{background:#f2f5fa}
+.ls-card .btn.primary{background:#141F3D;border-color:#141F3D;color:#fff}
+.ls-card .btn.primary:hover{background:#1d2c53}
+.ls-card .btn:disabled{opacity:.45;cursor:not-allowed}
+.ls-card .btn.small{position:static;margin-top:8px;font-size:12px;padding:6px 12px}
+#page-lesson-view.active{background:#eef1f6!important}
+.ls-head{margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid #e6eaf1}
+.qside-head{background:#1a195b;color:#fff;font-weight:800;padding:12px 14px;font-size:14px}
+.qrow.reviewrow{background:#eef6ff;border:1px solid #cfe3f7}
+.qrow.reviewrow .qnum{background:#dbeafe;color:#1d4ed8}
+.qchead .btn.primary{flex:0 0 auto}

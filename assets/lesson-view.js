@@ -6,7 +6,7 @@
   var BANK = window.QUESTION_BANK || {};
   var TEACHER = "علي";
   var STUDENT = "فيو";
-  var OWL = "🦉";
+  var OWL = '<img class="ls-owl" src="vio-avatar.png" alt="فيو">';
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -66,7 +66,7 @@
   function bubble(who, text) {
     var isT = who === "t";
     return '<div class="ls-bub ' + (isT ? "t" : "s") + '">' +
-      '<div class="ls-ava">' + (isT ? "🧑‍🏫" : OWL) + "</div>" +
+      '<div class="ls-ava' + (isT ? " t" : " s") + '">' + (isT ? '<span class="ls-ini">ع</span>' : OWL) + "</div>" +
       '<div class="ls-msg"><div class="ls-who">' + (isT ? TEACHER : STUDENT) + "</div><div>" + esc(text) + "</div></div>" +
       "</div>";
   }
@@ -91,16 +91,14 @@
 
     /* 1 — الأهداف */
     steps.push(
-      '<div class="ls-head"><div class="ls-crumb">' + esc(c.title) + " › " + esc(u.title) + " › " + esc(l.title) + "</div>" + stepBar(0) + "</div>" +
-      '<div class="ls-card"><h2 class="ls-h">ما ستتعلمه في هذا الدرس</h2>' +
+      '<div class="ls-card"><div class="ls-head"><div class="ls-crumb">' + esc(c.title) + " › " + esc(u.title) + " › " + esc(l.title) + "</div>" + stepBar(0) + '</div><h2 class="ls-h">ما ستتعلمه في هذا الدرس</h2>' +
         '<ul class="ls-objs">' + objectives(l).map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") + "</ul>" +
         '<button class="btn primary ls-next">التالي ←</button></div>'
     );
 
     /* 2 — الحوار */
     steps.push(
-      '<div class="ls-head"><div class="ls-crumb">' + esc(c.title) + " › " + esc(u.title) + " › " + esc(l.title) + "</div>" + stepBar(1) + "</div>" +
-      '<div class="ls-card"><h2 class="ls-h">حوار بين ' + TEACHER + " و" + STUDENT + "</h2>" +
+      '<div class="ls-card"><div class="ls-head"><div class="ls-crumb">' + esc(c.title) + " › " + esc(u.title) + " › " + esc(l.title) + "</div>" + stepBar(1) + '</div><h2 class="ls-h">حوار بين ' + TEACHER + " و" + STUDENT + "</h2>" +
         '<div class="ls-dialog">' + L.map(function (b) { return bubble(b.who, b.text); }).join("") + "</div>" +
         '<button class="btn primary ls-next">التالي ←</button></div>'
     );
@@ -113,14 +111,12 @@
         '<div class="ls-fb" id="lsFb"></div><button class="btn primary ls-next" id="lsQNext" disabled>التالي ←</button>'
       : '<p class="muted">مفيش سؤال في الدرس ده.</p><button class="btn primary ls-next">التالي ←</button>';
     steps.push(
-      '<div class="ls-head"><div class="ls-crumb">' + esc(c.title) + " › " + esc(u.title) + " › " + esc(l.title) + "</div>" + stepBar(2) + "</div>" +
-      '<div class="ls-card">' + bubble("t", "قبل ما نجرّب، سؤال سريع:") + qHtml + "</div>"
+      '<div class="ls-card"><div class="ls-head"><div class="ls-crumb">' + esc(c.title) + " › " + esc(u.title) + " › " + esc(l.title) + "</div>" + stepBar(2) + '</div>' + bubble("t", "قبل ما نجرّب، سؤال سريع:") + qHtml + "</div>"
     );
 
     /* 4 — هيا نجرّب */
     steps.push(
-      '<div class="ls-head"><div class="ls-crumb">' + esc(c.title) + " › " + esc(u.title) + " › " + esc(l.title) + "</div>" + stepBar(3) + "</div>" +
-      '<div class="ls-card"><h2 class="ls-h">هيا نجرّب!</h2>' +
+      '<div class="ls-card"><div class="ls-head"><div class="ls-crumb">' + esc(c.title) + " › " + esc(u.title) + " › " + esc(l.title) + "</div>" + stepBar(3) + '</div><h2 class="ls-h">هيا نجرّب!</h2>' +
         '<div class="ls-sub">أدخل نفس البرنامج كما في الأسفل</div>' +
         '<div class="ls-code"><pre id="lsCode">' + esc(l.example || "") + '</pre><button class="btn small" id="lsCopy">نسخ النص</button></div>' +
         '<div class="ls-task">' + (l.task || "") + "</div>" +
@@ -134,8 +130,7 @@
 
     /* 5 — النقاط الأساسية */
     steps.push(
-      '<div class="ls-head"><div class="ls-crumb">' + esc(c.title) + " › " + esc(u.title) + " › " + esc(l.title) + "</div>" + stepBar(4) + "</div>" +
-      '<div class="ls-card"><h2 class="ls-h">تحقق من النقاط الأساسية</h2>' +
+      '<div class="ls-card"><div class="ls-head"><div class="ls-crumb">' + esc(c.title) + " › " + esc(u.title) + " › " + esc(l.title) + "</div>" + stepBar(4) + '</div><h2 class="ls-h">تحقق من النقاط الأساسية</h2>' +
         '<ul class="ls-objs">' + (l.intro || []).map(function (p) { return "<li>" + p + "</li>"; }).join("") + "</ul>" +
         '<button class="btn primary" id="lsGot">فهمت</button></div>'
     );
@@ -144,8 +139,7 @@
     var prev = found.index > 0 ? found.all[found.index - 1].lesson : null;
     var next = found.index + 1 < found.all.length ? found.all[found.index + 1].lesson : null;
     steps.push(
-      '<div class="ls-head"><div class="ls-crumb">' + esc(c.title) + " › " + esc(u.title) + " › " + esc(l.title) + "</div>" + stepBar(5) + "</div>" +
-      '<div class="ls-card"><h2 class="ls-h">خلصت الدرس ✅</h2>' +
+      '<div class="ls-card"><div class="ls-head"><div class="ls-crumb">' + esc(c.title) + " › " + esc(u.title) + " › " + esc(l.title) + "</div>" + stepBar(5) + '</div><h2 class="ls-h">خلصت الدرس ✅</h2>' +
         '<p class="muted">تقدر تراجع الدرس بالاختبار من صفحة الفصل، أو تكمل للدرس اللي بعده.</p>' +
         '<div class="ls-row">' +
           (prev ? '<button class="btn" data-open="' + prev.id + '">← الدرس السابق</button>' : "") +
