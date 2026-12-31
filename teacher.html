@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>برمجتي | استوديو التدريس</title>
+<link rel="icon" href="ali-logo.png">
+<style>
+:root{--bg:#070d18;--panel:#0d192a;--panel2:#11243a;--line:#294765;--blue:#18baff;--orange:#ff9826;--txt:#edf5ff;--muted:#91a7c0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 60% -20%,#1a385b 0,transparent 42%),var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:10px 22px;border-bottom:1px solid var(--line);background:#081321;position:sticky;top:0;z-index:8}
+.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:bold}.mark{width:44px;height:44px;border-radius:13px;overflow:hidden;background:linear-gradient(135deg,#ffb33c,#ff681b);display:grid;place-items:center}.mark img{width:100%;height:100%;object-fit:cover}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:4px;font-weight:normal}.topmid{border:1px solid var(--line);border-radius:30px;padding:11px 25px;background:#0b1828}.topbtn,.btn{border:1px solid #355474;background:linear-gradient(#172b43,#0c192a);padding:10px 14px;border-radius:10px}.btn:hover,.topbtn:hover{border-color:var(--blue)}.primary{background:linear-gradient(135deg,#ffb13b,#ff7818);border:0;color:#101827;font-weight:bold}.blue{background:linear-gradient(135deg,#087fc5,#07528f);border:0}
+.layout{display:grid;grid-template-columns:225px 1fr;min-height:calc(100vh - 76px)}aside{background:#091422;border-left:1px solid var(--line);padding:16px 11px;display:flex;flex-direction:column;gap:7px}.nav{width:100%;text-align:right;border:1px solid transparent;background:transparent;padding:13px 14px;border-radius:11px;color:#c8d8e9;display:flex;align-items:center;gap:12px}.nav i{font-style:normal;color:var(--blue);font-size:20px;width:24px;text-align:center}.nav.active{background:linear-gradient(90deg,#ff98262c,#142b44);border-color:#a65c24;color:#fff;box-shadow:inset -3px 0 var(--orange)}.asidefoot{margin-top:auto;padding:15px;border:1px solid var(--line);border-radius:13px;background:#10243a;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}
+main{padding:20px;min-width:0}.page{display:none}.page.active{display:block}.hero{border:1px solid #345b81;border-radius:17px;min-height:250px;padding:34px;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(110deg,#0b1a2e,#12385a 58%,#091629);box-shadow:0 0 30px #129eff18}.hero:after{content:"</>";position:absolute;left:35px;bottom:-40px;font:bold 175px Consolas;color:#1abaff1c;transform:rotate(-12deg)}.hero .content{position:relative;z-index:1}.eyebrow{display:inline-block;background:var(--orange);color:#111827;padding:7px 15px;border-radius:20px;font-weight:bold}.hero h1{font-size:clamp(32px,4vw,52px);margin:12px 0}.hero h1 em{font-style:normal;color:var(--blue)}.hero p{color:#c1d4e8;margin:0 0 20px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}.sectionhead h2{font-size:19px;margin:0}.muted{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{background:linear-gradient(150deg,#11243a,#0b1626);border:1px solid var(--line);border-radius:14px;padding:17px;min-width:0}.card h3{margin:0 0 9px}.card p{color:var(--muted);font-size:13px;line-height:1.7}.bigicon{font-size:27px;color:var(--blue);margin-bottom:10px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.field{background:#071321;border:1px solid #2a4868;color:var(--txt);padding:11px;border-radius:9px;width:100%;outline:none}.field:focus{border-color:var(--blue)}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.list{display:grid;gap:9px}.item{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#0d1d30;border:1px solid var(--line);border-radius:11px;padding:13px}.item strong{display:block;margin-bottom:5px}.item small{color:var(--muted)}.itemactions{display:flex;gap:7px;flex-wrap:wrap}.smallbtn{padding:7px 10px;border-radius:8px;border:1px solid #345575;background:#142941;font-size:12px}
+.lesson-view{display:none}.lesson-view.active{display:block}.lessonhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.lessoncontent{background:linear-gradient(145deg,#11243a,#0b1728);border:1px solid var(--line);border-radius:15px;padding:25px;min-height:300px;line-height:1.9}.lessoncontent h1,.lessoncontent h2{color:var(--blue)}.lessoncontent img{max-width:100%;border-radius:10px}.lessoncontent video{max-width:100%}.lessoncontent code{background:#06101d;border:1px solid #24405c;border-radius:6px;padding:1px 6px;direction:ltr;display:inline-block}.lessoncontent pre{background:#050b14;border:1px solid #254361;border-radius:9px;padding:14px;direction:ltr;text-align:left;overflow:auto;font:14px/1.7 Consolas,monospace;color:#d9efff}.lesson-tools{position:fixed;left:14px;top:42%;z-index:7;display:flex;flex-direction:column;gap:8px}.floattool{width:46px;height:46px;border-radius:13px;border:1px solid #3d6488;background:#10243a;box-shadow:0 5px 20px #0008;font-size:20px}.floattool:hover{background:#17436a;border-color:var(--blue)}.drawer{position:fixed;left:70px;top:17%;width:min(540px,calc(100vw - 90px));height:68vh;z-index:9;background:#0a1524;border:1px solid #3b6286;border-radius:15px;box-shadow:0 15px 60px #000b;display:none;overflow:hidden}.drawer.show{display:flex;flex-direction:column}.drawerhead{display:flex;justify-content:space-between;padding:12px 15px;background:#11243a;border-bottom:1px solid var(--line)}.drawerbody{padding:12px;overflow:auto;flex:1}.code{width:100%;height:100%;min-height:300px;resize:vertical;background:#050b14;color:#d9efff;border:1px solid #254361;border-radius:9px;padding:14px;direction:ltr;text-align:left;font:14px/1.7 Consolas,monospace}.editorgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.editorgrid iframe{width:100%;height:330px;background:white;border:1px solid #34506e;border-radius:9px}.boardwrap{height:420px;background:#f7f9fc;border-radius:10px;overflow:hidden}.boardwrap canvas{width:100%;height:100%;touch-action:none;display:block;cursor:crosshair}.boardtools{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}.boardtools button{background:#18314c;border:1px solid #355879;border-radius:8px;padding:7px 11px}.boardtools input{width:35px;height:32px}.formbox{max-width:760px}.formbox label{display:block;margin:12px 0 6px;color:#c9d9eb}.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed #35516e;border-radius:12px}.certificate{background:linear-gradient(135deg,#10253d,#091522);border:5px double #e6ae54;padding:28px;text-align:center;min-height:230px;border-radius:12px}.certificate h2{color:#f5c66e;font-size:27px}.certificate .certname{font-size:24px;color:white;border-bottom:1px solid #9bb1c9;display:inline-block;min-width:220px;padding:10px}.toast{position:fixed;bottom:18px;left:18px;background:#102c43;border:1px solid var(--blue);padding:12px 18px;border-radius:10px;display:none;z-index:20}.toast.show{display:block}
+@media(max-width:950px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.editorgrid{grid-template-columns:1fr}.topmid{display:none}}
+@media(max-width:650px){header{height:auto;flex-wrap:wrap;gap:8px}.layout{display:block}aside{flex-direction:row;overflow:auto;padding:8px}.nav{width:auto;white-space:nowrap;padding:9px}.asidefoot{display:none}main{padding:12px}.grid{grid-template-columns:1fr}.hero{padding:22px;min-height:220px}.hero:after{font-size:100px}.lesson-tools{left:7px}.drawer{left:58px;top:20%;height:65vh}.row{flex-direction:column}.item{align-items:flex-start;flex-direction:column}}
+/* إضافات برمجتي */
+.statcard{display:flex;align-items:center;gap:13px}
+.statcard b{font-size:29px;color:var(--blue);line-height:1.2;display:block}
+.statcard span{font-size:12px;color:var(--muted)}
+.statcard .ic{font-size:26px;color:var(--orange)}
+.unitblock{margin-bottom:13px}
+.unitblock .unithead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-radius:11px;background:linear-gradient(90deg,#142b44,#0d1d30);border:1px solid var(--line);margin-bottom:9px}
+.unitblock .unithead b{font-size:15px}
+.chip{display:inline-block;font-size:11px;padding:2px 9px;border-radius:20px;border:1px solid #2b4a68;color:#9fc4e6;margin-inline-start:6px}
+.mini{height:7px;border-radius:99px;background:#0a1725;overflow:hidden;min-width:80px;border:1px solid #23405c}
+.mini i{display:block;height:100%;background:var(--blue)}
+.pinwrap{max-width:430px;margin:9vh auto}
+.pinwrap .card{padding:26px;text-align:center}
+.pinwrap .field{text-align:center;letter-spacing:6px;margin:8px 0}
+.pinlogo{width:78px;height:78px;border-radius:50%;margin:0 auto 12px;display:block;box-shadow:0 8px 24px #0008}
+.settings{position:fixed;top:84px;left:18px;z-index:12;background:#0d1d30;border:1px solid var(--line);border-radius:12px;padding:10px;display:none;box-shadow:0 15px 40px #000a}
+.settings.show{display:block}
+.settings button{display:block;width:100%;text-align:right;padding:9px 12px;border-radius:8px;border:1px solid transparent;background:transparent;color:#cfe0f1}
+.settings button:hover{background:#142941;border-color:#345575}
+</style>
+</head>
+<body>
+
+<div id="pinGate" class="pinwrap" style="display:none">
+  <div class="card">
+    <img class="pinlogo" src="ali-logo.png" alt="برمجتي">
+    <h3 id="pinTitle">لوحة الأستاذ</h3>
+    <p class="muted" id="pinHint">اكتب الكود السري بتاعك.</p>
+    <input class="field" id="pin1" type="password" inputmode="numeric" placeholder="الكود السري">
+    <input class="field" id="pin2" type="password" inputmode="numeric" placeholder="اكتبه تاني" style="display:none">
+    <div class="toolbar" style="justify-content:center"><button class="btn primary" id="pinGo">دخول</button></div>
+    <p class="muted" id="pinFoot" style="margin-top:8px">لو نسيت الكود: امسح بيانات الموقع من المتصفح وهيتعمل من جديد.</p>
+  </div>
+</div>
+
+<div id="studio" style="display:none">
+<header>
+  <div class="brand"><div class="mark"><img src="ali-logo.png" alt=""></div><div>برمجتي<small>استوديو التدريس</small></div></div>
+  <div class="topmid" id="topTitle">استوديو التدريس</div>
+  <div class="row" style="flex:0 0 auto"><button class="topbtn" onclick="toggleFullscreen()">⛶ ملء الشاشة</button><button class="topbtn" id="gearBtn">⚙</button></div>
+</header>
+<div class="settings" id="settings">
+  <button onclick="changePin()">🔑 تغيير الكود السري</button>
+  <button onclick="logout()">🔒 خروج</button>
+</div>
+
+<div class="layout">
+<aside>
+  <button class="nav active" data-page="home"><i>⌂</i> الرئيسية</button>
+  <button class="nav" data-page="students"><i>☺</i> الطلبة والتقدم</button>
+  <button class="nav" data-page="lessons"><i>▤</i> إدارة الدروس</button>
+  <button class="nav" data-page="board"><i>✎</i> السبورة المستقلة</button>
+  <button class="nav" data-page="editor"><i>‹/›</i> محرر الأكواد</button>
+  <button class="nav" data-page="certificates"><i>✦</i> إدارة الشهادات</button>
+  <div class="asidefoot"><b style="color:var(--blue);font-size:22px">⌘</b><br>مساحة خاصة بالأستاذ<br>صانع التطبيق: علي أحمد</div>
+</aside>
+
+<main>
+<!-- الرئيسية -->
+<section class="page active" id="page-home">
+  <div class="hero"><div class="content"><span class="eyebrow">لوحة الأستاذ</span><h1>استوديو <em>تدريس البرمجة</em></h1><p>جهّز دروسك، اشرح بطريقتك، وتابع طلبتك في مساحة واحدة.</p><button class="btn primary" onclick="go('lessons')">＋ إدارة الدروس</button></div></div>
+  <div class="sectionhead"><h2>أرقامك</h2><span class="muted">من بيانات برمجتي الحقيقية</span></div>
+  <div class="grid" id="statGrid"></div>
+  <div class="sectionhead"><h2>مساحة عملك</h2><span class="muted">أدوات مستقلة ومنظمة</span></div>
+  <div class="grid">
+    <div class="card"><div class="bigicon">☺</div><h3>الطلبة والتقدم</h3><p>شوف كل طالب واصل لفين، ونقاطه، والدروس اللي خلّصها.</p><button class="btn" onclick="go('students')">فتح متابعة الطلبة ←</button></div>
+    <div class="card"><div class="bigicon">▤</div><h3>إدارة الدروس</h3><p>الدروس الحقيقية بترتيبها، وتقدر تضيف دروسك للشرح.</p><button class="btn" onclick="go('lessons')">فتح إدارة الدروس ←</button></div>
+    <div class="card"><div class="bigicon">✎</div><h3>السبورة الذكية</h3><p>صفحة مستقلة للرسم والكتابة والتوضيح أثناء الشرح.</p><button class="btn" onclick="go('board')">فتح السبورة ←</button></div>
+    <div class="card"><div class="bigicon">‹/›</div><h3>محرر الأكواد</h3><p>اكتب HTML وشغّله واعرض النتيجة مباشرة.</p><button class="btn" onclick="go('editor')">فتح المحرر ←</button></div>
+    <div class="card"><div class="bigicon">✦</div><h3>الشهادات</h3><p>صمّم شهاداتك، وامنحها لطالب من طلبتك باسمه، واطبعها.</p><button class="btn" onclick="go('certificates')">إدارة الشهادات ←</button></div>
+  </div>
+</section>
+
+<!-- الطلبة -->
+<section class="page" id="page-students">
+  <div class="sectionhead"><h2>الطلبة والتقدم</h2><button class="btn" onclick="loadStudents(function(){renderStudents();renderStats();toast('اتحدّث')})">↻ تحديث</button></div>
+  <p class="muted">التقدم بيتسجل على الجهاز اللي الطالب بيشتغل عليه (تابلت الفصل أو موبايله).</p>
+  <div id="studentsList" class="list"></div>
+  <div id="studentDetail"></div>
+</section>
+
+<!-- الدروس -->
+<section class="page" id="page-lessons">
+  <div class="sectionhead"><h2>إدارة الدروس</h2><button class="btn primary" onclick="newLesson()">＋ إضافة درس</button></div>
+  <p class="muted">دي دروس برمجتي الحقيقية بترتيبها وعدد الطلبة اللي خلّصوا كل درس. تقدر تفتح أي درس وتشرحه من هنا.</p>
+  <div id="lessonList"></div>
+  <div class="sectionhead" id="customHead" style="display:none"><h2>دروسي الخاصة</h2><span class="muted">للشرح داخل الاستوديو</span></div>
+  <div id="customList" class="list"></div>
+  <div id="lessonForm" class="card formbox" style="display:none;margin-top:15px">
+    <h3 id="lessonFormTitle">إضافة درس جديد</h3>
+    <label>عنوان الدرس</label><input class="field" id="lessonName" placeholder="مثال: مقدمة في المتغيرات">
+    <label>وصف مختصر</label><input class="field" id="lessonDesc" placeholder="ماذا ستشرح في هذا الدرس؟">
+    <label>محتوى الشرح (يمكنك استخدام تنسيق HTML)</label><textarea class="field" id="lessonBody" rows="9" placeholder="<h2>عنوان الفكرة</h2><p>اكتب شرحك هنا...</p>"></textarea>
+    <div class="toolbar"><button class="btn primary" onclick="saveLesson()">حفظ الدرس</button><button class="btn" onclick="cancelLesson()">إلغاء</button></div>
+  </div>
+</section>
+
+<!-- وضع الشرح -->
+<section class="page" id="page-lesson-view">
+  <div class="lessonhead"><div><div class="muted" id="viewCrumb">وضع الشرح</div><h2 id="viewTitle" style="margin:5px 0">عنوان الدرس</h2></div><button class="btn" onclick="go('lessons')">← العودة للدروس</button></div>
+  <div class="lessoncontent" id="viewBody"></div>
+  <div class="lesson-tools"><button class="floattool" title="فتح محرر الأكواد" onclick="toggleDrawer('editorDrawer')">‹/›</button><button class="floattool" title="فتح السبورة" onclick="toggleDrawer('boardDrawer')">✎</button></div>
+  <div class="drawer" id="editorDrawer"><div class="drawerhead"><b>محرر الأكواد داخل الدرس</b><button class="smallbtn" onclick="toggleDrawer('editorDrawer')">✕</button></div><div class="drawerbody"><div class="toolbar"><button class="btn blue" onclick="runDrawerCode()">▶ تشغيل</button></div><div class="editorgrid"><textarea class="code" id="drawerCode"><h1>مرحباً بعالم البرمجة</h1>
+<p>اكتب الكود وجربه هنا.</p></textarea><iframe id="drawerPreview" title="نتيجة الكود" sandbox="allow-scripts"></iframe></div></div></div>
+  <div class="drawer" id="boardDrawer"><div class="drawerhead"><b>السبورة داخل الدرس</b><button class="smallbtn" onclick="toggleDrawer('boardDrawer')">✕</button></div><div class="drawerbody"><div class="boardtools"><button onclick="boardMode='draw'">✎ قلم</button><button onclick="boardMode='erase'">⌫ ممحاة</button><button onclick="clearCanvas('drawerCanvas')">مسح</button><input type="color" id="drawerColor" value="#0879d1"></div><div class="boardwrap" style="height:330px"><canvas id="drawerCanvas"></canvas></div></div></div>
+</section>
+
+<!-- السبورة -->
+<section class="page" id="page-board">
+  <div class="sectionhead"><h2>السبورة الذكية</h2><span class="muted">صفحة مستقلة</span></div>
+  <div class="card"><div class="boardtools"><button onclick="boardMode='draw'">✎ قلم</button><button onclick="boardMode='erase'">⌫ ممحاة</button><label>لون القلم</label><input type="color" id="mainColor" value="#0879d1"><button onclick="clearCanvas('mainCanvas')">مسح السبورة</button><button onclick="saveCanvas()">حفظ صورة السبورة</button></div><div class="boardwrap"><canvas id="mainCanvas"></canvas></div></div>
+</section>
+
+<!-- محرر الأكواد -->
+<section class="page" id="page-editor">
+  <div class="sectionhead"><h2>محرر الأكواد</h2><span class="muted">صفحة مستقلة للتجربة والتطبيق</span></div>
+  <div class="card"><div class="toolbar"><button class="btn blue" onclick="runMainCode()">▶ تشغيل الكود</button><button class="btn" onclick="document.getElementById('mainCode').value='';runMainCode()">مسح</button><button class="btn" onclick="copyMainCode()">نسخ</button></div><div class="editorgrid"><textarea class="code" id="mainCode"><!DOCTYPE html>
+<html lang="ar">
+<head><meta charset="UTF-8"><style>body{font-family:Arial;text-align:center;padding:35px;background:#eef6ff}h1{color:#0879d1}</style></head>
+<body><h1>مرحباً بعالم البرمجة!</h1><p>جرّب تعديل الكود ثم اضغط تشغيل.</p></body>
+</html></textarea><iframe id="mainPreview" title="معاينة الكود" sandbox="allow-scripts"></iframe></div></div>
+</section>
+
+<!-- الشهادات -->
+<section class="page" id="page-certificates">
+  <div class="sectionhead"><h2>إدارة الشهادات</h2><button class="btn primary" onclick="newCertificate()">＋ إضافة شهادة</button></div>
+  <p class="muted">أضف قوالب شهاداتك، وامنحها لطالب من طلبتك باسمه، أو اكتب أي اسم، واطبعها.</p>
+  <div id="certList" class="list"></div>
+  <div class="card formbox" id="certForm" style="display:none;margin-top:15px"><h3>إضافة قالب شهادة</h3><label>اسم الشهادة</label><input class="field" id="certTitle" placeholder="شهادة إتمام أساسيات البرمجة"><label>اسم الجهة أو الأكاديمية</label><input class="field" id="certOrg" placeholder="برمجتي"><label>نص الشهادة</label><textarea class="field" id="certText" rows="4">تُمنح هذه الشهادة تقديراً لإتمام المتطلبات التعليمية بنجاح.</textarea><div class="toolbar"><button class="btn primary" onclick="saveCertificate()">حفظ القالب</button><button class="btn" onclick="document.getElementById('certForm').style.display='none'">إلغاء</button></div></div>
+  <div id="certPreviewBox" class="card" style="display:none;margin-top:15px">
+    <h3>معاينة وإصدار الشهادة</h3>
+    <label>اختر طالب من طلبتك</label>
+    <select class="field" id="recipientSelect" onchange="pickStudent(this.value)"></select>
+    <label>اسم المستلم</label><input class="field" id="recipient" placeholder="اكتب الاسم هنا">
+    <div class="certificate" id="certificatePreview"><div style="font-size:14px;letter-spacing:3px">شهادة</div><h2 id="previewCertTitle">شهادة تقدير</h2><p id="previewOrg">برمجتي</p><p id="previewCertText"></p><div class="certname" id="previewRecipient">اسم المستلم</div><p style="color:#c5d5e7">التاريخ: <span id="certDate"></span></p></div>
+    <div class="toolbar"><button class="btn primary" onclick="issueCertificate()">إصدار وحفظ</button><button class="btn" onclick="printCertificate()">طباعة / حفظ PDF</button><button class="btn" onclick="document.getElementById('certPreviewBox').style.display='none'">إغلاق</button></div>
+  </div>
+  <div class="sectionhead"><h2>الشهادات اللي منحتها</h2><span class="muted" id="issuedCount"></span></div>
+  <div id="issuedList" class="list"></div>
+</section>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+</div>
+
+<script src="assets/lessons.js"></script>
+<script src="assets/core.js"></script>
+<script>
+/* ===== برمجتي — استوديو التدريس ===== */
+var UNITS = window.UNITS || [];
+var FLAT = [];
+UNITS.forEach(function (u) { u.lessons.forEach(function (l, i) { l._unit = u; l._i = i; FLAT.push(l); }); });
+
+var students = [], boardMode = 'draw', editingLesson = null, activeCert = null, currentStudentId = '';
+var LKEY = 'bm.studio.lessons', CKEY = 'bm.studio.certs', IKEY = 'bm.studio.issued';
+
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function toast(t) { var e = document.getElementById('toast'); e.textContent = t; e.classList.add('show'); setTimeout(function () { e.classList.remove('show'); }, 2300); }
+function readArr(k) { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch (e) { return []; } }
+function writeArr(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+
+/* ---------- بوابة الكود ---------- */
+function hashPin(s) {
+  if (window.crypto && crypto.subtle) {
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode('barmagti:' + s)).then(function (b) {
+      return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+    });
+  }
+  return Promise.resolve('p:' + s);
+}
+function gate() {
+  document.getElementById('studio').style.display = 'none';
+  document.getElementById('pinGate').style.display = 'block';
+  var saved = localStorage.getItem('bm.pin');
+  var t = document.getElementById('pinTitle'), hint = document.getElementById('pinHint'), p2 = document.getElementById('pin2'), foot = document.getElementById('pinFoot');
+  if (saved) { t.textContent = 'لوحة الأستاذ'; hint.textContent = 'اكتب الكود السري بتاعك.'; p2.style.display = 'none'; foot.style.display = 'block'; }
+  else { t.textContent = 'اعمل كود الأستاذ'; hint.textContent = 'الكود ده بيقفل الاستوديو عشان الطلبة ميشوفوه. اكتبه مرتين.'; p2.style.display = 'block'; foot.style.display = 'none'; }
+  document.getElementById('pin1').value = ''; p2.value = '';
+  document.getElementById('pin1').focus();
+}
+document.getElementById('pinGo').onclick = function () {
+  var a = document.getElementById('pin1').value.trim(), b = document.getElementById('pin2').value.trim();
+  var saved = localStorage.getItem('bm.pin');
+  if (!saved) {
+    if (a.length < 4) { toast('خليه 4 أرقام على الأقل'); return; }
+    if (a !== b) { toast('الكودين مش زي بعض'); return; }
+    hashPin(a).then(function (h) { localStorage.setItem('bm.pin', h); openStudio(); });
+    return;
+  }
+  hashPin(a).then(function (h) {
+    if (h === saved) openStudio(); else toast('الكود غلط');
+  });
+};
+document.getElementById('pin1').onkeydown = function (e) { if (e.key === 'Enter') document.getElementById('pinGo').click(); };
+document.getElementById('pin2').onkeydown = function (e) { if (e.key === 'Enter') document.getElementById('pinGo').click(); };
+
+function openStudio() {
+  document.getElementById('pinGate').style.display = 'none';
+  document.getElementById('studio').style.display = 'block';
+  sessionStorage.setItem('bm.studio', '1');
+  loadStudents(function () { renderAll(); });
+}
+function logout() { sessionStorage.removeItem('bm.studio'); document.getElementById('settings').classList.remove('show'); gate(); }
+function changePin() {
+  var v = prompt('اكتب الكود السري الجديد (4 أرقام على الأقل):');
+  if (!v) return;
+  if (String(v).trim().length < 4) { toast('خليه 4 أرقام على الأقل'); return; }
+  hashPin(String(v).trim()).then(function (h) { localStorage.setItem('bm.pin', h); toast('اتغيّر الكود'); });
+}
+document.getElementById('gearBtn').onclick = function () { document.getElementById('settings').classList.toggle('show'); };
+
+/* ---------- التنقل ---------- */
+var TITLES = { home: 'استوديو التدريس', students: 'الطلبة والتقدم', lessons: 'إدارة الدروس', board: 'السبورة الذكية', editor: 'محرر الأكواد', certificates: 'إدارة الشهادات', 'lesson-view': 'وضع الشرح' };
+function go(p) {
+  document.querySelectorAll('.page').forEach(function (x) { x.classList.remove('active'); });
+  var pg = document.getElementById('page-' + p); if (pg) pg.classList.add('active');
+  document.querySelectorAll('.nav').forEach(function (x) { x.classList.toggle('active', x.dataset.page === (p === 'lesson-view' ? 'lessons' : p)); });
+  document.getElementById('topTitle').textContent = TITLES[p] || 'استوديو التدريس';
+  if (p === 'board') resizeCanvas('mainCanvas');
+  if (p === 'lesson-view') resizeCanvas('drawerCanvas');
+  window.scrollTo({ top: 0 });
+}
+document.querySelectorAll('.nav').forEach(function (b) { b.onclick = function () { go(b.dataset.page); }; });
+
+/* ---------- بيانات الطلبة ---------- */
+function loadStudents(cb) {
+  var map = {};
+  BM.allLocal().forEach(function (s) { map[s.id] = s; });
+  var done = function () {
+    students = Object.keys(map).map(function (k) { return map[k]; });
+    students.sort(function (a, b) { return (b.xp || 0) - (a.xp || 0); });
+    cb && cb();
+  };
+  if (!BM.syncOn()) { done(); return; }
+  BM.pullRemote().then(function (rows) {
+    if (rows && rows.length) rows.forEach(function (r) {
+      var s = r.data || { id: r.id, name: r.name, avatar: r.avatar, xp: r.xp || 0, progress: {} };
+      var old = map[s.id];
+      if (!old || new Date(s.updated_at || 0) > new Date(old.updated_at || 0)) map[s.id] = s;
+    });
+    done();
+  }).catch(done);
+}
+function doneOf(s) { var p = (s && s.progress) || {}, n = 0; Object.keys(p).forEach(function (k) { if (p[k] && p[k].done) n++; }); return n; }
+function when(s) {
+  if (!s.updated_at) return '—';
+  var d = new Date(s.updated_at);
+  try { return d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' }) + ' · ' + d.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }); }
+  catch (e) { return d.toLocaleDateString(); }
+}
+function lessonDoneCount(id) { var n = 0; students.forEach(function (s) { if (s.progress && s.progress[id] && s.progress[id].done) n++; }); return n; }
+
+/* ---------- الرئيسية ---------- */
+function renderStats() {
+  var totalDone = 0; students.forEach(function (s) { totalDone += doneOf(s); });
+  var avg = students.length ? Math.round(students.reduce(function (a, s) { return a + (s.xp || 0); }, 0) / students.length) : 0;
+  var issued = readArr(IKEY).length;
+  var items = [
+    ['☺', students.length, 'طالب'],
+    ['▤', totalDone, 'درس مكتمل'],
+    ['⚡', avg, 'متوسط النقاط'],
+    ['✦', issued, 'شهادة اتمنحت']
+  ];
+  document.getElementById('statGrid').innerHTML = items.map(function (x) {
+    return '<div class="card statcard"><div class="ic">' + x[0] + '</div><div><b>' + x[1] + '</b><span>' + x[2] + '</span></div></div>';
+  }).join('');
+}
+
+/* ---------- الطلبة ---------- */
+function renderStudents() {
+  var box = document.getElementById('studentsList');
+  if (!students.length) {
+    box.innerHTML = '<div class="empty">لسه مفيش طلبة. افتح صفحة الطالب (barmagti.pages.dev) واكتب اسمك، وهتلاقي التقدم هنا.</div>';
+    document.getElementById('studentDetail').innerHTML = '';
+    return;
+  }
+  box.innerHTML = students.map(function (s, i) {
+    var d = doneOf(s), pct = Math.round((d / FLAT.length) * 100);
+    return '<div class="item"><div style="flex:1;min-width:0">' +
+      '<strong>' + (s.avatar || '🦉') + ' ' + esc(s.name) + ' <span class="chip">' + (s.xp || 0) + ' نقطة</span></strong>' +
+      '<small>' + d + ' من ' + FLAT.length + ' درس · ستريك ' + (((s.streak || {}).count) || 0) + ' يوم · آخر نشاط ' + when(s) + '</small>' +
+      '<div class="mini" style="margin-top:7px"><i style="width:' + pct + '%"></i></div></div>' +
+      '<div class="itemactions"><button class="smallbtn" onclick="studentDetail(\'' + s.id + '\')">التفاصيل</button>' +
+      '<button class="smallbtn" onclick="certFor(\'' + s.id + '\')">شهادة</button></div></div>';
+  }).join('');
+}
+function studentDetail(id) {
+  var s = null; students.forEach(function (x) { if (x.id === id) s = x; });
+  if (!s) return;
+  var rows = UNITS.map(function (u) {
+    var d = u.lessons.filter(function (l) { return s.progress && s.progress[l.id] && s.progress[l.id].done; }).length;
+    var pct = Math.round((d / u.lessons.length) * 100);
+    return '<div style="padding:10px 0;border-bottom:1px solid #1c3450">' +
+      '<div style="display:flex;justify-content:space-between;font-size:13px"><b>' + u.emoji + ' ' + esc(u.title) + '</b><span class="muted">' + d + '/' + u.lessons.length + '</span></div>' +
+      '<div class="mini" style="margin-top:6px"><i style="width:' + pct + '%"></i></div></div>';
+  }).join('');
+  document.getElementById('studentDetail').innerHTML =
+    '<div class="card" style="margin-top:14px"><div class="sectionhead" style="margin:0 0 6px"><h2>' + (s.avatar || '🦉') + ' ' + esc(s.name) + '</h2>' +
+    '<span class="muted">' + (s.xp || 0) + ' نقطة · ' + doneOf(s) + ' درس</span></div>' + rows + '</div>';
+  document.getElementById('studentDetail').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ---------- الدروس ---------- */
+function renderLessons() {
+  var box = document.getElementById('lessonList');
+  box.innerHTML = UNITS.map(function (u) {
+    var rows = u.lessons.map(function (l, i) {
+      var n = lessonDoneCount(l.id);
+      return '<div class="item"><div><strong>' + l.emoji + ' ' + esc(l.title) + '</strong>' +
+        '<small>درس ' + (i + 1) + ' من ' + u.lessons.length + ' · ' + n + ' من ' + students.length + ' طالب خلّصوه</small></div>' +
+        '<div class="itemactions"><button class="smallbtn" onclick="openLesson(\'' + l.id + '\')">فتح وشرح</button></div></div>';
+    }).join('');
+    var doneCount = u.lessons.filter(function (l) { return lessonDoneCount(l.id) > 0; }).length;
+    return '<div class="unitblock"><div class="unithead"><b>' + u.emoji + ' ' + esc(u.title) + '</b><span class="muted">' + doneCount + '/' + u.lessons.length + ' درس فيه تقدم</span></div><div class="list">' + rows + '</div></div>';
+  }).join('');
+  renderCustomLessons();
+}
+function renderCustomLessons() {
+  var list = readArr(LKEY);
+  var head = document.getElementById('customHead'), box = document.getElementById('customList');
+  if (!list.length) { head.style.display = 'none'; box.innerHTML = ''; return; }
+  head.style.display = 'flex';
+  box.innerHTML = list.map(function (l, i) {
+    return '<div class="item"><div><strong>' + esc(l.name) + '</strong><small>' + esc(l.desc || 'بدون وصف') + '</small></div>' +
+      '<div class="itemactions"><button class="smallbtn" onclick="openCustom(' + i + ')">فتح وشرح</button><button class="smallbtn" onclick="editLesson(' + i + ')">تعديل</button><button class="smallbtn" onclick="deleteLesson(' + i + ')">حذف</button></div></div>';
+  }).join('');
+}
+function newLesson() {
+  editingLesson = null;
+  document.getElementById('lessonFormTitle').textContent = 'إضافة درس جديد';
+  ['lessonName', 'lessonDesc', 'lessonBody'].forEach(function (id) { document.getElementById(id).value = ''; });
+  document.getElementById('lessonForm').style.display = 'block';
+  document.getElementById('lessonForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function editLesson(i) {
+  var list = readArr(LKEY); if (!list[i]) return;
+  editingLesson = i;
+  document.getElementById('lessonFormTitle').textContent = 'تعديل الدرس';
+  document.getElementById('lessonName').value = list[i].name || '';
+  document.getElementById('lessonDesc').value = list[i].desc || '';
+  document.getElementById('lessonBody').value = list[i].body || '';
+  document.getElementById('lessonForm').style.display = 'block';
+  document.getElementById('lessonForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function saveLesson() {
+  var name = document.getElementById('lessonName').value.trim();
+  if (!name) { toast('اكتب عنوان الدرس أولاً'); return; }
+  var list = readArr(LKEY);
+  var l = { name: name, desc: document.getElementById('lessonDesc').value, body: document.getElementById('lessonBody').value };
+  if (editingLesson === null) list.push(l); else list[editingLesson] = l;
+  writeArr(LKEY, list);
+  cancelLesson(); renderCustomLessons(); toast('تم حفظ الدرس');
+}
+function cancelLesson() { document.getElementById('lessonForm').style.display = 'none'; editingLesson = null; }
+function deleteLesson(i) {
+  if (!confirm('هل تريد حذف هذا الدرس؟')) return;
+  var list = readArr(LKEY); list.splice(i, 1); writeArr(LKEY, list); renderCustomLessons(); toast('اتحذف');
+}
+function openLesson(id) {
+  var l = null, unit = null;
+  FLAT.forEach(function (x) { if (x.id === id) { l = x; unit = x._unit; } });
+  if (!l) return;
+  var body = '<h2>' + l.emoji + ' ' + esc(l.title) + '</h2>' +
+    '<p class="muted" style="font-size:13px">' + esc(unit.title) + ' · درس ' + (FLAT.indexOf(l) + 1) + ' من ' + FLAT.length +
+    ' · خلّصه ' + lessonDoneCount(l.id) + ' من ' + students.length + ' طالب</p>' +
+    (l.intro || []).map(function (p) { return '<p>' + p + '</p>'; }).join('') +
+    '<h3 style="color:var(--blue);margin-top:18px">المثال</h3><pre>' + esc(l.example) + '</pre>' +
+    '<h3 style="color:var(--blue)">المهمة</h3><p>' + l.task + '</p>' +
+    '<h3 style="color:var(--blue)">تلميحات</h3><ul>' + (l.hints || []).map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ul>';
+  document.getElementById('viewCrumb').textContent = unit.title;
+  document.getElementById('viewTitle').textContent = l.title;
+  document.getElementById('viewBody').innerHTML = body;
+  document.querySelectorAll('.drawer').forEach(function (d) { d.classList.remove('show'); });
+  document.getElementById('drawerCode').value = l.example;
+  go('lesson-view');
+}
+function openCustom(i) {
+  var l = readArr(LKEY)[i]; if (!l) return;
+  document.getElementById('viewCrumb').textContent = 'دروسي الخاصة';
+  document.getElementById('viewTitle').textContent = l.name;
+  document.getElementById('viewBody').innerHTML = l.body || '<p>لم تتم إضافة محتوى لهذا الدرس بعد.</p>';
+  document.querySelectorAll('.drawer').forEach(function (d) { d.classList.remove('show'); });
+  go('lesson-view');
+}
+function toggleDrawer(id) {
+  var d = document.getElementById(id); d.classList.toggle('show');
+  if (id === 'boardDrawer' && d.classList.contains('show')) resizeCanvas('drawerCanvas');
+  if (id === 'editorDrawer' && d.classList.contains('show')) runDrawerCode();
+}
+function runMainCode() { document.getElementById('mainPreview').srcdoc = document.getElementById('mainCode').value; }
+function runDrawerCode() { document.getElementById('drawerPreview').srcdoc = document.getElementById('drawerCode').value; }
+function copyMainCode() {
+  var v = document.getElementById('mainCode').value;
+  if (navigator.clipboard) navigator.clipboard.writeText(v).then(function () { toast('تم نسخ الكود'); }).catch(function () { toast('تعذر النسخ تلقائياً'); });
+  else toast('تعذر النسخ تلقائياً');
+}
+
+/* ---------- الشهادات ---------- */
+function renderCerts() {
+  var box = document.getElementById('certList');
+  var list = readArr(CKEY);
+  if (!list.length) { box.innerHTML = '<div class="empty">لم تضف أي قوالب شهادات بعد.</div>'; }
+  else box.innerHTML = list.map(function (c, i) {
+    return '<div class="item"><div><strong>' + esc(c.title) + '</strong><small>' + esc(c.org || 'برمجتي') + '</small></div>' +
+      '<div class="itemactions"><button class="smallbtn" onclick="previewCertificate(' + i + ')">إصدار شهادة</button><button class="smallbtn" onclick="deleteCertificate(' + i + ')">حذف</button></div></div>';
+  }).join('');
+  renderIssued();
+}
+function renderIssued() {
+  var list = readArr(IKEY), box = document.getElementById('issuedList');
+  document.getElementById('issuedCount').textContent = list.length ? list.length + ' شهادة' : '';
+  if (!list.length) { box.innerHTML = '<div class="empty">لسه ما امنحتش شهادات. ابدأ من قالب فوق.</div>'; return; }
+  box.innerHTML = list.slice().reverse().map(function (c, idx) {
+    var i = list.length - 1 - idx;
+    return '<div class="item"><div><strong>✦ ' + esc(c.name) + '</strong><small>' + esc(c.title) + ' · ' + esc(c.date || '') + '</small></div>' +
+      '<div class="itemactions"><button class="smallbtn" onclick="reprint(' + i + ')">طباعة</button><button class="smallbtn" onclick="delIssued(' + i + ')">حذف</button></div></div>';
+  }).join('');
+}
+function newCertificate() {
+  document.getElementById('certForm').style.display = 'block';
+  document.getElementById('certTitle').value = '';
+  document.getElementById('certOrg').value = 'برمجتي';
+  document.getElementById('certText').value = 'تُمنح هذه الشهادة تقديراً لإتمام المتطلبات التعليمية بنجاح.';
+  document.getElementById('certForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function saveCertificate() {
+  var title = document.getElementById('certTitle').value.trim();
+  if (!title) { toast('اكتب اسم الشهادة'); return; }
+  var list = readArr(CKEY);
+  list.push({ title: title, org: document.getElementById('certOrg').value || 'برمجتي', text: document.getElementById('certText').value });
+  writeArr(CKEY, list);
+  document.getElementById('certForm').style.display = 'none';
+  renderCerts(); toast('تم حفظ قالب الشهادة');
+}
+function deleteCertificate(i) {
+  if (!confirm('حذف قالب الشهادة؟')) return;
+  var list = readArr(CKEY); list.splice(i, 1); writeArr(CKEY, list); renderCerts();
+}
+function certFor(studentId) { go('certificates'); var list = readArr(CKEY); if (!list.length) { toast('اعمل قالب شهادة الأول'); return; } previewCertificate(0, studentId); }
+function previewCertificate(i, studentId) {
+  activeCert = i;
+  var c = readArr(CKEY)[i]; if (!c) return;
+  document.getElementById('previewCertTitle').textContent = c.title;
+  document.getElementById('previewOrg').textContent = c.org || 'برمجتي';
+  document.getElementById('previewCertText').textContent = c.text || '';
+  var sel = document.getElementById('recipientSelect');
+  sel.innerHTML = '<option value="">— اكتب الاسم بنفسك —</option>' + students.map(function (s) {
+    return '<option value="' + s.id + '">' + esc(s.avatar || '🦉') + ' ' + esc(s.name) + '</option>';
+  }).join('');
+  currentStudentId = '';
+  var nm = '';
+  if (studentId) { var st = null; students.forEach(function (s) { if (s.id === studentId) st = s; }); if (st) { currentStudentId = st.id; nm = st.name; sel.value = st.id; } }
+  document.getElementById('recipient').value = nm;
+  document.getElementById('previewRecipient').textContent = nm || 'اسم المستلم';
+  document.getElementById('certDate').textContent = new Date().toLocaleDateString('ar-EG');
+  document.getElementById('recipient').oninput = function (e) {
+    document.getElementById('previewRecipient').textContent = e.target.value || 'اسم المستلم';
+    currentStudentId = '';
+    sel.value = '';
+  };
+  document.getElementById('certPreviewBox').style.display = 'block';
+  document.getElementById('certPreviewBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function pickStudent(id) {
+  currentStudentId = id || '';
+  var st = null; students.forEach(function (s) { if (s.id === id) st = s; });
+  var nm = st ? st.name : '';
+  document.getElementById('recipient').value = nm;
+  document.getElementById('previewRecipient').textContent = nm || 'اسم المستلم';
+}
+function issueCertificate() {
+  var name = document.getElementById('recipient').value.trim();
+  if (!name) { toast('اكتب اسم المستلم قبل الإصدار'); return; }
+  var c = readArr(CKEY)[activeCert] || { title: 'شهادة', org: 'برمجتي', text: '' };
+  var list = readArr(IKEY);
+  list.push({ name: name, studentId: currentStudentId, title: c.title, org: c.org || 'برمجتي', text: c.text || '', date: new Date().toLocaleDateString('ar-EG') });
+  writeArr(IKEY, list); renderIssued(); renderStats(); toast('اتمنحت الشهادة لـ ' + name);
+}
+function reprint(i) {
+  var c = readArr(IKEY)[i]; if (!c) return;
+  var html = '<div class="certificate"><div style="font-size:14px;letter-spacing:3px">شهادة</div><h2>' + esc(c.title) + '</h2><p>' + esc(c.org) + '</p><p>' + esc(c.text) + '</p><div class="certname">' + esc(c.name) + '</div><p>التاريخ: ' + esc(c.date) + '</p></div>';
+  openPrint(html);
+}
+function printCertificate() {
+  var name = document.getElementById('recipient').value.trim();
+  if (!name) { toast('اكتب اسم المستلم قبل الطباعة'); return; }
+  var c = document.getElementById('certificatePreview').outerHTML;
+  openPrint(c);
+}
+function openPrint(c) {
+  var w = window.open('', '_blank');
+  if (!w) { toast('اسمح بفتح النوافذ المنبثقة للطباعة'); return; }
+  w.document.write('<html dir="rtl"><head><title>الشهادة</title><style>body{font-family:Tahoma;background:white;padding:35px}.certificate{border:7px double #c89b45;padding:45px;text-align:center;min-height:350px;color:#18283b}.certificate h2{color:#9a6b19;font-size:34px}.certname{font-size:28px;border-bottom:1px solid #888;display:inline-block;min-width:260px;padding:15px}</style></head><body>' + c + '</body></html>');
+  w.document.close(); w.focus(); w.print();
+}
+function delIssued(i) {
+  if (!confirm('حذف الشهادة من السجل؟')) return;
+  var list = readArr(IKEY); list.splice(i, 1); writeArr(IKEY, list); renderIssued(); renderStats();
+}
+
+/* ---------- السبورة ---------- */
+function toggleFullscreen() { if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); else document.exitFullscreen && document.exitFullscreen(); }
+var canvases = {};
+function resizeCanvas(id) {
+  var c = document.getElementById(id); if (!c) return;
+  var r = c.getBoundingClientRect(); if (!r.width || !r.height) return;
+  var old = document.createElement('canvas'); old.width = c.width; old.height = c.height;
+  try { old.getContext('2d').drawImage(c, 0, 0); } catch (e) {}
+  var d = window.devicePixelRatio || 1;
+  c.width = r.width * d; c.height = r.height * d;
+  var x = c.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0);
+  x.lineCap = 'round'; x.lineJoin = 'round';
+  if (old.width && old.height) x.drawImage(old, 0, 0, old.width, old.height, 0, 0, r.width, r.height);
+  if (!canvases[id]) attachCanvas(c, id);
+}
+function attachCanvas(c, id) {
+  var x = c.getContext('2d'), down = false;
+  c.addEventListener('pointerdown', function (e) { down = true; c.setPointerCapture(e.pointerId); var p = pos(e); x.beginPath(); x.moveTo(p.x, p.y); });
+  c.addEventListener('pointermove', function (e) {
+    if (!down) return;
+    var p = pos(e);
+    x.strokeStyle = boardMode === 'erase' ? '#f7f9fc' : (id === 'drawerCanvas' ? document.getElementById('drawerColor').value : document.getElementById('mainColor').value);
+    x.lineWidth = boardMode === 'erase' ? 24 : 3;
+    x.lineTo(p.x, p.y); x.stroke();
+  });
+  c.addEventListener('pointerup', function () { down = false; });
+  c.addEventListener('pointercancel', function () { down = false; });
+  function pos(e) { var r = c.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  canvases[id] = true;
+}
+function clearCanvas(id) { var c = document.getElementById(id); var d = window.devicePixelRatio || 1; c.getContext('2d').clearRect(0, 0, c.width / d, c.height / d); }
+function saveCanvas() { var c = document.getElementById('mainCanvas'); var a = document.createElement('a'); a.download = 'saboora.png'; a.href = c.toDataURL('image/png'); a.click(); }
+window.addEventListener('resize', function () { ['mainCanvas', 'drawerCanvas'].forEach(resizeCanvas); });
+
+/* ---------- تشغيل ---------- */
+function renderAll() { renderStats(); renderStudents(); renderLessons(); renderCerts(); }
+renderCerts();
+runMainCode(); runDrawerCode();
+if (sessionStorage.getItem('bm.studio') === '1') openStudio(); else gate();
+setTimeout(function () { resizeCanvas('mainCanvas'); }, 100);
+</script>
+</body></html>
