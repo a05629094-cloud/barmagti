@@ -473,3 +473,12 @@ main{background:transparent}
 .ex-target{color:#6b7280}
 /* الكتب والشهادات */
 #page-books,#page-certificates,#page-board,#page-editor,#page-home{background:transparent}
+.ls-steps{direction:rtl}
+.ls-steps span{background:#eef0f4;color:#5a6376;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-weight:800;font-size:14px}
+.ls-steps span.done{background:#dfe9f7;color:#1a195b}
+.ls-steps span.now{background:#1a195b;color:#fff}
+.ex-head{background:#fff;border:1px solid #e2e6ee;color:#1a195b}
+.ex-title{color:#1a195b;font-weight:800}
+.ex-sub{color:#6b7280}
+.ex-bar{background:#eef0f4}
+.ex-bar span{background:linear-gradient(90deg,#1a195b,#C89B45)}
