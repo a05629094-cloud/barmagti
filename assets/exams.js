@@ -348,7 +348,7 @@
           if (q.type === "predict") right = "<pre>" + esc(Array.isArray(q.out) ? q.out[0] : q.out) + "</pre>";
         } else {
           mine = esc((q.opts && q.opts[a && a.oi]) || "—");
-          right = "<pre>" + esc(q.opts[q.a]) + "</pre>";
+          right = "<b>" + esc(q.opts[q.a]) + "</b>";
         }
         var optsList = "";
         if (q.opts) {
