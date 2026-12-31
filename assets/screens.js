@@ -4,7 +4,7 @@
 
   var COURSES = window.COURSES || [{ id: "js", title: "JavaScript", emoji: "🟨", units: window.UNITS || [] }];
 
-  var state = { course: COURSES[0] ? COURSES[0].id : "js", unit: 0 };
+  var state = { course: COURSES[0] ? COURSES[0].id : "js", unit: 0, term: 0 };
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function course(id) { var c = null; COURSES.forEach(function (x) { if (x.id === id) c = x; }); return c || COURSES[0]; }
@@ -58,8 +58,12 @@
   };
 
   window.sharhOpenCourse = function (id) {
-    state.course = id; state.unit = 0;
+    state.course = id; state.unit = 0; state.term = 0;
     window.go("chapters");
+  };
+  window.sharhSetTerm = function (t) {
+    state.term = t; state.unit = 0;
+    window.sharhRenderChapters();
   };
 
   /* ---------- 2) شاشة الفصول والدروس ---------- */
@@ -73,29 +77,49 @@
     var side = document.getElementById("qSide");
     var main = document.getElementById("qMain");
     if (!side || !main) return;
-    if (state.unit >= c.units.length) state.unit = 0;
+    var units = window.sharhUnitsOf ? window.sharhUnitsOf(c, state.term) : c.units;
+    var offset = c.units.length - units.length === 0 ? 0 : (state.term === 0 ? 0 : Math.ceil(c.units.length / 2));
+    if (state.unit >= units.length) state.unit = 0;
+
+    var tabs = document.getElementById("termTabs");
+    if (tabs) {
+      tabs.innerHTML = [0, 1].map(function (t) {
+        return '<button class="qterm' + (t === state.term ? " active" : "") + '" onclick="sharhSetTerm(' + t + ')">' +
+          (t === 0 ? "الترم الأول" : "الترم الثاني") + "</button>";
+      }).join("");
+    }
+
+    var defs = window.sharhExamDefs ? window.sharhExamDefs(c, state.term) : [];
+    var afterMap = {};
+    defs.forEach(function (d) { (afterMap[d.after] = afterMap[d.after] || []).push(d); });
+    var tLessons = window.sharhTermLessons ? window.sharhTermLessons(c, state.term) : [];
+    var idxOf = {};
+    tLessons.forEach(function (x, i) { idxOf[x.lesson.id] = i; });
 
     side.innerHTML = '<div class="qside-head">قائمة الفصول</div>' +
-      c.units.map(function (u, i) {
+      units.map(function (u, i) {
         var d = unitDoneCount(u), locked = d === 0;
         return '<div class="qside-item' + (i === state.unit ? " active" : "") + '" onclick="sharhOpenUnit(' + i + ')">' +
           '<span class="qs-lock">' + (locked ? "🔒" : "") + "</span>" +
           '<span class="qs-title">' + esc(u.title) + "</span>" +
-          '<span class="qs-num">' + (i + 1) + "</span></div>";
+          '<span class="qs-num">' + (offset + i + 1) + "</span></div>";
       }).join("");
 
-    var u = c.units[state.unit];
-    var head = '<div class="qchead"><div><h2>' + esc(u.title) + '</h2><small>' + esc(u.subtitle || "") + " · " + esc(c.title) + " · الفصل " + (state.unit + 1) + " · " + u.lessons.length + ' دروس</small></div></div>';
+    var u = units[state.unit];
+    var head = '<div class="qchead"><div><h2>' + esc(u.title) + '</h2><small>' + esc(u.subtitle || "") + " · " + esc(c.title) + " · الفصل " + (offset + state.unit + 1) + " · " + u.lessons.length + ' دروس</small></div></div>';
 
     var next = -1;
-    u.lessons.forEach(function (l, i) { if (next < 0 && !isDone(l.id)) next = i; });
+    tLessons.forEach(function (x, i) { if (next < 0 && !isDone(x.lesson.id)) next = i; });
     var rows = u.lessons.map(function (l, i) {
-      var done = isDone(l.id), open = !done && i === next;
+      var ti = idxOf[l.id];
+      var done = isDone(l.id), open = !done && ti === next;
       var cls = done ? "done" : (open ? "open" : "locked");
-      return '<div class="qrow ' + cls + '" onclick="sharhOpenLesson(\'' + l.id + '\')">' +
-        '<span class="qnum">' + (i + 1) + "</span>" +
+      var row = '<div class="qrow ' + cls + '" onclick="sharhOpenLesson(\'' + l.id + '\')">' +
+        '<span class="qnum">' + (ti + 1) + "</span>" +
         '<span class="qt">' + esc(l.title) + "</span>" +
         '<span class="qcheck">' + (done ? "✓" : "") + "</span></div>";
+      (afterMap[ti] || []).forEach(function (d) { row += window.sharhExamRow(d); });
+      return row;
     }).join("");
 
     main.innerHTML = head + (rows || '<div class="qempty">لا توجد دروس في هذا الفصل.</div>');
