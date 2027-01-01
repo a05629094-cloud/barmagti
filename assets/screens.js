@@ -46,7 +46,7 @@
         '<div class="qp-bar">' +
           '<div class="qp-brand"><img src="ali-logo.png" alt="برمجها صح"><span>برمجها صح</span></div>' +
           '<div class="qp-user"><span class="qp-num">ع</span><span class="qp-id">أستاذ علي</span></div>' +
-          '<button class="qp-out" onclick="go(\'home\')" title="خروج">خروج <span class="qp-outi">⏻</span></button>' +
+          '<button class="qp-out" onclick="go(\'home\')" title="العودة للرئيسية">خروج <span class="qp-outi">×</span></button>' +
         '</div>' +
         '<div class="qp-body"><div id="qShapes"></div><div class="qcards" id="qCards"></div></div>';
     }
