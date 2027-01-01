@@ -971,3 +971,13 @@ body{background:#F8F5EC!important}
 .ex-opt{background:#fff!important;border-color:#d9d3c4!important;color:#2a2f3a!important}
 .qwrap{background:#F8F5EC!important}
 .qside{background:#fff!important;border-inline-start-color:#e2e6ee!important}
+
+/* ===== نصوص دروس كيرو المنسوخة (حوار/كود/أسئلة/هيا نجرّب) ===== */
+.ls-qbox{margin:10px 0 4px}
+.ls-dialog .ls-code{margin:12px auto;max-width:92%}
+.ls-after{margin-top:8px}
+.ls-after:empty{display:none}
+.ls-try+.ls-try{margin-top:20px;border-top:1px dashed #e6dfcd;padding-top:16px}
+.ls-try .ls-task{background:#fff;border:1px solid #e6dfcd;border-radius:12px;padding:10px 12px;margin-bottom:10px;line-height:1.9}
+.ls-try .ls-sub{color:#6b7280;font-size:14px;margin:8px 0}
+.ls-msg code{background:#f3efe2;border-radius:4px;padding:0 4px;font-family:ui-monospace,monospace;direction:ltr;display:inline-block}
