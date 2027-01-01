@@ -197,8 +197,8 @@
       var extra = strip("on-lessons", moved);
       var list = lessons.querySelector(".list");
       var intro = lessons.querySelector(".muted");
-      if (intro && intro.parentNode) intro.parentNode.insertBefore(extra, intro.nextSibling);
-      else if (list && list.parentNode) list.parentNode.insertBefore(extra, list);
+      if (list && list.parentNode) list.parentNode.insertBefore(extra, list);
+      else if (intro && intro.parentNode) intro.parentNode.insertBefore(extra, intro.nextSibling);
       else lessons.appendChild(extra);
     }
     var langs = document.getElementById("page-langs");
