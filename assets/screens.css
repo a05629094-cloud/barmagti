@@ -852,3 +852,15 @@ body:has(#page-lesson-view.active) main,body:has(#page-exam.active) main{padding
   .lesson-tools{top:auto!important;bottom:12px!important;left:10px!important;flex-direction:row!important}
   .floattool{width:40px!important;height:40px!important;font-size:17px!important}
 }
+
+/* ===== عرض الشرح + أكمل من حيث توقفت ===== */
+.ex-why{margin-top:8px}
+.ex-why-btn{background:#fff;border:1px solid #dfe1e7;color:#1a195b;border-radius:8px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer}
+.ex-why-btn:hover{border-color:#1a195b}
+.ex-why-box{display:none;margin-top:8px;background:#f8f9fd;border:1px solid #e9e9e9;border-radius:8px;padding:10px 12px;color:#2f333d;font-size:13px;line-height:1.8}
+.ex-why-box.show{display:block}
+.ex-why-a{margin-top:6px;color:#1a195b}
+.ex-why-a pre{margin:4px 0;background:#333;color:#e9e9e9;border-radius:6px;padding:8px;direction:ltr;text-align:left;font:12.5px/1.6 Consolas,monospace;white-space:pre-wrap}
+.ex-resume{text-align:center}
+.ex-resume .ex-title{color:#333;font-weight:800;margin-bottom:6px}
+.ex-resume .ex-actions{justify-content:center}
