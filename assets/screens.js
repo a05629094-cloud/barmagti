@@ -155,6 +155,9 @@
     var ln = document.getElementById("qLangName");
     if (ln) ln.textContent = c.title;
     var tLessons = window.sharhTermLessons ? window.sharhTermLessons(c, state.term) : [];
+    var tUnits = window.sharhUnitsOf ? window.sharhUnitsOf(c, state.term) : [];
+    var unitOf = {}, unitIdxOf = {};
+    tUnits.forEach(function (u, ui) { u.lessons.forEach(function (l) { unitOf[l.id] = u; unitIdxOf[l.id] = ui; }); });
     if (!tLessons.length) { side.innerHTML = ""; main.innerHTML = '<div class="qempty">لا توجد فصول.</div>'; return; }
 
     var has = false;
@@ -171,19 +174,20 @@
 
     var lastDoneIdx = -1;
     tLessons.forEach(function (x, i) { if (isDone(x.lesson.id)) lastDoneIdx = i; });
-    side.innerHTML = '<div class="qside-head">قائمة الفصول</div>' +
-      tLessons.map(function (x, i) {
-        var l = x.lesson;
-        var done = isDone(l.id);
-        var active = l.id === state.lessonId;
-        var locked = i > 0 && !isDone(tLessons[i - 1].lesson.id) && !done;
-        var isRev = /^مراجعة/.test(l.title || "");
-        return '<div class="qside-item' + (active ? " active" : "") + (isRev ? " rev-ch" : "") + '" onclick="sharhPickChapter(\'' + l.id + '\')">' +
-          (done && i === lastDoneIdx ? '<span class="qs-badge">CLEAR</span>' : "") +
-          (active ? '<span class="qs-chev">◀</span>' : locked ? '<span class="qs-lock">🔒</span>' : '<span class="qs-lock" style="opacity:0">🔒</span>') +
-          '<span class="qs-title">' + esc(l.title) + "</span>" +
-          '<span class="qs-num">' + (i + 1) + "</span></div>";
-      }).join("");
+    var sideRows = (tUnits.length ? tUnits : tLessons.map(function (x) { return { title: x.lesson.title, lessons: [x.lesson] }; })).map(function (u, i) {
+      var first = u.lessons[0];
+      var done = isDone(first.id);
+      var active = unitOf[state.lessonId] === u;
+      var prevDone = i === 0 ? true : isDone(tUnits[i - 1].lessons[0].id);
+      var locked = i > 0 && !prevDone && !done;
+      var isRev = /^مراجعة/.test(u.title || "");
+      return '<div class="qside-item' + (active ? " active" : "") + (isRev ? " rev-ch" : "") + '" onclick="sharhPickChapter(\'' + first.id + '\')">' +
+        (done && i === lastDoneIdx ? '<span class="qs-badge">CLEAR</span>' : "") +
+        (active ? '<span class="qs-chev">◀</span>' : locked ? '<span class="qs-lock">🔒</span>' : '<span class="qs-lock" style="opacity:0">🔒</span>') +
+        '<span class="qs-title">' + esc(u.title) + "</span>" +
+        '<span class="qs-num">' + (i + 1) + "</span></div>";
+    }).join("");
+    side.innerHTML = '<div class="qside-head">قائمة الفصول</div>' + sideRows;
 
     var cur = null, curIdx = 0;
     tLessons.forEach(function (x, i) { if (x.lesson.id === state.lessonId) { cur = x; curIdx = i; } });
@@ -191,12 +195,14 @@
 
     var chDm = "";
     for (var dmi = 0; dmi < 5; dmi++) chDm += '<span class="chdm' + (chapDone ? " on" : "") + '">◆</span>';
+    var uTitle = unitOf[l.id] ? unitOf[l.id].title : l.title;
+    var chNum = unitIdxOf[l.id] != null ? unitIdxOf[l.id] + 1 : (l.ch || curIdx + 1);
     var cr = document.getElementById("qCrumb");
-    if (cr) cr.innerHTML = '<a onclick="sharhBackToPick()">الصفحة الرئيسية</a><span class="sep">›</span><b>الفصل ' + (l.ch || curIdx + 1) + " " + esc(l.title) + '</b>';
+    if (cr) cr.innerHTML = '<a onclick="sharhBackToPick()">الصفحة الرئيسية</a><span class="sep">›</span><b>الفصل ' + chNum + " " + esc(uTitle) + '</b>';
     var head = '<div class="qchead qchead2">' +
       '<div class="qch-band"><span class="qch-dm">' + chDm + "</span>" +
-      '<span class="qch-t">الفصل ' + (l.ch || curIdx + 1) + " " + esc(l.title) + "</span></div>" +
-      '<div class="qch-desc"><div class="qch-txt">دعنا نتعلم ' + esc(l.title) + " في " + esc(c.title) + ".</div>" +
+      '<span class="qch-t">الفصل ' + chNum + " " + esc(uTitle) + "</span></div>" +
+      '<div class="qch-desc"><div class="qch-txt">دعنا نتعلم ' + esc(uTitle) + " في " + esc(c.title) + ".</div>" +
       '<img class="qch-av" src="vio-avatar.png" alt=""></div></div>';
 
     var chapDone = isDone(l.id);
