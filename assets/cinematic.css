@@ -240,3 +240,89 @@ header .brand,header .topmid,header .topbtn{color:#f7f5ff!important}
  .drawer{background:#10142d!important}
 }
 @media(prefers-reduced-motion:reduce){.page{animation:none}}
+
+
+/* ===== Lesson dialogue polish + dimensional Fيو mascot ===== */
+#page-lesson-view,
+#page-lesson-view .lessoncontent{
+  background:
+    radial-gradient(ellipse at 88% 4%,rgba(139,92,246,.16),transparent 32%),
+    radial-gradient(ellipse at 8% 70%,rgba(85,214,255,.08),transparent 30%),
+    linear-gradient(145deg,#101329,#0b1022)!important;
+  color:#f4f1ff!important;
+}
+#page-lesson-view .lessoncontent{border-color:#514b83!important}
+#page-lesson-view .ls-wrap{max-width:980px;margin:0 auto}
+#page-lesson-view .ls-card{
+  background:linear-gradient(145deg,rgba(31,31,70,.98),rgba(15,20,44,.99))!important;
+  border:1px solid rgba(157,139,255,.34)!important;
+  box-shadow:0 18px 45px rgba(2,4,18,.42),inset 0 1px rgba(255,255,255,.06)!important;
+  color:#f5f2ff!important;
+}
+#page-lesson-view .ls-h,
+#page-lesson-view .ls-q,
+#page-lesson-view .ls-task,
+#page-lesson-view .ls-objs,
+#page-lesson-view .ls-objs li,
+#page-lesson-view .ls-msg,
+#page-lesson-view .ls-msg div{color:#f1efff!important}
+#page-lesson-view .ls-objs li::marker{color:#b5a1ff!important}
+#page-lesson-view .ls-bub{align-items:flex-end;gap:13px;margin:12px 0}
+#page-lesson-view .ls-bub .ls-msg{
+  max-width:min(80%,760px)!important;
+  background:linear-gradient(145deg,#25294f,#191e3e)!important;
+  border:1px solid #555184!important;
+  border-radius:18px 18px 5px 18px!important;
+  color:#f5f2ff!important;
+  padding:13px 17px!important;
+  box-shadow:0 9px 22px rgba(2,5,20,.25),inset 0 1px rgba(255,255,255,.05)!important;
+}
+#page-lesson-view .ls-bub.s .ls-msg{
+  background:linear-gradient(145deg,#253b5c,#172b49)!important;
+  border-color:#47719a!important;
+  border-radius:18px 18px 18px 5px!important;
+}
+#page-lesson-view .ls-who{color:#c3b4ff!important;font-weight:800}
+#page-lesson-view .ls-bub.s .ls-who{color:#8ee3ff!important}
+#page-lesson-view .ls-ava{
+  width:66px!important;height:66px!important;flex:0 0 66px!important;
+  border-radius:19px!important;background:transparent!important;
+  border:0!important;overflow:visible!important;padding:0!important;
+  filter:drop-shadow(0 10px 12px rgba(0,0,0,.45));
+}
+#page-lesson-view .ls-ava img{
+  width:100%!important;height:100%!important;object-fit:contain!important;
+  border-radius:0!important;transform:perspective(420px) rotateY(-9deg) rotateX(3deg);
+  filter:drop-shadow(0 5px 7px rgba(0,0,0,.28));
+  animation:vioFloat 4.2s ease-in-out infinite;
+}
+#page-lesson-view .ls-bub.t .ls-ava img{transform:perspective(420px) rotateY(9deg) rotateX(2deg)}
+#page-lesson-view .ls-vio{
+  width:clamp(116px,17vw,166px)!important;max-height:190px;object-fit:contain;
+  filter:drop-shadow(0 15px 16px rgba(0,0,0,.42));
+  transform:perspective(650px) rotateY(-7deg) rotateX(2deg);
+  animation:vioFloat 4.5s ease-in-out infinite;
+}
+#page-lesson-view .ls-vio.sm{width:clamp(100px,13vw,136px)!important;max-height:150px}
+#page-lesson-view .ls-code,#page-lesson-view .ls-out{
+  background:linear-gradient(145deg,#090f22,#101a32)!important;
+  border-color:#3d456e!important;
+}
+#page-lesson-view .ls-sub,#page-lesson-view .ls-out-t{color:#bcb8df!important}
+#page-lesson-view .ls-opt{
+  background:linear-gradient(120deg,#1a2040,#151b35)!important;
+  color:#f5f2ff!important;border-color:#4b4b79!important;
+}
+#page-lesson-view .ls-opt:hover{background:#2c2b5a!important;border-color:#a99aff!important}
+#page-lesson-view .ls-opt.sel{background:linear-gradient(120deg,#51408f,#24577c)!important;border-color:#b9aaff!important}
+@keyframes vioFloat{
+  0%,100%{translate:0 0;filter:drop-shadow(0 12px 12px rgba(0,0,0,.34))}
+  50%{translate:0 -7px;filter:drop-shadow(0 19px 15px rgba(0,0,0,.42))}
+}
+@media(max-width:650px){
+ #page-lesson-view .ls-card{padding:16px!important}
+ #page-lesson-view .ls-ava{width:54px!important;height:54px!important;flex-basis:54px!important}
+ #page-lesson-view .ls-bub .ls-msg{max-width:calc(100% - 64px)!important;padding:11px 12px!important}
+ #page-lesson-view .ls-vio{width:112px!important}
+}
+@media(prefers-reduced-motion:reduce){#page-lesson-view .ls-vio,#page-lesson-view .ls-ava img{animation:none!important}}
