@@ -153,7 +153,7 @@
       '<div class="td3b-phoneBody">' +
         '<div class="td3b-notch"></div>' +
         '<div class="td3b-screen">' +
-          '<img src="wird-icon.png" alt="تطبيق وِرد">' +
+          '<img src="icon-wird.png" alt="تطبيق وِرد">' +
           '<div class="td3b-appName">وِرد</div>' +
           '<div class="td3b-appSub">قرآن وأذكار ومواقيت الصلاة</div>' +
           '<div class="td3b-phoneBar"><i></i><i></i><i></i></div>' +
