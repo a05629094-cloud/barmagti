@@ -418,3 +418,17 @@
     return baseGo.apply(this, arguments);
   };
 })();
+
+/* زرار «خروج» بتاع شاشة الأقسام:
+   مسك على مستوى الصفحة (capture) عشان يشتغل مهما كان اللي اتحمّل من نسخة قديمة للـonclick،
+   ومعاه دالة واحدة بتنضّف كلاسات وضع الاختيار وترجّع الرئيسية. */
+window.sharhExitPick = function () {
+  document.body.classList.remove("qpickmode", "qflowmode");
+  try { window.scrollTo(0, 0); } catch (e) {}
+  if (typeof window.go === "function") window.go("home");
+};
+document.addEventListener("click", function (e) {
+  var t = e.target;
+  if (!t || !t.closest) return;
+  if (t.closest(".qp-out")) { e.preventDefault(); window.sharhExitPick(); }
+}, true);
