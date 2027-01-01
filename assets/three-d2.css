@@ -1,6 +1,7 @@
 /* برمجها صح — ستة مجسّمات 3D جداد (CSS 3D + JS، من غير مكتبات) */
-.td3b-strip.on-lessons{margin:30px 0 34px;gap:34px}
+.td3b-strip.on-lessons,.td3b-strip.on-editor,.td3b-strip.on-books,.td3b-strip.on-certs,.td3b-strip.on-exam{margin:30px 0 38px;gap:40px}
 .td3-strip.on-home{gap:46px;margin:30px 0 40px}
+.td3-strip.on-home.pair{justify-content:center}
 .td3b-strip{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:30px;flex-wrap:wrap;margin:34px 0 34px;perspective:900px}
 .td3b{position:relative;transform-style:preserve-3d}
 html.td3-hidden .td3b *{animation-play-state:paused!important}

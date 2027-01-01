@@ -165,51 +165,69 @@
 
   function strip(cls, items) {
     var s = el("div", "td3b-strip " + cls);
-    items.forEach(function (n) { s.appendChild(n); });
+    items.forEach(function (n) { if (n) s.appendChild(n); });
     return s;
   }
 
+  function placeOn(page, cls, nodes) {
+    if (!page || !nodes.length) return null;
+    var s = strip(cls, nodes);
+    var head = page.querySelector(".sectionhead");
+    if (head && head.parentNode) head.parentNode.insertBefore(s, head.nextSibling);
+    else page.insertBefore(s, page.firstChild);
+    return s;
+  }
+
+  function take(root, sel) {
+    if (!root) return null;
+    var n = root.querySelector(sel);
+    return n || null;
+  }
+
+  /* توزيع المجسّمات: عنصرين لكل صفحة كتير */
   function mount() {
     var home = document.getElementById("page-home");
-    var first = home ? home.querySelector(".td3-strip.on-home") : null;
-    if (home && !home.querySelector(".td3b-term")) {
-      /* الرئيسية هادية: فيو + التيرمنال بس */
-      var term = terminal3d();
-      if (first) first.appendChild(term);
-      else {
-        var s = strip("on-home", [term]);
-        var anchor = home.querySelector(".sectionhead");
-        if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(s, anchor);
-        else home.appendChild(s);
-      }
-    }
-    /* المحرر والمكعب والأصفار: مكانهم صفحة الدروس، مش الرئيسية */
     var lessons = document.getElementById("page-lessons");
+    var editorPage = document.getElementById("page-editor");
+    var books = document.getElementById("page-books");
+    var certs = document.getElementById("page-certificates");
+    var exam = document.getElementById("page-exam");
+
+    var homeStrip = home ? home.querySelector(".td3-strip.on-home") : null;
+    var langsStrip = document.querySelector(".td3-strip.on-langs");
+
+    /* ١) الرئيسية: التيرمنال + فيو */
+    if (home && homeStrip && !homeStrip.querySelector(".td3b-term")) {
+      homeStrip.appendChild(terminal3d());
+      homeStrip.classList.add("pair");
+    }
+
+    /* ٢) الدروس: المكعب + الفلو تشارت */
     if (lessons && !lessons.querySelector(".td3b-strip.on-lessons")) {
-      var moved = [];
-      if (first) {
-        var ed = first.querySelector(".td3-editor");
-        var cb = first.querySelector(".td3-cubeWrap");
-        if (ed) moved.push(ed);
-        if (cb) moved.push(cb);
-      }
-      moved.push(bits3d());
-      var extra = strip("on-lessons", moved);
-      var list = lessons.querySelector(".list");
-      var intro = lessons.querySelector(".muted");
-      if (list && list.parentNode) list.parentNode.insertBefore(extra, list);
-      else if (intro && intro.parentNode) intro.parentNode.insertBefore(extra, intro.nextSibling);
-      else lessons.appendChild(extra);
+      placeOn(lessons, "on-lessons", [take(homeStrip, ".td3-cubeWrap"), flow3d()]);
     }
-    var langs = document.getElementById("page-langs");
-    if (langs && !langs.querySelector(".td3b-strip.on-langs")) {
-      var s2 = strip("on-langs", [flow3d(), lock3d(), bug3d(), phone3d()]);
-      var firstL = langs.querySelector(".td3-strip.on-langs");
-      var cards = langs.querySelector("#qCards");
-      if (firstL && firstL.parentNode) firstL.parentNode.insertBefore(s2, firstL.nextSibling);
-      else if (cards && cards.parentNode) cards.parentNode.insertBefore(s2, cards.nextSibling);
-      else langs.appendChild(s2);
+
+    /* ٣) محرر الأكواد: الكيبورد + الحشرة + بلوكات الكود */
+    if (editorPage && !editorPage.querySelector(".td3b-strip.on-editor")) {
+      placeOn(editorPage, "on-editor", [take(langsStrip, ".td3-kb"), bug3d(), take(langsStrip, ".td3-blocks")]);
+      if (langsStrip && !langsStrip.children.length) langsStrip.style.display = "none";
     }
+
+    /* ٤) الكتب: الموبايل + الأصفار والواحدات */
+    if (books && !books.querySelector(".td3b-strip.on-books")) {
+      placeOn(books, "on-books", [phone3d(), bits3d()]);
+    }
+
+    /* ٥) الشهادات: القفل */
+    if (certs && !certs.querySelector(".td3b-strip.on-certs")) {
+      placeOn(certs, "on-certs", [lock3d()]);
+    }
+
+    /* المحرر الذاتي (من الستة الأصلية) — صفحة الامتحان، عشان مفيش صفحة تزيد عن عنصرين */
+    if (exam && !exam.querySelector(".td3b-strip.on-exam")) {
+      placeOn(exam, "on-exam", [take(homeStrip, ".td3-editor")]);
+    }
+    if (langsStrip && !langsStrip.children.length) langsStrip.style.display = "none";
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);
