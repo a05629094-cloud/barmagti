@@ -660,7 +660,16 @@ Object.assign(window.Q_LESSONS = window.Q_LESSONS || {}, {
 }
 ],
 "q": null,
-"trys": [],
+"trys": [
+{
+"text": "أدخل نفس البرنامج كما في الأسفل.",
+"guide": "",
+"hints": [],
+"model": "print(round(2.8))\nprint(round(7.1))\nprint(round(63.7))",
+"lang": "python",
+"out": "3\n7\n64"
+}
+],
 "codes": [],
 "pts": [
 {
@@ -712,7 +721,16 @@ Object.assign(window.Q_LESSONS = window.Q_LESSONS || {}, {
 }
 ],
 "q": null,
-"trys": [],
+"trys": [
+{
+"text": "أدخل نفس البرنامج كما في الأسفل.",
+"guide": "",
+"hints": [],
+"model": "print(max(4, 15, 9))\nprint(min(4, 15, 9))\nprint(max(9, 4, 15))",
+"lang": "python",
+"out": "15\n4\n15"
+}
+],
 "codes": [],
 "pts": [
 {
@@ -764,7 +782,16 @@ Object.assign(window.Q_LESSONS = window.Q_LESSONS || {}, {
 }
 ],
 "q": null,
-"trys": [],
+"trys": [
+{
+"text": "أدخل نفس البرنامج كما في الأسفل.",
+"guide": "",
+"hints": [],
+"model": "import math\nprint(math.floor(3.9))\nprint(math.floor(15.2))\nprint(math.floor(10.5))",
+"lang": "python",
+"out": "3\n15\n10"
+}
+],
 "codes": [],
 "pts": [
 {
@@ -1020,7 +1047,16 @@ Object.assign(window.Q_LESSONS = window.Q_LESSONS || {}, {
 }
 ],
 "q": null,
-"trys": [],
+"trys": [
+{
+"text": "أدخل نفس البرنامج كما في الأسفل.",
+"guide": "",
+"hints": [],
+"model": "def min2(num1, num2):\n    if num1 < num2:\n        result = num1\n    else:\n        result = num2\n    return result\nprint(min2(8, 3))",
+"lang": "python",
+"out": "3"
+}
+],
 "codes": [],
 "pts": [
 {
@@ -1497,7 +1533,16 @@ Object.assign(window.Q_LESSONS = window.Q_LESSONS || {}, {
 }
 ],
 "q": null,
-"trys": [],
+"trys": [
+{
+"text": "أدخل نفس البرنامج كما في الأسفل.",
+"guide": "",
+"hints": [],
+"model": "temp_list = [35, 34, 26, 29, 31, 33, 35]\nprint(temp_list[0])\nprint(temp_list[6])\nprint(temp_list[0] + temp_list[6])",
+"lang": "python",
+"out": "35\n35\n70"
+}
+],
 "codes": [],
 "pts": [
 {
@@ -1715,7 +1760,16 @@ Object.assign(window.Q_LESSONS = window.Q_LESSONS || {}, {
 }
 ],
 "q": null,
-"trys": [],
+"trys": [
+{
+"text": "أدخل نفس البرنامج كما في الأسفل.",
+"guide": "",
+"hints": [],
+"model": "import array\na = array.array('i', [5, 10, 15])\nprint(a[1])\nprint(len(a))",
+"lang": "python",
+"out": "10\n3"
+}
+],
 "codes": [],
 "pts": []
 },
