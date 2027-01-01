@@ -745,3 +745,12 @@ body.qflowmode .qbar{display:none!important}
 .qkq-top .termslot .qterms{display:flex;gap:6px;margin:0}
 .qkq-top .termslot .qterm{padding:6px 10px;border:1px solid #d9dbe3;background:#fff;border-radius:8px;font-size:12px;color:#3a3f4d;font-family:Tahoma,Arial,sans-serif}
 .qkq-top .termslot .qterm.active{background:#c89b45;border-color:#c89b45;color:#fff;font-weight:800}
+/* منع أي سكرول أفقي */
+body.qflowmode,body.qflowmode .layout,body.qflowmode main,#page-langs,#qFlow{max-width:100%!important;overflow-x:hidden!important}
+#qFlow .qchap{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+#qFlow .qmain{min-width:0!important;flex:1 1 auto!important;overflow:hidden!important}
+#qFlow .qrow,#qFlow .qchead2{box-sizing:border-box!important;max-width:100%!important}
+.qkq-top{box-sizing:border-box;max-width:100%}
+.qkq-top .r{flex:0 0 auto}
+.qkq-top .l{flex:1 1 auto;min-width:0}
+.qkq-top .crumb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw}
