@@ -981,3 +981,7 @@ body{background:#F8F5EC!important}
 .ls-try .ls-task{background:#fff;border:1px solid #e6dfcd;border-radius:12px;padding:10px 12px;margin-bottom:10px;line-height:1.9}
 .ls-try .ls-sub{color:#6b7280;font-size:14px;margin:8px 0}
 .ls-msg code{background:#f3efe2;border-radius:4px;padding:0 4px;font-family:ui-monospace,monospace;direction:ltr;display:inline-block}
+
+.ls-supcard{background:#fff;border:1px solid #e6dfcd;border-radius:14px;padding:14px;margin:14px auto;max-width:92%;text-align:center}
+.ls-supcard .ls-vio{margin:0 auto 6px}
+.ls-supcard .ls-h{margin:0;font-size:16px}
