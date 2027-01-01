@@ -961,7 +961,7 @@ Object.assign(window.Q_LESSONS = window.Q_LESSONS || {}, {
 },
 {
 "w": "t",
-"x": "3.9 بتنزل لـ 3، مش floor.4 مش بتقرّ ب، بتشيل الكسر وتنزل."
+"x": "floor(3.9) بتنزل لـ 3، مش بتقرّب، بتشيل الكسر وتنزل."
 },
 {
 "w": "t",
@@ -1912,7 +1912,7 @@ Object.assign(window.Q_LESSONS = window.Q_LESSONS || {}, {
 },
 {
 "w": "t",
-"x": "النوع ''i أعداد صحيحة، وبعد الفاصلة القيم. الشكل مختلف عن القائمة array.array('i', [...]): العادية."
+"x": "array.array('i', [...]): النوع 'i' أعداد صحيحة، وبعد الفاصلة القيم. الشكل مختلف عن القائمة العادية."
 },
 {
 "w": "t",
@@ -2095,7 +2095,7 @@ Object.assign(window.Q_LESSONS = window.Q_LESSONS || {}, {
 },
 {
 "w": "t",
-"x": "المصفوفة قائمة بنوع واحد إجباري، بتتعمل بـ array.array('i', [...]) بعد import array. الفهرس"
+"x": "المصفوفة قائمة بنوع واحد إجباري، بتتعمل بـ array.array('i', [...]) بعد import array."
 },
 {
 "w": "t",
@@ -3240,7 +3240,7 @@ Object.assign(window.Q_LESSONS = window.Q_LESSONS || {}, {
 },
 {
 "w": "t",
-"x": "جوه الطباعة str() نسيان + min(...):"
+"x": "نسيان str() جوه الطباعة + min(...):"
 },
 {
 "w": "t",
