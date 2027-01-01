@@ -669,3 +669,58 @@ body.qpickmode .layout{background:#fff!important}
 .qside-item.rev-ch .qs-title{color:#2b3345!important;font-weight:800!important;text-decoration:underline!important;text-decoration-color:#e8b93b!important;text-decoration-thickness:2px!important;text-underline-offset:4px}
 .qside-item.active.rev-ch{background:#1a195b!important}
 .qside-item.active.rev-ch .qs-title{color:#fff!important;text-decoration:none!important}
+/* ===== ألوان كيرو الحقيقية (مسحوبة من سكرين شوت الفصول) ===== */
+:root{--kq-band:#1a195b;--kq-grey:#333333;--kq-panel:#e9e9e9;--kq-page:#f8f9fd;--kq-active:#28367f;--kq-rev:#ebf1fd;--kq-line:#e9e9e9}
+body.qflowmode{background:var(--kq-page)!important}
+body.qflowmode header,body.qflowmode aside{display:none!important}
+body.qflowmode .layout{display:block!important}
+body.qflowmode main{padding:0!important;background:var(--kq-page)}
+#page-langs{background:var(--kq-page)}
+.qband{background:var(--kq-band)!important;border-radius:0!important;margin:0!important}
+.qflow .qchap{padding:0!important;background:var(--kq-page)!important;gap:0!important;border-radius:0}
+/* الشريط العلوي بتاع كيرو */
+.qkq-top{display:flex;direction:ltr;align-items:center;justify-content:space-between;gap:12px;background:#fff;border-bottom:1px solid #e4e6ec;padding:10px 16px}
+.qkq-top .l{display:flex;align-items:center;gap:10px;direction:rtl}
+.qkq-top .chip{width:26px;height:26px;border-radius:50%;background:#1d4ed8;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;font-family:Tahoma,Arial,sans-serif}
+.qkq-top .crumb{display:flex;align-items:center;gap:6px;direction:rtl;font-size:12.5px;color:#4a5163;font-family:Tahoma,Arial,sans-serif}
+.qkq-top .crumb b{color:#1a195b;font-weight:800}
+.qkq-top .crumb .sep{color:#9aa3b5}
+.qkq-top .crumb a{color:#2f6fd0;text-decoration:none;cursor:pointer}
+.qkq-top .r{display:flex;align-items:center;gap:8px;direction:rtl}
+.qkq-top .r img{width:30px;height:30px;border-radius:8px;object-fit:contain}
+.qkq-top .r .nm{font-weight:800;color:#1a195b;font-size:15px;font-family:Tahoma,Arial,sans-serif}
+.qkq-top .r .lang{color:#4a5163;font-size:13px;border-inline-start:1px solid #d9dbe3;padding-inline-start:8px;font-family:Tahoma,Arial,sans-serif}
+/* كارت الفصل: باند رمادي غامق + بانل رمادي فاتح */
+.qch-band{background:linear-gradient(180deg,#3c3c3c,#2e2e2e)!important;color:#fff!important}
+.qch-band .qch-t{color:#fff!important}
+.qch-desc{background:var(--kq-panel)!important;border:1px solid #d9d9d9!important;border-radius:10px!important}
+.qch-desc .qch-txt{color:#2f333d!important}
+.qch-av{background:#fff;border-radius:50%;padding:2px;width:66px!important;height:66px!important;object-fit:cover}
+/* القائمة: صف نشط أزرق كيرو، مراجعة فاتحة، صفوف بيضا */
+.qside{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important;border-inline-start:1px solid #e4e6ec!important}
+.qside-item{background:#fff!important;border-bottom:1px solid var(--kq-line)!important;border-radius:0!important;margin:0!important;min-height:50px!important}
+.qside-item.active{background:var(--kq-active)!important;border-radius:0!important;margin:0!important}
+.qside-item.rev-ch{background:var(--kq-rev)!important}
+.qside-item .qs-num{color:#333!important}
+.qside-item.active .qs-num{color:#fff!important}
+/* شارة CLEAR جوه الصف على الشمال */
+.qside-item .qs-badge{order:4!important;align-self:center!important;background:#629bf5!important;color:#fff!important;border-radius:4px!important;font-size:9px!important;padding:2px 6px!important;letter-spacing:.5px;line-height:1.4}
+/* صفوف الدروس: بيضا بإطار رمادي، والمقفول أبيض بإطار رمادي زي قرار علي */
+.qrow{background:#fff!important;border:1px solid #e4e6ec!important;border-radius:10px!important;box-shadow:0 2px 6px rgba(20,25,45,.06)!important;margin-bottom:10px!important;padding:14px!important}
+.qrow .qnum{background:#eef0f4!important;color:#3a3f4d!important;border-radius:6px!important}
+.qrow.locked{background:#fff!important;border-color:#dfe1e7!important}
+.qrow.locked .qnum{background:#eef0f4!important;color:#8b93a4!important}
+.qrow.locked .qt{color:#7d8595!important}
+.qrow.reviewrow{background:#fff!important;border-color:#e4e6ec!important}
+.qrow.reviewrow .qnum{background:#eef0f4!important;color:#3a3f4d!important}
+.qrow.done .qcheck{background:#4a8ff0!important;color:#fff!important}
+.qrow.open .qcheck{background:#dbe9f8!important;color:transparent!important}
+@media(max-width:900px){.qkq-top{flex-wrap:wrap;gap:6px}}
+/* تصحيح: إخفاء تنقل التطبيق فقط، مش قائمة الفصول (اللي هي aside كمان) */
+body.qflowmode aside:not(.qside){display:none!important}
+body.qpickmode aside:not(.qside){display:none!important}
+body.qflowmode .qside{display:block!important}
+/* شريط الترم فقط (اللغة ظاهرة في الشريط العلوي، والرجوع من المسار) */
+body.qflowmode .qbar .qswitch,body.qflowmode .qbar .btn{display:none!important}
+body.qflowmode .qbar{margin:0!important;padding:8px 14px!important;background:#fff;border-bottom:1px solid #e4e6ec}
+body.qflowmode .qbar .qterms{margin-inline-start:0!important}
