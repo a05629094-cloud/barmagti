@@ -51,6 +51,13 @@
         '<div class="qp-body"><div id="qShapes"></div><div class="qcards" id="qCards"></div></div>';
     }
     var flow = document.getElementById("qFlow");
+    if (flow && !flow.querySelector(".qkq-top")) {
+      var top = document.createElement("div");
+      top.className = "qkq-top";
+      top.innerHTML = '<div class="l"><span class="chip">ع</span><span class="crumb" id="qCrumb"></span></div>' +
+        '<div class="r"><img src="ali-logo.png" alt=""><span class="nm">برمجها صح</span><span class="lang" id="qLangName">JavaScript</span></div>';
+      flow.insertBefore(top, flow.firstChild);
+    }
     if (flow && !document.getElementById("qBand")) {
       var b = document.createElement("div");
       b.className = "qband"; b.id = "qBand"; b.hidden = true; b.textContent = "قائمة الفصول";
@@ -97,6 +104,7 @@
     var pick = document.getElementById("qPick"), flow = document.getElementById("qFlow"), band = document.getElementById("qBand");
     if (!pick || !flow) return;
     if (band) band.hidden = !state.chosen;
+    if (state.chosen) document.body.classList.add("qflowmode"); else document.body.classList.remove("qflowmode");
     if (!state.chosen) { pick.hidden = false; flow.hidden = true; document.body.classList.add("qpickmode"); window.sharhRenderLangs(); return; }
     document.body.classList.remove("qpickmode");
     pick.hidden = true; flow.hidden = false;
@@ -142,6 +150,8 @@
       }).join("");
     }
 
+    var ln = document.getElementById("qLangName");
+    if (ln) ln.textContent = c.title;
     var tLessons = window.sharhTermLessons ? window.sharhTermLessons(c, state.term) : [];
     if (!tLessons.length) { side.innerHTML = ""; main.innerHTML = '<div class="qempty">لا توجد فصول.</div>'; return; }
 
@@ -177,6 +187,8 @@
 
     var chDm = "";
     for (var dmi = 0; dmi < 5; dmi++) chDm += '<span class="chdm' + (chapDone ? " on" : "") + '">◆</span>';
+    var cr = document.getElementById("qCrumb");
+    if (cr) cr.innerHTML = '<a onclick="sharhBackToPick()">الصفحة الرئيسية</a><span class="sep">›</span><b>الفصل ' + (l.ch || curIdx + 1) + " " + esc(l.title) + '</b>';
     var head = '<div class="qchead qchead2">' +
       '<div class="qch-band"><span class="qch-dm">' + chDm + "</span>" +
       '<span class="qch-t">الفصل ' + (l.ch || curIdx + 1) + " " + esc(l.title) + "</span></div>" +
