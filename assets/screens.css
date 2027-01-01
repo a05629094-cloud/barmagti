@@ -864,3 +864,62 @@ body:has(#page-lesson-view.active) main,body:has(#page-exam.active) main{padding
 .ex-resume{text-align:center}
 .ex-resume .ex-title{color:#333;font-weight:800;margin-bottom:6px}
 .ex-resume .ex-actions{justify-content:center}
+
+/* ===== صورة فيو: نسخة نضيفة 512×512 دايرة بحلقة بيضا (من غير قصاصة الشهادة) ===== */
+.qpick .qc-av{position:absolute!important;right:14px!important;bottom:14px!important;width:96px!important;height:96px!important;border-radius:50%!important;object-fit:contain!important;z-index:3!important;background:transparent!important;filter:drop-shadow(0 6px 12px rgba(0,0,0,.28))!important}
+.qpick .qc-win.a{left:14px!important;top:104px!important;width:132px!important;height:74px!important}
+.qpick .qc-win.b{left:14px!important;top:154px!important;width:132px!important;height:96px!important}
+@media(max-width:700px){
+ .qpick .qc-av{right:6px!important;bottom:8px!important;width:58px!important;height:58px!important}
+ .qpick .qc-win.a{left:8px!important;top:60px!important;width:84px!important;height:48px!important}
+ .qpick .qc-win.b{left:8px!important;top:96px!important;width:84px!important;height:64px!important}
+ .qpick .qc-win pre{font-size:5.2px!important}
+}
+/* هيدر صفحة الفصول: صورة نضيفة بدون مربع خلفية */
+.qchead2 .qch-av{width:60px!important;height:60px!important;border-radius:50%!important;background:transparent!important;padding:0!important;object-fit:contain!important;flex:0 0 auto!important;box-shadow:none!important}
+.ls-ava{background:transparent!important}
+.ls-ava img{width:100%!important;height:100%!important;object-fit:contain!important;border-radius:50%}
+
+/* صورة فيو: قص على الرأس + دايرة بيضا (من غير أيقونة التقويم اللي في الصورة الأصلية) */
+.qpick .qc-av{width:108px!important;height:108px!important;right:16px!important;bottom:16px!important;border-radius:50%!important;object-fit:cover!important;object-position:50% 18%!important;background:#fff!important;padding:3px!important;box-shadow:0 8px 18px rgba(0,0,0,.28)!important;z-index:3!important}
+.qchead2 .qch-av{width:62px!important;height:62px!important;border-radius:50%!important;object-fit:cover!important;object-position:50% 18%!important;background:#fff!important;padding:2px!important;flex:0 0 auto!important;box-shadow:0 2px 6px rgba(20,25,45,.12)!important}
+.ls-ava{background:#fff!important;padding:2px!important}
+.ls-ava img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 18%!important;border-radius:50%}
+
+/* صفحة الدرس: صفحة واحدة بتسكرول — مسافات الأقسام ومؤشر الخطوات */
+.ls-sec{scroll-margin-top:84px}
+.ls-sec + .ls-sec{margin-top:14px}
+.ls-wrap > .ls-sec:last-child{padding-bottom:8px}
+.qx-steps .ls-stepdot{cursor:pointer}
+@media(max-width:700px){.ls-sec{scroll-margin-top:104px}}
+
+/* ===== الهيدر ثابت في شاشة الدرس ===== */
+#page-lesson-view .qx-top{position:fixed!important;top:0;left:0;right:0;z-index:40}
+#page-lesson-view .ls-wrap{padding-top:74px!important}
+@media(max-width:700px){#page-lesson-view .ls-wrap{padding-top:132px!important}}
+
+/* ===== الحوار زي كيرو: أفاتار + فقاعات بالتبادل ===== */
+.ls-dialog{display:flex;flex-direction:column;gap:14px;direction:rtl}
+.ls-bub{display:flex;gap:10px;align-items:flex-start}
+.ls-bub.t{flex-direction:row;justify-content:flex-start}
+.ls-bub.s{flex-direction:row-reverse;justify-content:flex-start}
+.ls-bub .ls-ava{width:48px;height:48px;border-radius:50%;flex:0 0 48px;overflow:hidden;background:#fff;display:grid;place-items:center;box-sizing:border-box;border:2px solid #dfe3ee}
+.ls-bub .ls-ava img{width:100%;height:100%;object-fit:contain;display:block;border-radius:50%}
+.ls-bub.t .ls-ava{border-color:#1a195b;padding:2px}
+.ls-bub.s .ls-ava{border-color:#7c5cff;padding:0}
+.ls-bub.s .ls-ava img{object-fit:cover;object-position:50% 18%}
+.ls-bub .ls-msg{max-width:76%;background:#fff;border:1px solid #e2e6ee;border-radius:16px;padding:10px 14px;font-size:14.5px;line-height:1.95;color:#2a2f3a;box-shadow:0 1px 2px rgba(20,31,61,.05)}
+.ls-bub.t .ls-msg{border-top-right-radius:6px}
+.ls-bub.s .ls-msg{background:#eef2fb;border-color:#d9e2f6;border-top-left-radius:6px}
+.ls-who{font-size:12px;font-weight:800;color:#1a195b;margin-bottom:3px}
+.ls-bub.s .ls-who{color:#5b46c9}
+.ls-illo{max-width:76%;margin:0 58px;background:#f3f4f7;border:1px solid #e4e6ec;border-radius:14px;padding:8px;display:flex;justify-content:center}
+.ls-illo svg{display:block;max-width:100%;height:auto}
+@media(max-width:700px){
+  .ls-bub .ls-ava{width:40px;height:40px;flex:0 0 40px}
+  .ls-bub .ls-msg{max-width:82%;font-size:14px;padding:9px 12px}
+  .ls-illo{max-width:84%;margin:0 48px}
+}
+.ls-illo{align-self:flex-start;margin:0 58px 0 0;max-width:70%;width:auto}
+@media(max-width:700px){.ls-illo{align-self:flex-start;margin:0 48px 0 0;max-width:78%}}
+.ls-bub .ls-ava img.ls-ali{object-fit:contain!important;object-position:center!important;border-radius:50%}
