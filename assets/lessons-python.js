@@ -606,30 +606,151 @@ window.PY_UNITS = [
    {
     "id": "pyc6",
     "ch": 6,
-    "title": "جمل if - else",
+    "title": "التفرع الشرطي (عبارة if-else)",
     "dros": [
-     "التفرع الشرطي (عبارة if-else)",
-     "التدرب على عبارة if-else",
-     "معاملات المقارنة (1)",
-     "معاملات المقارنة (2)",
-     "عدم التساوي"
+     "التفرع الشرطي (عبارة if-else)"
     ],
-    "emoji": "⚖️",
+    "emoji": "📘",
     "lang": "python",
     "xp": 10,
     "intro": [
-     "<code>else</code> بتضمن إن فيه طريق تاني: لو الشرط غلط بيتنفذ اللي بعد else.",
-     "معاملات المقارنة: <code>==</code> يساوي، <code>!=</code> مش يساوي، <code>&gt;</code> أكبر، <code>&lt;</code> أصغر، و<code>&gt;=</code> و<code>&lt;=</code>.",
-     "else ملهاش شرط — مفيش بعدها غير نقطتين."
+     "<code>if</code> بتنفذ لما الشرط صح، و<code>else</code> لما يبقى غلط.",
+     "واحدة بس من الاتنين بتتنفذ، مش الاتنين.",
+     "<code>else</code> بتتكتب من غير شرط وبعدها نقطتين."
     ],
-    "example": "degree = 45\nif degree >= 50:\n    print(\"ناجح\")\nelse:\n    print(\"راسب\")",
-    "task": "اعمل متغير <code>n = 3</code>: لو أكبر من 5 اطبع <b>كبير</b>، وإلا اطبع <b>صغير</b>",
+    "example": "age = 20\nif age >= 18:\n    print(\"بالغ\")\nelse:\n    print(\"صغير\")",
+    "task": "لو الرقم 7 زوجي اطبع «زوجي» وغير كده «فردي».",
     "starter": "# اكتب الحل هنا\n",
     "mode": "output",
-    "expected": "صغير",
+    "expected": "فردي",
     "hints": [
-     "الشرط n > 5، والحالة التانية في else.",
-     "n = 3\nif n > 5:\n    print(\"كبير\")\nelse:\n    print(\"صغير\")"
+     "n % 2 == 0 في if والبقية في else.",
+     "n = 7\nif n % 2 == 0:\n    print(\"زوجي\")\nelse:\n    print(\"فردي\")"
+    ]
+   },
+   {
+    "id": "pyr6b",
+    "ch": 6,
+    "title": "التدرب على عبارة if-else",
+    "dros": [
+     "التدرب على عبارة if-else"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "كل if-else بتاخد قرار واحد.",
+     "تقدر تكررها على أكتر من متغير.",
+     "الشرط بيتكتب بعد if وقبل النقطتين."
+    ],
+    "example": "mark = 40\nif mark >= 50:\n    print(\"ناجح\")\nelse:\n    print(\"راسب\")",
+    "task": "لو الرقم 12 أكبر من 10 اطبع «كبير» وغير كده «صغير».",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "كبير",
+    "hints": [
+     "الشرط n > 10.",
+     "n = 12\nif n > 10:\n    print(\"كبير\")\nelse:\n    print(\"صغير\")"
+    ]
+   },
+   {
+    "id": "pyr6c",
+    "ch": 6,
+    "title": "معاملات المقارنة (1)",
+    "dros": [
+     "معاملات المقارنة (1)"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "<code>==</code> بتسأل هل القيمتين متساويين.",
+     "<code>&gt;</code> أكبر من، و<code>&lt;</code> أصغر من.",
+     "نتيجة المقارنة True أو False."
+    ],
+    "example": "print(5 == 5)\nprint(5 > 3)\nprint(2 < 1)",
+    "task": "اطبع نتيجة 4 == 4 ونتيجة 4 > 9.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "True\nFalse",
+    "hints": [
+     "الأولى True والتانية False.",
+     "print(4 == 4)\nprint(4 > 9)"
+    ]
+   },
+   {
+    "id": "pyr6d",
+    "ch": 6,
+    "title": "معاملات المقارنة (2)",
+    "dros": [
+     "معاملات المقارنة (2)"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "<code>&gt;=</code> أكبر من أو يساوي، و<code>&lt;=</code> أصغر من أو يساوي.",
+     "التساوي داخل المقارنة بيفرق في الحالات الحدودية.",
+     "مفيدة في درجات النجاح والسن."
+    ],
+    "example": "print(18 >= 18)\nprint(17 >= 18)",
+    "task": "اطبع نتيجة 10 <= 10 ونتيجة 11 <= 10.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "True\nFalse",
+    "hints": [
+     "الأولى True.",
+     "print(10 <= 10)\nprint(11 <= 10)"
+    ]
+   },
+   {
+    "id": "pyr6e",
+    "ch": 6,
+    "title": "عدم التساوي",
+    "dros": [
+     "عدم التساوي"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "<code>!=</code> معناها: مختلفين؟",
+     "بترجع True لو القيمتين مختلفين.",
+     "عكس <code>==</code> بالظبط."
+    ],
+    "example": "print(3 != 4)\nprint(3 != 3)",
+    "task": "اطبع نتيجة 7 != 7.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "False",
+    "hints": [
+     "متساويين يعني False.",
+     "print(7 != 7)"
+    ]
+   },
+   {
+    "id": "pyr6f",
+    "ch": 6,
+    "title": "مراجعة",
+    "dros": [
+     "مراجعة"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "الفصل ده كله مقارنات وقرارين: if وelse.",
+     "خد بالك من الفرق بين = و==.",
+     "المقارنة بترجع bool."
+    ],
+    "example": "x = 10\nif x == 10:\n    print(\"عشرة\")\nelse:\n    print(\"مش عشرة\")",
+    "task": "لو الرقم 5 لا يساوي 6 اطبع «مختلفين».",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "مختلفين",
+    "hints": [
+     "استخدم !=.",
+     "if 5 != 6:\n    print(\"مختلفين\")"
     ]
    }
   ]
@@ -644,27 +765,101 @@ window.PY_UNITS = [
    {
     "id": "pyc7",
     "ch": 7,
-    "title": "جمل elif",
+    "title": "elif",
     "dros": [
-     "التدرب على (elif) 1",
-     "التدرب على (elif) 2"
+     "elif"
     ],
-    "emoji": "🪜",
+    "emoji": "📘",
     "lang": "python",
     "xp": 10,
     "intro": [
-     "<code>elif</code> بتضيف شرط تاني بعد الأول: بايثون بيسأل بالترتيب، وأول شرط صح هو اللي بيتنفذ والباقي بيتخطى كله.",
-     "الترتيب مهم: لو حطيت الشرط الأوسع الأول، الشروط اللي بعده مش هتوصلها.",
-     "<code>else</code> في الآخر بتمسك أي حالة تانية."
+     "<code>elif</code> بتتفحص لو اللي قبلها غلط.",
+     "تقدر تحط أكتر من elif ورا بعض.",
+     "أول شرط صح بيوقف الباقي."
     ],
-    "example": "degree = 75\nif degree >= 90:\n    print(\"A\")\nelif degree >= 75:\n    print(\"B\")\nelse:\n    print(\"C\")",
-    "task": "متغير <code>grade = 75</code> — اطبع <b>B</b> بالقواعد دي: 90 وأكثر A، و75 وأكثر B، وغير كده C",
+    "example": "score = 75\nif score >= 90:\n    print(\"ممتاز\")\nelif score >= 70:\n    print(\"جيد\")\nelse:\n    print(\"محتاج تحسين\")",
+    "task": "لو الدرجة 50: اطبع «ناجح» لو 50 أو أكتر و«راسب» غير كده — باستخدام if/else بس.",
     "starter": "# اكتب الحل هنا\n",
     "mode": "output",
-    "expected": "B",
+    "expected": "ناجح",
     "hints": [
-     "ابدأ بالشرط الأعلى، وبعده elif، وبعدهم else.",
-     "grade = 75\nif grade >= 90:\n    print(\"A\")\nelif grade >= 75:\n    print(\"B\")\nelse:\n    print(\"C\")"
+     "حالة واحدة كفاية.",
+     "mark = 50\nif mark >= 50:\n    print(\"ناجح\")\nelse:\n    print(\"راسب\")"
+    ]
+   },
+   {
+    "id": "pyr7b",
+    "ch": 7,
+    "title": "التدرب على elif (1)",
+    "dros": [
+     "التدرب على elif (1)"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "elif بتغطي الحالات الوسط بين if وelse.",
+     "الترتيب من الأكبر للأصغر بيمنع التداخل.",
+     "كل elif ليها شرطها."
+    ],
+    "example": "temp = 24\nif temp > 30:\n    print(\"حار\")\nelif temp >= 20:\n    print(\"معتدل\")\nelse:\n    print(\"بارد\")",
+    "task": "لو درجة الحرارة 12 اطبع «بارد» (أقل من 20)، و«معتدل» لو من 20 لـ 30، و«حار» لو أكبر من 30.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "بارد",
+    "hints": [
+     "ابدأ بالأكبر.",
+     "temp = 12\nif temp > 30:\n    print(\"حار\")\nelif temp >= 20:\n    print(\"معتدل\")\nelse:\n    print(\"بارد\")"
+    ]
+   },
+   {
+    "id": "pyr7c",
+    "ch": 7,
+    "title": "التدرب على elif (2)",
+    "dros": [
+     "التدرب على elif (2)"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "تقدر تحط 3 مستويات أو أكتر.",
+     "كل مستوى بيغطي نطاق.",
+     "else آخر حل لو مفيش شرط صح."
+    ],
+    "example": "n = 0\nif n > 0:\n    print(\"موجب\")\nelif n < 0:\n    print(\"سالب\")\nelse:\n    print(\"صفر\")",
+    "task": "لو الرقم -5 اطبع «سالب» بنفس الشكل.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "سالب",
+    "hints": [
+     "-5 أصغر من صفر.",
+     "n = -5\nif n > 0:\n    print(\"موجب\")\nelif n < 0:\n    print(\"سالب\")\nelse:\n    print(\"صفر\")"
+    ]
+   },
+   {
+    "id": "pyr7d",
+    "ch": 7,
+    "title": "مراجعة",
+    "dros": [
+     "مراجعة"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "elif بتخلي القرار متعدد المستويات.",
+     "الترتيب مهم: أول شرط صح بيكسب.",
+     "لو كل الشروط غلط بيتنفذ else."
+    ],
+    "example": "grade = 65\nif grade >= 85:\n    print(\"A\")\nelif grade >= 65:\n    print(\"B\")\nelse:\n    print(\"C\")",
+    "task": "لو الدرجة 90 اطبع التقدير بنفس القواعد.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "A",
+    "hints": [
+     "90 أكبر من 85.",
+     "grade = 90\nif grade >= 85:\n    print(\"A\")\nelif grade >= 65:\n    print(\"B\")\nelse:\n    print(\"C\")"
     ]
    }
   ]
@@ -740,28 +935,76 @@ window.PY_UNITS = [
    {
     "id": "pyc9",
     "ch": 9,
-    "title": "العامل المنطقي",
+    "title": "المعامل المنطقي",
     "dros": [
-     "المعامل المنطقي",
-     "استخدام العوامل المنطقية",
-     "مراجعة"
+     "المعامل المنطقي"
     ],
-    "emoji": "🔗",
+    "emoji": "📘",
     "lang": "python",
     "xp": 10,
     "intro": [
-     "<code>and</code> لازم الاتنين صح، و<code>or</code> واحد يكفي.",
-     "كل جزء في الشرط لازم يكون مقارنة كاملة بمتغيرها: <code>age &gt;= 18 and age &lt;= 60</code>.",
-     "متكتبش <code>18 &lt;= age &lt;= 60</code> — اكتب الشرطين كاملين."
+     "<code>and</code> بتحتاج الشرطين صح.",
+     "<code>or</code> بتكفي واحد صح.",
+     "النتيجة دايمًا True أو False."
     ],
-    "example": "age = 20\nif age >= 18 and age <= 60:\n    print(\"داخل\")\nelse:\n    print(\"برة\")",
-    "task": "متغير <code>n = 7</code> — اطبع <b>جوه</b> لو n بين 5 و10 (بما فيهم)، وغير كده <b>برة</b>",
+    "example": "print(True and False)\nprint(True or False)",
+    "task": "اطبع نتيجة False and True.",
     "starter": "# اكتب الحل هنا\n",
     "mode": "output",
-    "expected": "جوه",
+    "expected": "False",
     "hints": [
-     "استخدم and بين الشرطين، وكل شرط كامل لوحده.",
-     "n = 7\nif n >= 5 and n <= 10:\n    print(\"جوه\")\nelse:\n    print(\"برة\")"
+     "and بتحتاج الاتنين.",
+     "print(False and True)"
+    ]
+   },
+   {
+    "id": "pyr9b",
+    "ch": 9,
+    "title": "استخدام المعاملات المنطقية",
+    "dros": [
+     "استخدام المعاملات المنطقية"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "تقدر تدمج شرطين في if واحدة.",
+     "<code>not</code> بتعكس القيمة.",
+     "المعاملات بتوفر تداخل الشروط."
+    ],
+    "example": "age = 16\nhas_id = True\nif age >= 15 and has_id:\n    print(\"مسموح\")",
+    "task": "لو العمر 20 وفيه تصريح: اطبع «مسموح» باستخدام and.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "مسموح",
+    "hints": [
+     "شرطين بـ and.",
+     "age = 20\nhas_id = True\nif age >= 15 and has_id:\n    print(\"مسموح\")"
+    ]
+   },
+   {
+    "id": "pyr9c",
+    "ch": 9,
+    "title": "مراجعة",
+    "dros": [
+     "مراجعة"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "المعاملات المنطقية بتربط الشروط.",
+     "and أصعب من or في التحقق.",
+     "not بتقلب النتيجة."
+    ],
+    "example": "x = 5\nif x > 0 and x < 10:\n    print(\"جوه\")\nprint(not False)",
+    "task": "اطبع نتيجة not True.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "False",
+    "hints": [
+     "not بتعكس.",
+     "print(not True)"
     ]
    }
   ]
@@ -776,30 +1019,126 @@ window.PY_UNITS = [
    {
     "id": "pyc10",
     "ch": 10,
-    "title": "العملية التكرارية",
+    "title": "فواصل الأسطر في البرنامج",
     "dros": [
-     "فواصل الأسطر في البرنامج",
-     "التكرار (الحلقات)",
-     "التدرب على عبارة for (1)",
-     "التدرب على عبارة for (2)",
-     "مراجعة"
+     "فواصل الأسطر في البرنامج"
     ],
-    "emoji": "🔄",
+    "emoji": "📘",
     "lang": "python",
     "xp": 10,
     "intro": [
-     "<code>for i in range(3):</code> بتكرر اللي جواها 3 مرات، وi بياخد 0 ثم 1 ثم 2.",
-     "<code>range(start, stop)</code> من start لحد قبل stop، و<code>range(n)</code> من 0 لحد قبل n.",
-     "المسافة البادئة (4 مسافات) هي اللي بتحدد إيه اللي بيتكرر."
+     "كل <code>print</code> بينتهي بسطر جديد تلقائيًا.",
+     "<code>print()</code> الفاضية بتطبع سطر فاضي.",
+     "تقدر تتحكم في الشكل بسطور فاضية."
     ],
-    "example": "for i in range(3):\n    print(i)\nfor i in range(1, 4):\n    print(i)",
-    "task": "اطبع الأرقام من 1 لـ 3، كل رقم في سطر (استخدم <code>for</code> و<code>range</code>)",
+    "example": "print(\"أول\")\nprint()\nprint(\"تالت\")",
+    "task": "اطبع «أ» و«ب» وبينهم سطر فاضي.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "أ\n\nب",
+    "hints": [
+     "print() لوحدها.",
+     "print(\"أ\")\nprint()\nprint(\"ب\")"
+    ]
+   },
+   {
+    "id": "pyr10b",
+    "ch": 10,
+    "title": "التكرار (الحلقات)",
+    "dros": [
+     "التكرار (الحلقات)"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "<code>for</code> بتكرر نفس السطور عدد مرات.",
+     "<code>range(3)</code> بتلف 3 مرات بالقيم 0 و1 و2.",
+     "اللي جوه الحلقة بيتكتب بمسافة."
+    ],
+    "example": "for i in range(3):\n    print(i)",
+    "task": "اطبع الأرقام 1 و2 و3 باستخدام for.",
     "starter": "# اكتب الحل هنا\n",
     "mode": "output",
     "expected": "1\n2\n3",
     "hints": [
-     "range(1, 4) بيدي 1 و2 و3.",
+     "range(1, 4).",
      "for i in range(1, 4):\n    print(i)"
+    ]
+   },
+   {
+    "id": "pyr10c",
+    "ch": 10,
+    "title": "التدرب على عبارة for (1)",
+    "dros": [
+     "التدرب على عبارة for (1)"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "<code>range(2, 6)</code> بتبدأ من 2 وتقف قبل 6.",
+     "القيمة الأخيرة مش بتتحسب.",
+     "ممكن تستخدم i في الطباعة أو الحساب."
+    ],
+    "example": "for i in range(2, 6):\n    print(i)",
+    "task": "اطبع الأرقام من 5 لـ 8 باستخدام range.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "5\n6\n7\n8",
+    "hints": [
+     "النهاية 9 عشان 8 تتحسب.",
+     "for i in range(5, 9):\n    print(i)"
+    ]
+   },
+   {
+    "id": "pyr10d",
+    "ch": 10,
+    "title": "التدرب على عبارة for (2)",
+    "dros": [
+     "التدرب على عبارة for (2)"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "<code>range(start, stop, step)</code> بتحدد الخطوة.",
+     "الخطوة 2 بتديك الأرقام الزوجية.",
+     "ممكن تعكس الترتيب بخطوة سالبة."
+    ],
+    "example": "for i in range(0, 10, 2):\n    print(i)",
+    "task": "اطبع الأرقام من 1 لـ 9 بخطوة 2 (الفردية).",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "1\n3\n5\n7\n9",
+    "hints": [
+     "ابدأ من 1 بخطوة 2.",
+     "for i in range(1, 10, 2):\n    print(i)"
+    ]
+   },
+   {
+    "id": "pyr10e",
+    "ch": 10,
+    "title": "مراجعة",
+    "dros": [
+     "مراجعة"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "الحلقة بتعيد التنفيذ، وrange بتحدد العدد.",
+     "المتغير i بيتغير في كل لفة.",
+     "المسافة هي اللي بتحدد اللي جوه الحلقة."
+    ],
+    "example": "total = 0\nfor i in range(1, 4):\n    total = total + i\nprint(total)",
+    "task": "اجمع الأرقام من 1 لـ 3 واطبع الناتج.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "6",
+    "hints": [
+     "1+2+3 = 6.",
+     "total = 0\nfor i in range(1, 4):\n    total = total + i\nprint(total)"
     ]
    }
   ]
