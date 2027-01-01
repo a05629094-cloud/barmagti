@@ -1938,29 +1938,151 @@ window.UNITS = [
    {
     "id": "jsc18",
     "ch": 18,
-    "title": "HTML(1)",
+    "title": "ما هو HTML؟",
     "dros": [
-     "ما هو HTML؟",
-     "عرض النص",
-     "القوائم",
-     "عرض الصور",
+     "ما هو HTML؟"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "HTML لغة توصيف بتوصف شكل الصفحة بعناصر (tags).",
+     "كل عنصر ليه فتح <code>&lt;p&gt;</code> وقفل <code>&lt;/p&gt;</code>.",
+     "المتصفح بيقرا العناصر ويعرضها."
+    ],
+    "example": "console.log(\"<h1>مرحباً</h1>\");\nconsole.log(\"<p>ده أول سطر في الصفحة</p>\");",
+    "task": "اطبع عنصر <p> فيه «أهلاً بالعالم» باستخدام console.log.",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "<p>أهلاً بالعالم</p>",
+    "hints": [
+     "العنصر بين تنصيص جوه console.log.",
+     "console.log(\"<p>أهلاً بالعالم</p>\");"
+    ]
+   },
+   {
+    "id": "jsr18b",
+    "ch": 18,
+    "title": "عرض النص",
+    "dros": [
+     "عرض النص"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "<code>&lt;h1&gt;</code> عنوان كبير، و<code>&lt;p&gt;</code> فقرة.",
+     "العناوين من h1 لأكبر حجم لـ h6.",
+     "النص بيتكتب بين الفتح والقفل."
+    ],
+    "example": "console.log(\"<h1>عنوان</h1>\");\nconsole.log(\"<h2>عنوان أصغر</h2>\");",
+    "task": "اطبع عنصر <h2> فيه «الفصل الأول».",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "<h2>الفصل الأول</h2>",
+    "hints": [
+     "h2 للعنوان المتوسط.",
+     "console.log(\"<h2>الفصل الأول</h2>\");"
+    ]
+   },
+   {
+    "id": "jsr18c",
+    "ch": 18,
+    "title": "القوائم",
+    "dros": [
+     "القوائم"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "<code>&lt;ul&gt;</code> قائمة نقط، و<code>&lt;ol&gt;</code> قائمة أرقام.",
+     "كل عنصر جوه القائمة <code>&lt;li&gt;</code>.",
+     "القائمة بتتقفل بعد آخر عنصر."
+    ],
+    "example": "console.log(\"<ul>\");\nconsole.log(\"  <li>أول</li>\");\nconsole.log(\"  <li>تاني</li>\");\nconsole.log(\"</ul>\");",
+    "task": "اطبع قائمة نقط فيها عنصر واحد «بايثون» باستخدام ul وli.",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "<ul>\n  <li>بايثون</li>\n</ul>",
+    "hints": [
+     "ul ثم li ثم قفل ul.",
+     "console.log(\"<ul>\");\nconsole.log(\"  <li>بايثون</li>\");\nconsole.log(\"</ul>\");"
+    ]
+   },
+   {
+    "id": "jsr18d",
+    "ch": 18,
+    "title": "عرض الصور",
+    "dros": [
+     "عرض الصور"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "<code>&lt;img&gt;</code> عنصر مفرد ومش بيتقفل.",
+     "السمة <code>src</code> بتحدد مسار الصورة.",
+     "السمة <code>alt</code> بتوصف الصورة."
+    ],
+    "example": "console.log(\"<img src=\\\"logo.png\\\" alt=\\\"اللوجو\\\">\");",
+    "task": "اطبع عنصر img مساره \"cat.png\" ووصفه \"قطة\" — استخدم صيغة العنصر المفرد.",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "<img src=\"cat.png\" alt=\"قطة\">",
+    "hints": [
+     "src و alt.",
+     "console.log(\"<img src=\\\"cat.png\\\" alt=\\\"قطة\\\">\");"
+    ]
+   },
+   {
+    "id": "jsr18e",
+    "ch": 18,
+    "title": "تعليق",
+    "dros": [
      "تعليق"
     ],
     "emoji": "📘",
     "lang": "js",
     "xp": 10,
     "intro": [
-     "HTML هو هيكل الصفحة: بتحط النص بين وسوم زي <code>&lt;h1&gt;</code> للعنوان الكبير و<code>&lt;p&gt;</code> للفقرة.",
-     "كل وسم بيتقفل بوسم إغلاق فيه <code>/</code>، والقوائم بتتبني بـ <code>&lt;ul&gt;</code> و<code>&lt;li&gt;</code>."
+     "التعليق في HTML بيتكتب بين <code>&lt;!--</code> و<code>--&gt;</code>.",
+     "المتصفح مش بيعرضه.",
+     "مفيد لتوثيق الأجزاء."
     ],
-    "example": "console.log(\"<h1>عنوان</h1>\");\nconsole.log(\"<p>فقرة</p>\");",
-    "task": "اطبع وسم عنوان <b>h1</b> فيه كلمة <b>عنوان</b>، وبعده وسم فقرة <b>p</b> فيه كلمة <b>فقرة</b>",
-    "starter": "console.log(\"\");\n",
+    "example": "console.log(\"<!-- ده تعليق -->\");\nconsole.log(\"<p>نص ظاهر</p>\");",
+    "task": "اطبع تعليق HTML فيه «ملاحظة» وبعده عنصر p فيه «تمام».",
+    "starter": "// اكتب الحل هنا\n",
     "mode": "output",
-    "expected": "<h1>عنوان</h1>\n<p>فقرة</p>",
+    "expected": "<!-- ملاحظة -->\n<p>تمام</p>",
     "hints": [
-     "اكتب الوسم كـ نص جوه علامتي تنصيص.",
-     "console.log(\"<h1>عنوان</h1>\");\nconsole.log(\"<p>فقرة</p>\");"
+     "التعليق بين &lt;!-- --&gt;.",
+     "console.log(\"<!-- ملاحظة -->\");\nconsole.log(\"<p>تمام</p>\");"
+    ]
+   },
+   {
+    "id": "jsr18f",
+    "ch": 18,
+    "title": "مراجعة",
+    "dros": [
+     "مراجعة"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "اتعلمنا h1 وp وul وli وimg والتعليق.",
+     "كل عنصر ليه فتح وقفل ما عدا img.",
+     "السمات بتتكتب جوه العنصر."
+    ],
+    "example": "console.log(\"<h1>صفحتي</h1>\");\nconsole.log(\"<p>أهلاً</p>\");",
+    "task": "اطبع عنوان h1 فيه «برمجها صح» وفقرة فيها «جافاسكريبت».",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "<h1>برمجها صح</h1>\n<p>جافاسكريبت</p>",
+    "hints": [
+     "عنصرين.",
+     "console.log(\"<h1>برمجها صح</h1>\");\nconsole.log(\"<p>جافاسكريبت</p>\");"
     ]
    }
   ]
@@ -1975,28 +2097,126 @@ window.UNITS = [
    {
     "id": "jsc19",
     "ch": 19,
-    "title": "CSS(1)",
+    "title": "لون الحروف",
     "dros": [
-     "لون الحروف",
-     "سماكة وحجم الأحرف",
-     "الفئة (class)",
+     "لون الحروف"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "CSS بتتكتب جوه <code>&lt;style&gt;</code> أو في ملف خارجي.",
+     "<code>color</code> بتغير لون النص.",
+     "المحدد بيحدد العنصر اللي هيتلون."
+    ],
+    "example": "console.log(\"<style>h1 { color: red; }</style>\");",
+    "task": "اكتب قاعدة CSS بتخلي لون h1 أزرق (blue).",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "<style>h1 { color: blue; }</style>",
+    "hints": [
+     "color: blue.",
+     "console.log(\"<style>h1 { color: blue; }</style>\");"
+    ]
+   },
+   {
+    "id": "jsr19b",
+    "ch": 19,
+    "title": "سماكة وحجم الأحرف",
+    "dros": [
+     "سماكة وحجم الأحرف"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "<code>font-weight: bold</code> بتخلي الخط عريض.",
+     "<code>font-size</code> بتحدد الحجم بالبكسل.",
+     "القواعد بتتفصل بفاصلة منقوطة."
+    ],
+    "example": "console.log(\"<style>p { font-size: 20px; font-weight: bold; }</style>\");",
+    "task": "اكتب قاعدة CSS بتخلي حجم h2 = 24px.",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "<style>h2 { font-size: 24px; }</style>",
+    "hints": [
+     "font-size: 24px.",
+     "console.log(\"<style>h2 { font-size: 24px; }</style>\");"
+    ]
+   },
+   {
+    "id": "jsr19c",
+    "ch": 19,
+    "title": "الفئة (class)",
+    "dros": [
+     "الفئة (class)"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "<code>class</code> بتدي اسم لعنصر عشان تنسقه.",
+     "في CSS بتتنادى بنقطة قبل الاسم: <code>.title</code>.",
+     "أكتر من عنصر ممكن يشترك في نفس الكلاس."
+    ],
+    "example": "console.log(\"<style>.title { color: green; }</style>\");\nconsole.log(\"<h2 class=\\\"title\\\">عنوان</h2>\");",
+    "task": "اعمل كلاس اسمه main لونه أحمر (red) واستخدمه في عنصر p.",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "<style>.main { color: red; }</style>\n<p class=\"main\">نص</p>",
+    "hints": [
+     ".main في CSS وclass في العنصر.",
+     "console.log(\"<style>.main { color: red; }</style>\");\nconsole.log(\"<p class=\\\"main\\\">نص</p>\");"
+    ]
+   },
+   {
+    "id": "jsr19d",
+    "ch": 19,
+    "title": "تعليق",
+    "dros": [
      "تعليق"
     ],
     "emoji": "📘",
     "lang": "js",
     "xp": 10,
     "intro": [
-     "CSS بيلوّن ويظبّط الشكل: لون الحروف <code>color</code>، السماكة <code>font-weight</code>، والحجم <code>font-size</code>.",
-     "القاعدة بتتكتب: المحدد ثم <code>{ }</code> جواه الخاصية وقيمتها."
+     "التعليق في CSS بيتكتب بين <code>/*</code> و<code>*/</code>.",
+     "المتصفح بيتجاهله.",
+     "مفيد لتقسيم الملف."
     ],
-    "example": "console.log(\"h1 { color: red; }\");\nconsole.log(\".title { font-size: 20px; }\");",
-    "task": "اطبع قاعدة CSS بتلوّن <b>h1</b> بالأحمر، وقاعدة تكلّس <b>title</b> بحجم 20px",
-    "starter": "console.log(\"\");\n",
+    "example": "console.log(\"<style>/* لون العنوان */ h1 { color: navy; }</style>\");",
+    "task": "اكتب تعليق CSS فيه «ملاحظة» قبل قاعدة p.",
+    "starter": "// اكتب الحل هنا\n",
     "mode": "output",
-    "expected": "h1 { color: red; }\n.title { font-size: 20px; }",
+    "expected": "<style>/* ملاحظة */ p { color: black; }</style>",
     "hints": [
-     "الكلاس بيبدأ بنقطة . في CSS.",
-     "console.log(\"h1 { color: red; }\");\nconsole.log(\".title { font-size: 20px; }\");"
+     "/* ... */.",
+     "console.log(\"<style>/* ملاحظة */ p { color: black; }</style>\");"
+    ]
+   },
+   {
+    "id": "jsr19e",
+    "ch": 19,
+    "title": "مراجعة",
+    "dros": [
+     "مراجعة"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "CSS بتنسق العناصر: لون وحجم وسماكة.",
+     "الكلاس بيتنادى بنقطة.",
+     "التعليق بين /* */."
+    ],
+    "example": "console.log(\"<style>.big { font-size: 30px; }</style>\");\nconsole.log(\"<p class=\\\"big\\\">كبير</p>\");",
+    "task": "اعمل كلاس اسمه small حجمه 12px واستخدمه في عنصر p.",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "<style>.small { font-size: 12px; }</style>\n<p class=\"small\">صغير</p>",
+    "hints": [
+     "font-size: 12px.",
+     "console.log(\"<style>.small { font-size: 12px; }</style>\");\nconsole.log(\"<p class=\\\"small\\\">صغير</p>\");"
     ]
    }
   ]
@@ -2011,25 +2231,51 @@ window.UNITS = [
    {
     "id": "jsc20",
     "ch": 20,
-    "title": "مراجعة الفهم",
+    "title": "مراجعة من 18 إلى 19",
     "dros": [
      "مراجعة من 18 إلى 19"
     ],
-    "emoji": "🔁",
+    "emoji": "📘",
     "lang": "js",
     "xp": 10,
     "intro": [
-     "مراجعة الفصول من 18 لـ 19: افتكر أهم حاجة في كل فصل، وبعدين حلّ التمرين ده لوحدك.",
-     "لو نسيت فكرة، ارجع للفصل بتاعها الأول، وبعدها اكتب الحل هنا وشغّله."
+     "المراجعة بتجمع HTML وCSS.",
+     "العنصر بيفتح ويقفل، والكلاس بينسق.",
+     "الأنماط جوه style."
     ],
-    "example": "console.log(\"h1 { color: red; }\");\nconsole.log(\".title { font-size: 20px; }\");",
-    "task": "مراجعة: اطبع قاعدة CSS بتلوّن <b>h1</b> بالأحمر، وقاعدة تكلّس <b>title</b> بحجم 20px",
-    "starter": "console.log(\"\");\n",
+    "example": "console.log(\"<style>.t { color: blue; }</style>\");\nconsole.log(\"<h1 class=\\\"t\\\">عنوان</h1>\");\nconsole.log(\"<p>فقرة</p>\");",
+    "task": "اطبع عنوان h2 فيه «درس» ولونه أخضر (green) باستخدام كلاس اسمه g.",
+    "starter": "// اكتب الحل هنا\n",
     "mode": "output",
-    "expected": "h1 { color: red; }\n.title { font-size: 20px; }",
+    "expected": "<style>.g { color: green; }</style>\n<h2 class=\"g\">درس</h2>",
     "hints": [
-     "الكلاس بيبدأ بنقطة . في CSS.",
-     "console.log(\"h1 { color: red; }\");\nconsole.log(\".title { font-size: 20px; }\");"
+     "كلاس g.",
+     "console.log(\"<style>.g { color: green; }</style>\");\nconsole.log(\"<h2 class=\\\"g\\\">درس</h2>\");"
+    ]
+   },
+   {
+    "id": "jsr20b",
+    "ch": 20,
+    "title": "اختبار منتصف الطريق",
+    "dros": [
+     "اختبار منتصف الطريق"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "الاختبار بيسأل في عناصر HTML وقواعد CSS.",
+     "العناصر بتتقفل ما عدا img.",
+     "الكلاس بيتنادى بنقطة."
+    ],
+    "example": "console.log(\"<ul><li>أ</li><li>ب</li></ul>\");",
+    "task": "اطبع قائمة أرقام (ol) فيها عنصر واحد «1» — استخدم ol وli.",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "<ol><li>1</li></ol>",
+    "hints": [
+     "ol بدل ul.",
+     "console.log(\"<ol><li>1</li></ol>\");"
     ]
    }
   ]
