@@ -1,5 +1,5 @@
 /* برمجها صح — ستة مجسّمات 3D جداد (CSS 3D + JS، من غير مكتبات) */
-.td3b-strip{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:30px;flex-wrap:wrap;margin:26px 0 30px;perspective:900px}
+.td3b-strip{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:30px;flex-wrap:wrap;margin:34px 0 34px;perspective:900px}
 .td3b{position:relative;transform-style:preserve-3d}
 html.td3-hidden .td3b *{animation-play-state:paused!important}
 
@@ -19,7 +19,7 @@ html.td3-hidden .td3b *{animation-play-state:paused!important}
 @keyframes td3bblink{50%{opacity:0}}
 
 /* ٢) أصفار وواحدات طايرة */
-.td3b-bits{width:min(190px,52vw);height:160px}
+.td3b-bits{width:min(160px,48vw);height:158px}
 .td3b-bits b{position:absolute;font:700 18px ui-monospace,Consolas,monospace;color:#7fb4e6;opacity:.75;text-shadow:0 0 12px #2b6ea855;animation:td3bfloat 5.5s ease-in-out infinite}
 .td3b-bits b:nth-child(odd){color:#ffc478}
 @keyframes td3bfloat{0%,100%{transform:translate3d(0,0,0) rotate(-6deg)}50%{transform:translate3d(6px,-18px,26px) rotate(8deg)}}
