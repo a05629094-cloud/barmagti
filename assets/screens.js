@@ -55,7 +55,7 @@
       var top = document.createElement("div");
       top.className = "qkq-top";
       top.innerHTML = '<div class="l"><span class="chip">ع</span><span class="crumb" id="qCrumb"></span></div>' +
-        '<div class="r"><img src="ali-logo.png" alt=""><span class="nm">برمجها صح</span><span class="lang" id="qLangName">JavaScript</span></div>';
+        '<div class="r"><img src="ali-logo.png" alt=""><span class="nm">برمجها صح</span><span class="lang" id="qLangName">JavaScript</span><span class="termslot" id="qTermSlot"></span></div>';
       flow.insertBefore(top, flow.firstChild);
     }
     if (flow && !document.getElementById("qBand")) {
@@ -150,6 +150,8 @@
       }).join("");
     }
 
+    var slot = document.getElementById("qTermSlot"), tt = document.getElementById("termTabs");
+    if (slot && tt && tt.parentNode !== slot) slot.appendChild(tt);
     var ln = document.getElementById("qLangName");
     if (ln) ln.textContent = c.title;
     var tLessons = window.sharhTermLessons ? window.sharhTermLessons(c, state.term) : [];
@@ -167,6 +169,8 @@
     var afterMap = {};
     defs.forEach(function (d) { (afterMap[d.after] = afterMap[d.after] || []).push(d); });
 
+    var lastDoneIdx = -1;
+    tLessons.forEach(function (x, i) { if (isDone(x.lesson.id)) lastDoneIdx = i; });
     side.innerHTML = '<div class="qside-head">قائمة الفصول</div>' +
       tLessons.map(function (x, i) {
         var l = x.lesson;
@@ -175,7 +179,7 @@
         var locked = i > 0 && !isDone(tLessons[i - 1].lesson.id) && !done;
         var isRev = /^مراجعة/.test(l.title || "");
         return '<div class="qside-item' + (active ? " active" : "") + (isRev ? " rev-ch" : "") + '" onclick="sharhPickChapter(\'' + l.id + '\')">' +
-          (done ? '<span class="qs-badge">CLEAR</span>' : "") +
+          (done && i === lastDoneIdx ? '<span class="qs-badge">CLEAR</span>' : "") +
           (active ? '<span class="qs-chev">◀</span>' : locked ? '<span class="qs-lock">🔒</span>' : '<span class="qs-lock" style="opacity:0">🔒</span>') +
           '<span class="qs-title">' + esc(l.title) + "</span>" +
           '<span class="qs-num">' + (i + 1) + "</span></div>";
