@@ -4,9 +4,10 @@
 
   var COURSES = window.COURSES || [];
   var BANK = window.QUESTION_BANK || {};
-  var TEACHER = "علي";
+  var TEACHER = "المهندس علي";
   var STUDENT = "فيو";
   var OWL = '<img class="ls-owl" src="vio-avatar.png" alt="فيو">';
+  var ALI = '<img class="ls-ali" src="ali-logo.png" alt="المهندس علي">';
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -69,15 +70,39 @@
   function bubble(who, text) {
     var isT = who === "t";
     return '<div class="ls-bub ' + (isT ? "t" : "s") + '">' +
-      '<div class="ls-ava' + (isT ? " t" : " s") + '">' + (isT ? '<span class="ls-ini">ع</span>' : OWL) + "</div>" +
+      '<div class="ls-ava' + (isT ? " t" : " s") + '">' + (isT ? ALI : OWL) + "</div>" +
       '<div class="ls-msg"><div class="ls-who">' + (isT ? TEACHER : STUDENT) + "</div><div>" + esc(text) + "</div></div>" +
       "</div>";
+  }
+
+  /* كارت رسم توضيحي بسيط جوه الحوار (من غير شخصيات) */
+  function illo(kind) {
+    var art = {
+      loop: '<svg viewBox="0 0 240 96" width="240" height="96"><rect x="0" y="0" width="240" height="96" rx="10" fill="#e9ebf1"/><rect x="18" y="22" width="86" height="52" rx="8" fill="#fff" stroke="#c9cede"/><text x="61" y="54" font-size="13" text-anchor="middle" fill="#5a6376">1</text><text x="61" y="70" font-size="10" text-anchor="middle" fill="#8b93a5">بداية</text><path d="M112 48h44" stroke="#8b93a5" stroke-width="2" fill="none" marker-end="url(#ar1)"/><defs><marker id="ar1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#8b93a5"/></marker></defs><rect x="162" y="22" width="62" height="52" rx="8" fill="#fff" stroke="#c9cede"/><text x="193" y="54" font-size="13" text-anchor="middle" fill="#5a6376">2</text><text x="193" y="70" font-size="10" text-anchor="middle" fill="#8b93a5">تاني</text><path d="M193 20c0-12-62-12-62 0" stroke="#8b93a5" stroke-width="2" fill="none"/></svg>',
+      cond: '<svg viewBox="0 0 240 96" width="240" height="96"><rect x="0" y="0" width="240" height="96" rx="10" fill="#e9ebf1"/><path d="M120 16l34 30-34 30-34-30z" fill="#fff" stroke="#c9cede"/><text x="120" y="52" font-size="11" text-anchor="middle" fill="#5a6376">لو؟</text><path d="M86 46H40M154 46h46" stroke="#8b93a5" stroke-width="2"/><text x="34" y="42" font-size="10" fill="#8b93a5">أيوه</text><text x="196" y="42" font-size="10" fill="#8b93a5">لأ</text></svg>',
+      array: '<svg viewBox="0 0 240 96" width="240" height="96"><rect x="0" y="0" width="240" height="96" rx="10" fill="#e9ebf1"/><g fill="#fff" stroke="#c9cede"><rect x="34" y="34" width="38" height="30" rx="6"/><rect x="80" y="34" width="38" height="30" rx="6"/><rect x="126" y="34" width="38" height="30" rx="6"/><rect x="172" y="34" width="38" height="30" rx="6"/></g><g font-size="12" fill="#5a6376" text-anchor="middle"><text x="53" y="54">0</text><text x="99" y="54">1</text><text x="145" y="54">2</text><text x="191" y="54">3</text></g><text x="120" y="80" font-size="10" text-anchor="middle" fill="#8b93a5">عناصر مرتبة</text></svg>',
+      func: '<svg viewBox="0 0 240 96" width="240" height="96"><rect x="0" y="0" width="240" height="96" rx="10" fill="#e9ebf1"/><rect x="52" y="20" width="136" height="56" rx="10" fill="#fff" stroke="#c9cede"/><text x="120" y="44" font-size="12" text-anchor="middle" fill="#5a6376">function(x)</text><path d="M84 60h72" stroke="#dfe2ea" stroke-width="2"/><text x="120" y="70" font-size="10" text-anchor="middle" fill="#8b93a5">تدخل قيمة → تطلع نتيجة</text></svg>',
+      var: '<svg viewBox="0 0 240 96" width="240" height="96"><rect x="0" y="0" width="240" height="96" rx="10" fill="#e9ebf1"/><rect x="58" y="24" width="124" height="48" rx="10" fill="#fff" stroke="#c9cede"/><text x="120" y="46" font-size="12" text-anchor="middle" fill="#5a6376">x = 5</text><text x="120" y="62" font-size="10" text-anchor="middle" fill="#8b93a5">اسم ← قيمة</text></svg>',
+      code: '<svg viewBox="0 0 240 96" width="240" height="96"><rect x="0" y="0" width="240" height="96" rx="10" fill="#e9ebf1"/><rect x="40" y="18" width="160" height="60" rx="8" fill="#fff" stroke="#c9cede"/><g fill="#dfe2ea"><rect x="52" y="30" width="86" height="6" rx="3"/><rect x="52" y="44" width="120" height="6" rx="3"/><rect x="52" y="58" width="64" height="6" rx="3"/></g></svg>'
+    };
+    var k = art[kind] ? kind : "code";
+    return '<div class="ls-illo">' + art[k] + "</div>";
+  }
+
+  function illoKind(l) {
+    var t = (l.title || "") + " " + (l.example || "");
+    if (/while|for\b|loop|حلق|تكرار|لف/i.test(t)) return "loop";
+    if (/if|else|switch|شرط|شروط|مقارن/i.test(t)) return "cond";
+    if (/array|list|مصفوف|قائم|عناصر/i.test(t)) return "array";
+    if (/function|def |دال|وسيط|argument/i.test(t)) return "func";
+    if (/متغير|variable|let |const |var /i.test(t)) return "var";
+    return "code";
   }
 
   function stepBar(step) {
     var names = ["ما ستتعلمه", "الحوار", "سؤال", "هيا نجرّب", "النقاط الأساسية", "خلاص"];
     return '<div class="ls-steps">' + names.map(function (n, i) {
-      return '<span class="ls-stepdot' + (i < step ? " done" : i === step ? " now" : "") + '">' + (i + 1) + "</span>";
+      return '<span class="ls-stepdot' + (i < step ? " done" : i === step ? " now" : "") + '" data-jump="' + i + '" title="' + n + '">' + (i + 1) + "</span>";
     }).join("") + "</div>";
   }
 
@@ -102,14 +127,22 @@
     steps.push(
       '<div class="ls-card"><h2 class="ls-h">ما ستتعلمه في هذا الدرس</h2>' +
         '<ul class="ls-objs">' + objectives(l).map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") + "</ul>" +
-        '<button class="btn primary ls-next">التالي ←</button></div>'
+        "</div>"
     );
 
     /* 2 — الحوار */
     steps.push(
       '<div class="ls-card"><h2 class="ls-h">حوار بين ' + TEACHER + " و" + STUDENT + "</h2>" +
-        '<div class="ls-dialog">' + L.map(function (b) { return bubble(b.who, b.text); }).join("") + "</div>" +
-        '<button class="btn primary ls-next">التالي ←</button></div>'
+        '<div class="ls-dialog">' + (function () {
+          var out = [], k = illoKind(l), shown = false;
+          L.forEach(function (b, i) {
+            out.push(bubble(b.who, b.text));
+            if (!shown && b.who === "t" && i > 0) { out.push(illo(k)); shown = true; }
+            if (shown && b.who === "s" && i === L.length - 2) out.push(illo("code"));
+          });
+          return out.join("");
+        })() + "</div>" +
+        "</div>"
     );
 
     /* 3 — سؤال داخل الحوار */
@@ -117,8 +150,8 @@
     var qHtml = q
       ? '<h2 class="ls-h">سؤال</h2><div class="ls-q">' + esc(q.q) + "</div>" +
         '<div class="ls-opts">' + q.opts.map(function (o, i) { return '<button class="ls-opt" data-i="' + i + '">' + esc(o) + "</button>"; }).join("") + "</div>" +
-        '<div class="ls-fb" id="lsFb"></div><button class="btn primary ls-next" id="lsQNext" disabled>التالي ←</button>'
-      : '<p class="muted">مفيش سؤال في الدرس ده.</p><button class="btn primary ls-next">التالي ←</button>';
+        '<div class="ls-fb" id="lsFb"></div>'
+      : '<p class="muted">مفيش سؤال في الدرس ده.</p>';
     steps.push(
       '<div class="ls-card">' + bubble("t", "قبل ما نجرّب، سؤال سريع:") + qHtml + "</div>"
     );
@@ -134,7 +167,7 @@
         '<textarea class="ls-editor" id="lsEditor" spellcheck="false" placeholder="اكتب الكود هنا..."></textarea>' +
         '<div class="ls-row"><button class="btn primary" id="lsRun" disabled>▶ تشغيل الكود</button><button class="btn" id="lsRetry">أعد المحاولة</button></div>' +
         '<div class="ls-console"><div class="ls-out-t">وحدة النتائج</div><pre id="lsOut">—</pre></div>' +
-        '<div class="ls-fb" id="lsFb2"></div><button class="btn primary ls-next">التالي ←</button></div>'
+        '<div class="ls-fb" id="lsFb2"></div></div>'
     );
 
     /* 5 — النقاط الأساسية */
@@ -157,15 +190,19 @@
         "</div></div>"
     );
 
-    host.innerHTML = '<div class="ls-wrap">' + steps[state.step] + "</div>";
+    host.innerHTML = '<div class="ls-wrap">' + steps.map(function (h, i) {
+      return '<section class="ls-sec" id="lsSec' + i + '" data-i="' + i + '">' + h + "</section>";
+    }).join("") + "</div>";
+    try { window.scrollTo(0, 0); } catch (e) {}
+    var sc0 = scrollParent(host);
+    if (sc0) sc0.scrollTop = 0;
     wire(l);
+    bindSpy();
+    calcSpy();
   }
 
   function wire(l) {
     var host = document.getElementById("viewBody");
-    host.querySelectorAll(".ls-next").forEach(function (b) {
-      b.addEventListener("click", function () { state.step = Math.min(5, state.step + 1); render(); });
-    });
     host.querySelectorAll("[data-open]").forEach(function (b) {
       b.addEventListener("click", function () { open(b.dataset.open); });
     });
@@ -238,8 +275,76 @@
       try { list = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
       if (list.indexOf(l.id) < 0) list.push(l.id);
       try { localStorage.setItem(key, JSON.stringify(list)); } catch (e) {}
-      state.step = 5; render();
+      got.textContent = "تم ✅ الدرس خلص";
+      got.disabled = true;
+      var last = document.getElementById("lsSec5");
+      if (last) { try { last.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { last.scrollIntoView(); } }
+      setTimeout(calcSpy, 420);
     });
+  }
+
+
+  /* ====== صفحة واحدة بتسكرول: مؤشر الخطوات بيتحرك مع السكرول ====== */
+  var spyBound = false, spyRaf = 0;
+
+  function scrollParent(el) {
+    var p = el && el.parentElement;
+    while (p && p !== document.body && p !== document.documentElement) {
+      var st = getComputedStyle(p);
+      if (/(auto|scroll|overlay)/.test(st.overflowY) && p.scrollHeight > p.clientHeight + 4) return p;
+      p = p.parentElement;
+    }
+    return null;
+  }
+
+  function setDots(cur) {
+    var box = document.getElementById("qxSteps");
+    if (!box) return;
+    box.querySelectorAll(".ls-stepdot").forEach(function (d, i) {
+      d.classList.toggle("now", i === cur);
+      d.classList.toggle("done", i < cur);
+    });
+    var act = box.querySelector(".ls-stepdot.now");
+    if (act && box.scrollWidth > box.clientWidth + 2) {
+      try { act.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); } catch (e) {}
+    }
+  }
+
+  function calcSpy() {
+    var secs = [].slice.call(document.querySelectorAll("#viewBody .ls-sec"));
+    if (!secs.length) return;
+    var vh = window.innerHeight || 700;
+    var mid = vh * 0.42, cur = 0;
+    secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= mid) cur = i; });
+    var doc = document.scrollingElement || document.documentElement;
+    if (doc.scrollTop <= 4) { setDots(0); return; }
+    var sc = scrollParent(document.getElementById("viewBody"));
+    if (sc) { if (sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 6) cur = secs.length - 1; }
+    else if (doc.scrollTop + vh >= doc.scrollHeight - 6) cur = secs.length - 1;
+    setDots(cur);
+  }
+
+  function onSpyScroll() {
+    if (spyRaf) return;
+    spyRaf = requestAnimationFrame(function () { spyRaf = 0; calcSpy(); });
+  }
+
+  function bindSpy() {
+    if (!spyBound) {
+      spyBound = true;
+      window.addEventListener("scroll", onSpyScroll, { passive: true });
+      document.addEventListener("scroll", onSpyScroll, true);
+      window.addEventListener("resize", onSpyScroll);
+    }
+    var box = document.getElementById("qxSteps");
+    if (box) {
+      box.querySelectorAll("[data-jump]").forEach(function (d) {
+        d.onclick = function () {
+          var t = document.getElementById("lsSec" + d.dataset.jump);
+          if (t) { try { t.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { t.scrollIntoView(); } }
+        };
+      });
+    }
   }
 
   function open(id) {
