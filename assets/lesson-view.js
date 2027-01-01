@@ -125,8 +125,9 @@
         d.obj.map(function (o) { return "<li>" + rich(o) + "</li>"; }).join("") + "</ul></div>");
     }
 
-    var dlg = (d.dlg || []).filter(function (it) { return it.k !== "sup"; }).map(function (it) {
+    var dlg = (d.dlg || []).map(function (it) {
       if (it.w) return bubbleRich(it.w, rich(it.x));
+      if (it.k === "sup") return '<div class="ls-supcard"><img class="ls-vio sm" src="' + esc(it.img || "vio-read.png") + '" alt="فيو"><div class="ls-h">' + rich(it.title || "") + "</div></div>";
       if (it.k === "code") return '<div class="ls-code"><pre>' + esc(it.code) + "</pre></div>";
       if (it.k === "q") return qCard(it.q, "lsQx" + (it.q.text || "").length + "x" + (it.q.opts || []).length);
       return "";
