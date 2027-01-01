@@ -86,3 +86,9 @@ html.td3-hidden .td3 *{animation-play-state:paused!important}
   .td3-strip.on-langs .td3-blocks{display:none}
   .td3-strip.on-langs .td3-kb{width:min(280px,88vw)}
 }
+
+/* الموبايل: المجسّمات تبقى جوه الصفحة مش عايمة فوق الكلام */
+@media(max-width:760px){
+  .td3-lamp{position:static!important;margin:10px auto 0!important;width:64px!important;height:76px!important;opacity:.85}
+  .td3-lessonVio{position:static!important;margin:8px auto 0!important;width:64px!important;opacity:.9}
+}
