@@ -243,6 +243,7 @@
           var empty = !host.children.length && !(host.textContent || "").trim();
           hint.style.display = empty ? "" : "none";
           tStrip.style.display = empty ? "" : "none";
+          exam.classList.toggle("td3b-ex-empty", empty);
         };
         sync();
         if ("MutationObserver" in window) new MutationObserver(sync).observe(host, { childList: true, subtree: true, characterData: true });
