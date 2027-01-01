@@ -449,7 +449,7 @@ header .brand,header .topmid,header .topbtn{color:#f7f5ff!important}
 
 
 /* استعادة زر الخروج والكيبورد في شاشة كروت الدروس */
-#page-langs .qpick .qp-bar .qp-out{display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:5!important;align-items:center!important;justify-content:center!important;gap:9px!important;padding:10px 16px!important;border:1px solid rgba(169,154,255,.55)!important;border-radius:12px!important;background:linear-gradient(135deg,#39316e,#172b4a)!important;color:#fff!important;font-weight:800!important;box-shadow:0 7px 20px #0005!important}
-#page-langs .qpick .qp-bar .qp-outi{color:#fff!important}
+#page-langs .qpick .qp-bar .qp-out{display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:5!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-width:76px!important;min-height:40px!important;padding:8px 13px!important;border:1px solid rgba(255,135,155,.62)!important;border-radius:12px!important;background:linear-gradient(135deg,#71334f,#39264f)!important;color:#fff!important;font:800 14px Tahoma,Arial,sans-serif!important;box-shadow:0 5px 16px #0005!important;white-space:nowrap!important;cursor:pointer!important}
+#page-langs .qpick .qp-bar .qp-outi{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:19px!important;height:19px!important;border-radius:50%!important;background:rgba(255,255,255,.16)!important;color:#fff!important;font:700 17px/1 Arial,sans-serif!important}
 #page-langs .qpick .qp-body>.td3-strip.on-langs{display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:3!important}
 #page-langs .qpick .qp-body>.td3-strip.on-langs .td3-kb{display:block!important;visibility:visible!important;opacity:1!important}
