@@ -75,6 +75,14 @@
   }
 
   function results() { try { return JSON.parse(localStorage.getItem(RES_KEY) || "{}") || {}; } catch (e) { return {}; } }
+  var PROG_KEY = "sharh_exam_progress";
+  function progressAll() { try { return JSON.parse(localStorage.getItem(PROG_KEY) || "{}") || {}; } catch (e) { return {}; } }
+  function progressOf(id) { return progressAll()[id] || null; }
+  function saveProgress(id, obj) {
+    var all = progressAll();
+    if (obj) all[id] = obj; else delete all[id];
+    try { localStorage.setItem(PROG_KEY, JSON.stringify(all)); } catch (e) {}
+  }
   function saveResult(id, score, total) {
     var r = results();
     var old = r[id];
@@ -242,17 +250,34 @@
   /* ---------- واجهة الامتحان ---------- */
   var cur = null;
 
-  window.sharhStartExam = function (id) {
+  window.sharhStartExam = function (id, mode) {
     var def = defById(id);
     if (!def) return;
     var qs = questionsFor(def);
     if (!qs.length) { if (window.toast) toast("مفيش أسئلة للامتحان ده"); return; }
     var lang = "js";
     COURSES.forEach(function (c) { if (def.id.indexOf(":" + c.id + ":") > 0 || def.id.indexOf(c.id + ":") >= 0) lang = c.lang || "js"; });
+    var prog = progressOf(id);
+    if (mode !== "resume" && prog && prog.i > 0 && prog.i < qs.length) {
+      cur = null;
+      window.go("exam");
+      var host0 = document.getElementById("examHost");
+      if (host0) host0.innerHTML = '<div class="ex-wrap"><div class="ex-card ex-resume">' +
+        '<div class="ex-title">' + esc(def.title) + '</div>' +
+        '<div class="ex-sub">وقفت عند سؤال ' + (prog.i + 1) + ' من ' + qs.length + '</div>' +
+        '<div class="ex-actions">' +
+          '<button class="btn primary" onclick="sharhStartExam(\'' + def.id + '\', \'resume\')">أكمل من حيث توقفت</button>' +
+          '<button class="btn" onclick="sharhRestartExam(\'' + def.id + '\')">ابدأ من البداية</button>' +
+        '</div></div></div>';
+      return;
+    }
     cur = { def: def, qs: qs, i: 0, answers: [], lang: lang };
+    if (mode === "resume" && prog) { cur.i = Math.min(prog.i, qs.length - 1); cur.answers = prog.answers || []; }
+    saveProgress(id, { i: cur.i, answers: cur.answers });
     window.go("exam");
     render();
   };
+  window.sharhRestartExam = function (id) { saveProgress(id, null); window.sharhStartExam(id, "restart"); };
 
   function codeBlock(text, title) {
     return '<div class="ex-code">' + (title ? '<div class="ex-code-t">' + esc(title) + "</div>" : "") + "<pre>" + esc(text) + "</pre></div>";
@@ -319,6 +344,7 @@
       var ta = document.getElementById("exText");
       if (picked < 0 && !ta) return;
       cur.answers[cur.i] = ta ? { text: ta.value } : { oi: picked };
+      saveProgress(cur.def.id, { i: cur.i, answers: cur.answers });
       if (ta && !ta.value.trim()) { if (window.toast) toast("اكتب إجابتك الأول"); return; }
       if (cur.i + 1 < cur.qs.length) { cur.i++; render(); }
       else finish();
@@ -339,6 +365,7 @@
       res.forEach(function (r) { if (r.ok) score++; });
       var total = cur.qs.length;
       saveResult(cur.def.id, score, total);
+      saveProgress(cur.def.id, null);
       var pct = Math.round((score / total) * 100);
       var g = grade(score, total, cur.def.kind);
       var msg = g === "PERFECT" ? "أداء كامل" : g === "CLEAR" ? "عدّيت" : "محتاج محاولة تانية";
@@ -366,7 +393,11 @@
           '<div class="ex-rev-q">' + (i + 1) + ". " + esc(q.q) + ' <span class="ex-type">' + esc(TYPE_LABEL[q.type] || "") + "</span></div>" +
           '<div class="ex-rev-a">إجابتك: <b>' + mine + "</b>" + (r.ok ? "" : " · الصح: <b>" + right + "</b>") + "</div>" +
           optsList +
-          (q.why ? '<div class="ex-rev-w">' + esc(q.why) + "</div>" : "") +
+          '<div class="ex-why"><button class="ex-why-btn" data-i="' + i + '">عرض الشرح</button>' +
+            '<div class="ex-why-box" id="exWhy' + i + '">' +
+              (q.why ? esc(q.why) : "") +
+              (right ? '<div class="ex-why-a">الإجابة الصح: ' + right + "</div>" : "") +
+            "</div></div>" +
           '<div class="ex-rev-l">من درس: ' + esc(item.lesson) + "</div></div>";
       }).join("");
       host.innerHTML =
@@ -383,6 +414,14 @@
           "</div>" +
         "</div>" +
         '<div class="ex-review">' + review + "</div></div>";
+      host.querySelectorAll(".ex-why-btn").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var box = document.getElementById("exWhy" + b.dataset.i);
+          if (!box) return;
+          var open = box.classList.toggle("show");
+          b.textContent = open ? "إخفاء الشرح" : "عرض الشرح";
+        });
+      });
     };
     seq(0);
   }
