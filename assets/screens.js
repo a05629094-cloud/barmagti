@@ -156,7 +156,8 @@
     if (ln) ln.textContent = c.title;
     var tLessons = window.sharhTermLessons ? window.sharhTermLessons(c, state.term) : [];
     var tUnits = window.sharhUnitsOf ? window.sharhUnitsOf(c, state.term) : [];
-    var unitOf = {}, unitIdxOf = {};
+    var unitOf = {}, unitIdxOf = {}, absIdx = {};
+    (c.units || []).forEach(function (u, ui) { u.lessons.forEach(function (l) { absIdx[l.id] = ui + 1; }); });
     tUnits.forEach(function (u, ui) { u.lessons.forEach(function (l) { unitOf[l.id] = u; unitIdxOf[l.id] = ui; }); });
     if (!tLessons.length) { side.innerHTML = ""; main.innerHTML = '<div class="qempty">لا توجد فصول.</div>'; return; }
 
@@ -185,7 +186,7 @@
         (done && i === lastDoneIdx ? '<span class="qs-badge">CLEAR</span>' : "") +
         (active ? '<span class="qs-chev">◀</span>' : locked ? '<span class="qs-lock">🔒</span>' : '<span class="qs-lock" style="opacity:0">🔒</span>') +
         '<span class="qs-title">' + esc(u.title) + "</span>" +
-        '<span class="qs-num">' + (i + 1) + "</span></div>";
+        '<span class="qs-num">' + (absIdx[first.id] || (i + 1)) + "</span></div>";
     }).join("");
     side.innerHTML = '<div class="qside-head">قائمة الفصول</div>' + sideRows;
 
@@ -196,25 +197,28 @@
     var chDm = "";
     for (var dmi = 0; dmi < 5; dmi++) chDm += '<span class="chdm' + (chapDone ? " on" : "") + '">◆</span>';
     var uTitle = unitOf[l.id] ? unitOf[l.id].title : l.title;
-    var chNum = unitIdxOf[l.id] != null ? unitIdxOf[l.id] + 1 : (l.ch || curIdx + 1);
+    var chNum = absIdx[l.id] || (unitIdxOf[l.id] != null ? unitIdxOf[l.id] + 1 : (l.ch || curIdx + 1));
+    var chLabel = /^مراجعة/.test(uTitle) ? esc(uTitle) : "الفصل " + chNum + " " + esc(uTitle);
     var cr = document.getElementById("qCrumb");
-    if (cr) cr.innerHTML = '<a onclick="sharhBackToPick()">الصفحة الرئيسية</a><span class="sep">›</span><b>الفصل ' + chNum + " " + esc(uTitle) + '</b>';
+    if (cr) cr.innerHTML = '<a onclick="sharhBackToPick()">الصفحة الرئيسية</a><span class="sep">›</span><b>' + chLabel + '</b>';
     var head = '<div class="qchead qchead2">' +
       '<div class="qch-band"><span class="qch-dm">' + chDm + "</span>" +
-      '<span class="qch-t">الفصل ' + chNum + " " + esc(uTitle) + "</span></div>" +
+      '<span class="qch-t">' + chLabel + "</span></div>" +
       '<div class="qch-desc"><div class="qch-txt">دعنا نتعلم ' + esc(uTitle) + " في " + esc(c.title) + ".</div>" +
       '<img class="qch-av" src="vio-avatar.png" alt=""></div></div>';
 
     var chapDone = isDone(l.id);
     var chapLocked = curIdx > 0 && !isDone(tLessons[curIdx - 1].lesson.id) && !chapDone;
-    var dros = (l.dros || []).map(function (d, i) {
-      var cls = chapLocked ? "locked" : chapDone ? "done" : (i === 0 ? "open" : "locked");
-      return '<div class="qrow ' + cls + '" onclick="sharhOpenLesson(\'' + l.id + '\')">' +
+    var unitLessons = (unitOf[l.id] && unitOf[l.id].lessons) || [];
+    var dros = (unitLessons.length > 1 ? unitLessons.map(function (ul) { return { t: ul.title, id: ul.id, done: isDone(ul.id) }; })
+                                       : (l.dros || []).map(function (d) { return { t: d, id: l.id, done: chapDone }; })).map(function (row, i) {
+      var cls = row.done ? "done" : chapLocked ? "locked" : (i === 0 ? "open" : "locked");
+      return '<div class="qrow ' + cls + '" onclick="sharhOpenLesson(\'' + row.id + '\')">' +
         '<span class="qnum">' + (i + 1) + "</span>" +
-        '<span class="qt">' + esc(d) + '</span><span class="qcheck">' + (chapDone ? "✓" : "") + "</span></div>";
+        '<span class="qt">' + esc(row.t) + '</span><span class="qcheck">' + (row.done ? "✓" : "") + "</span></div>";
     }).join("");
 
-    var reviewRow = '<div class="qrow reviewrow' + (chapDone ? " done" : chapLocked ? " locked" : "") + '" onclick="sharhOpenLesson(\'' + l.id + '\')">' +
+    var reviewRow = unitLessons.length > 1 ? "" : '<div class="qrow reviewrow' + (chapDone ? " done" : chapLocked ? " locked" : "") + '" onclick="sharhOpenLesson(\'' + l.id + '\')">' +
       '<span class="qnum">' + ((l.dros || []).length + 1) + '</span><span class="qt">مراجعة الفصل</span><span class="qcheck">' + (chapDone ? "✓" : "") + '</span></div>';
 
     var examRows = (afterMap[curIdx] || []).map(function (d) { return window.sharhExamRow(d); }).join("");
