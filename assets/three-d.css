@@ -1,5 +1,5 @@
 /* برمجها صح — ستايل المجسّمات 3D (خفيف: transform/opacity بس) */
-.td3-strip{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;margin:18px 0 22px;perspective:900px}
+.td3-strip{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;margin:18px 0 22px;perspective:900px}
 .td3{position:relative;transform-style:preserve-3d}
 html.td3-hidden .td3 *{animation-play-state:paused!important}
 
