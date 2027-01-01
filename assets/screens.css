@@ -664,3 +664,8 @@ body.qpickmode .layout{background:#fff!important}
   .qchap .qmain{flex:1 1 auto!important;width:auto!important;max-width:none!important;min-width:0!important;order:2!important}
   .qchap .qside-item{width:100%!important;display:flex!important}
 }
+/* صفوف «مراجعة الفهم» زي كيرو: خلفية فاتحة + خط ذهبي تحت الاسم */
+.qside-item.rev-ch{background:#eef4fb!important;background-image:none!important}
+.qside-item.rev-ch .qs-title{color:#2b3345!important;font-weight:800!important;text-decoration:underline!important;text-decoration-color:#e8b93b!important;text-decoration-thickness:2px!important;text-underline-offset:4px}
+.qside-item.active.rev-ch{background:#1a195b!important}
+.qside-item.active.rev-ch .qs-title{color:#fff!important;text-decoration:none!important}
