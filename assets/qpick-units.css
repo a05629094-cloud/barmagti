@@ -1,0 +1,22 @@
+/* برمجها صح — فصول كل لغة تحت كارتين شاشة اختيار القسم (نفس ألوان التصميم، مفيش تغيير في الكارتين) */
+.qpick .qp-body{flex-wrap:wrap;align-content:flex-start}
+.qpick .qp-units{flex:1 0 100%;position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:1080px;margin:18px auto 0;direction:ltr}
+.qpick .qpu-col{direction:rtl;background:#16243d;border:1px solid #243d59;border-radius:22px;padding:16px 16px 14px;box-shadow:0 12px 26px rgba(8,18,34,.28)}
+.qpick .qpu-col.py{background:#122a3a;border-color:#1e4459}
+.qpick .qpu-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:2px 4px 12px;border-bottom:1px solid #22384f;margin-bottom:10px}
+.qpick .qpu-head b{color:#fff;font:800 19px/1 Tahoma,Arial,sans-serif;letter-spacing:.2px}
+.qpick .qpu-sum{color:#93a9c2;font:600 12px/1 Tahoma,Arial,sans-serif}
+.qpick .qpu-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:2px 2px 4px}
+.qpick .qpu-item{display:flex;align-items:center;gap:9px;background:#1b2d47;border:1px solid #26415f;border-radius:12px;padding:8px 10px;cursor:pointer;text-align:right;font-family:Tahoma,Arial,sans-serif;transition:background .15s ease,border-color .15s ease}
+.qpick .qpu-item:hover{background:#22395a;border-color:#3a6a96}
+.qpick .qpu-n{flex:0 0 22px;height:24px;border-radius:8px;background:#ff9a11;color:#1a1206;font:800 12px/24px Tahoma,Arial,sans-serif;text-align:center}
+.qpick .qpu-t{flex:1;color:#dbe7f3;font:600 12.5px/1.5 Tahoma,Arial,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qpick .qpu-c{color:#7f97b0;font:600 11px/1 Tahoma,Arial,sans-serif}
+@media (max-width:760px){
+  .qpick .qp-units{grid-template-columns:1fr;gap:18px;margin-top:22px;padding:0 2px}
+  .qpick .qpu-col{border-radius:18px;padding:13px 12px 11px}
+  .qpick .qpu-head b{font-size:16px}
+  .qpick .qpu-list{grid-template-columns:1fr 1fr;gap:6px}
+  .qpick .qpu-item{padding:6px 7px;gap:6px}
+  .qpick .qpu-t{font-size:10.5px}
+}
