@@ -471,29 +471,126 @@ window.UNITS = [
    {
     "id": "jsc5",
     "ch": 5,
+    "title": "كيفية كتابة المتغيّرات",
+    "dros": [
+     "كيفية كتابة المتغيّرات"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "المتغير في جافاسكريبت بيتكتب بـ <code>let</code> أو <code>const</code>.",
+     "الاسم بيبدأ بحرف ومفيهوش مسافات.",
+     "بتستخدم الاسم بعد كده بدون تنصيص."
+    ],
+    "example": "let name = \"علي\";\nconsole.log(name);",
+    "task": "اعمل متغير score = 90 واطبعه.",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "90",
+    "hints": [
+     "let للنص أو الرقم.",
+     "let score = 90;\nconsole.log(score);"
+    ]
+   },
+   {
+    "id": "jsr5b",
+    "ch": 5,
     "title": "جملة if",
     "dros": [
-     "كيفية كتابة المتغيّرات",
-     "جملة if",
-     "تدريب على if statement",
+     "جملة if"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "<code>if</code> بتنفذ الكود لو الشرط صح.",
+     "الشرط بين أقواس، والكود بين <code>{ }</code>.",
+     "لو الشرط غلط، الكود بيتطنش."
+    ],
+    "example": "let age = 20;\nif (age >= 18) {\n  console.log(\"بالغ\");\n}",
+    "task": "لو الرقم 10 أكبر من 5 اطبع «أكبر».",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "أكبر",
+    "hints": [
+     "الشرط بين أقواس.",
+     "let n = 10;\nif (n > 5) {\n  console.log(\"أكبر\");\n}"
+    ]
+   },
+   {
+    "id": "jsr5c",
+    "ch": 5,
+    "title": "تدريب على if statement",
+    "dros": [
+     "تدريب على if statement"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "ممكن تكتب أكتر من if في نفس البرنامج.",
+     "كل if بتتفحص لوحدها.",
+     "الأقواس المعقوفة بتحدد الكود اللي جوه الشرط."
+    ],
+    "example": "let x = 7;\nif (x > 5) {\n  console.log(\"كبير\");\n}\nif (x > 6) {\n  console.log(\"أكبر من 6\");\n}",
+    "task": "لو الرقم 3 أصغر من 5 اطبع «صغير».",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "صغير",
+    "hints": [
+     "if واحدة كفاية.",
+     "let n = 3;\nif (n < 5) {\n  console.log(\"صغير\");\n}"
+    ]
+   },
+   {
+    "id": "jsr5d",
+    "ch": 5,
+    "title": "كيفية عمل if statements",
+    "dros": [
      "كيفية عمل if statements"
     ],
     "emoji": "📘",
     "lang": "js",
     "xp": 10,
     "intro": [
-     "جملة <code>if</code> بتخلي الكود يتنفذ بشرط: لو الشرط صح ينفذ اللي بين الأقواس، لو غلط يتجاهله.",
-     "الشرط بينكتب بين قوسين، والكود اللي هيتنفذ بين قوسين مجعّدين <code>{ }</code>.",
-     "المقارنة بتستخدم <code>===</code> (يساوي) و<code>&gt;</code> (أكبر) و<code>&lt;</code> (أصغر)."
+     "الشرط بيتحول لـ true أو false.",
+     "لو false، اللي بين الأقواس بيتطنش.",
+     "الكود اللي بعد if بيتنفذ دايمًا."
     ],
-    "example": "let score = 15;\nif (score >= 10) {\n  console.log(\"ناجح\");\n}",
-    "task": "لو المتغيّر <b>score</b> قيمته 15، اطبع <b>ناجح</b> لو الدرجة 10 أو أكتر",
-    "starter": "let score = 15;\n",
+    "example": "let x = 2;\nif (x > 5) {\n  console.log(\"جوه\");\n}\nconsole.log(\"برة\");",
+    "task": "اكتب if على 4 > 5 تطبع «صح»، وبعدها اطبع «خلصنا» برة الشرط.",
+    "starter": "// اكتب الحل هنا\n",
     "mode": "output",
-    "expected": "ناجح",
+    "expected": "خلصنا",
     "hints": [
-     "استخدم if (score >= 10) { ... }",
-     "let score = 15;\nif (score >= 10) {\n  console.log(\"ناجح\");\n}"
+     "«خلصنا» برة الأقواس.",
+     "if (4 > 5) {\n  console.log(\"صح\");\n}\nconsole.log(\"خلصنا\");"
+    ]
+   },
+   {
+    "id": "jsr5e",
+    "ch": 5,
+    "title": "مراجعة",
+    "dros": [
+     "مراجعة"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "اتعلمنا if والشرط والأقواس.",
+     "<code>%</code> بترجع باقي القسمة.",
+     "<code>===</code> مقارنة، <code>=</code> إسناد."
+    ],
+    "example": "let n = 8;\nif (n % 2 === 0) {\n  console.log(\"زوجي\");\n}",
+    "task": "لو الرقم 8 زوجي اطبع «زوجي».",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "زوجي",
+    "hints": [
+     "n % 2 === 0.",
+     "let n = 8;\nif (n % 2 === 0) {\n  console.log(\"زوجي\");\n}"
     ]
    }
   ]
@@ -508,29 +605,126 @@ window.UNITS = [
    {
     "id": "jsc6",
     "ch": 6,
-    "title": "جمل if - else",
+    "title": "جملة if-else",
     "dros": [
-     "جملة if-else",
-     "تدريب على جمل if-else",
-     "المعامل (١)",
+     "جملة if-else"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "<code>else</code> بتتنفذ لما الشرط يبقى غلط.",
+     "واحدة بس من الاتنين بتتنفذ.",
+     "else مفيهاش شرط."
+    ],
+    "example": "let age = 20;\nif (age >= 18) {\n  console.log(\"بالغ\");\n} else {\n  console.log(\"صغير\");\n}",
+    "task": "لو الرقم 7 زوجي اطبع «زوجي» وغير كده «فردي».",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "فردي",
+    "hints": [
+     "else بعد قوس الإغلاق.",
+     "let n = 7;\nif (n % 2 === 0) {\n  console.log(\"زوجي\");\n} else {\n  console.log(\"فردي\");\n}"
+    ]
+   },
+   {
+    "id": "jsr6b",
+    "ch": 6,
+    "title": "تدريب على جمل if-else",
+    "dros": [
+     "تدريب على جمل if-else"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "كل if-else بتاخد قرار واحد.",
+     "ممكن تكررها على أكتر من متغير.",
+     "الشرط بين أقواس والكود بين أقواس معقوفة."
+    ],
+    "example": "let mark = 40;\nif (mark >= 50) {\n  console.log(\"ناجح\");\n} else {\n  console.log(\"راسب\");\n}",
+    "task": "لو الرقم 12 أكبر من 10 اطبع «كبير» وغير كده «صغير».",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "كبير",
+    "hints": [
+     "الشرط n > 10.",
+     "let n = 12;\nif (n > 10) {\n  console.log(\"كبير\");\n} else {\n  console.log(\"صغير\");\n}"
+    ]
+   },
+   {
+    "id": "jsr6c",
+    "ch": 6,
+    "title": "المعامل (١)",
+    "dros": [
+     "المعامل (١)"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "<code>===</code> بتسأل: متساويين في القيمة والنوع؟",
+     "<code>&gt;</code> و<code>&lt;</code> للمقارنة.",
+     "نتيجة المقارنة true أو false."
+    ],
+    "example": "console.log(5 === 5);\nconsole.log(5 > 3);\nconsole.log(2 < 1);",
+    "task": "اطبع نتيجة 4 === 4 ونتيجة 4 > 9.",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "true\nfalse",
+    "hints": [
+     "الأولى true والتانية false.",
+     "console.log(4 === 4);\nconsole.log(4 > 9);"
+    ]
+   },
+   {
+    "id": "jsr6d",
+    "ch": 6,
+    "title": "المعامل (٢)",
+    "dros": [
      "المعامل (٢)"
     ],
     "emoji": "📘",
     "lang": "js",
     "xp": 10,
     "intro": [
-     "جملة <code>if-else</code> بتديك طريقين: لو الشرط صح ينفذ الأول، ولو غلط ينفذ اللي بعد <code>else</code>.",
-     "مستحيل الاتنين يتنفذوا مع بعض، واحد بس اللي بيشتغل حسب الشرط.",
-     "<code>else</code> مابياخدش شرط بين قوسين."
+     "<code>&gt;=</code> أكبر من أو يساوي، و<code>&lt;=</code> أصغر من أو يساوي.",
+     "<code>!=</code> معناه مختلفين.",
+     "<code>==</code> بتقارن القيمة بس، <code>===</code> القيمة والنوع."
     ],
-    "example": "let age = 12;\nif (age >= 18) {\n  console.log(\"بالغ\");\n} else {\n  console.log(\"صغير\");\n}",
-    "task": "لو <b>age</b> = 12، اطبع <b>بالغ</b> لو 18 أو أكتر، وغير كده اطبع <b>صغير</b>",
-    "starter": "let age = 12;\n",
+    "example": "console.log(18 >= 18);\nconsole.log(3 != 4);",
+    "task": "اطبع نتيجة 10 <= 10.",
+    "starter": "// اكتب الحل هنا\n",
     "mode": "output",
-    "expected": "صغير",
+    "expected": "true",
     "hints": [
-     "else بيتكتب بعد قوس if المقفول من غير شرط.",
-     "let age = 12;\nif (age >= 18) {\n  console.log(\"بالغ\");\n} else {\n  console.log(\"صغير\");\n}"
+     "تساوي يعني true.",
+     "console.log(10 <= 10);"
+    ]
+   },
+   {
+    "id": "jsr6e",
+    "ch": 6,
+    "title": "مراجعة",
+    "dros": [
+     "مراجعة"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "الفصل ده كله مقارنات وقرارين.",
+     "خد بالك من = و===.",
+     "المقارنة بترجع bool."
+    ],
+    "example": "let x = 10;\nif (x === 10) {\n  console.log(\"عشرة\");\n} else {\n  console.log(\"مش عشرة\");\n}",
+    "task": "لو 5 لا يساوي 6 اطبع «مختلفين».",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "مختلفين",
+    "hints": [
+     "استخدم !==.",
+     "if (5 !== 6) {\n  console.log(\"مختلفين\");\n}"
     ]
    }
   ]
@@ -545,28 +739,101 @@ window.UNITS = [
    {
     "id": "jsc7",
     "ch": 7,
-    "title": "Else if",
+    "title": "جمل else if",
     "dros": [
-     "جمل else if",
-     "تدريب على else if (1)",
+     "جمل else if"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "<code>else if</code> بتتفحص لو اللي قبلها غلط.",
+     "تقدر تحط أكتر من واحدة.",
+     "أول شرط صح بيوقف الباقي."
+    ],
+    "example": "let score = 75;\nif (score >= 90) {\n  console.log(\"ممتاز\");\n} else if (score >= 70) {\n  console.log(\"جيد\");\n} else {\n  console.log(\"محتاج تحسين\");\n}",
+    "task": "لو الدرجة 50: اطبع «ناجح» لو 50 أو أكتر و«راسب» غير كده.",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "ناجح",
+    "hints": [
+     "حالة واحدة كفاية.",
+     "let mark = 50;\nif (mark >= 50) {\n  console.log(\"ناجح\");\n} else {\n  console.log(\"راسب\");\n}"
+    ]
+   },
+   {
+    "id": "jsr7b",
+    "ch": 7,
+    "title": "تدريب على else if (1)",
+    "dros": [
+     "تدريب على else if (1)"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "else if بتغطي الحالات الوسط.",
+     "الترتيب من الأكبر للأصغر.",
+     "كل else if ليها شرطها."
+    ],
+    "example": "let temp = 24;\nif (temp > 30) {\n  console.log(\"حار\");\n} else if (temp >= 20) {\n  console.log(\"معتدل\");\n} else {\n  console.log(\"بارد\");\n}",
+    "task": "لو درجة الحرارة 12 اطبع «بارد» (أقل من 20)، و«معتدل» من 20 لـ 30، و«حار» أكبر من 30.",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "بارد",
+    "hints": [
+     "ابدأ بالأكبر.",
+     "let temp = 12;\nif (temp > 30) {\n  console.log(\"حار\");\n} else if (temp >= 20) {\n  console.log(\"معتدل\");\n} else {\n  console.log(\"بارد\");\n}"
+    ]
+   },
+   {
+    "id": "jsr7c",
+    "ch": 7,
+    "title": "تدريب على else if (2)",
+    "dros": [
      "تدريب على else if (2)"
     ],
     "emoji": "📘",
     "lang": "js",
     "xp": 10,
     "intro": [
-     "لما يكون عندك أكتر من احتمال، بتستخدم <code>else if</code> بين if وelse.",
-     "الكمبيوتر بيختبر الشروط بالترتيب، وأول شرط صح هو اللي بيتنفذ وبس، والباقي بيتجاهله.",
-     "الترتيب مهم: لو حطيت الشرط الأوسع الأول، الشروط اللي بعده مش هتوصلها."
+     "تقدر تحط 3 مستويات أو أكتر.",
+     "كل مستوى بيغطي نطاق.",
+     "else آخر حل."
     ],
-    "example": "let g = 85;\nif (g >= 90) {\n  console.log(\"A\");\n} else if (g >= 80) {\n  console.log(\"B\");\n} else {\n  console.log(\"C\");\n}",
-    "task": "لو <b>g</b> = 85: اطبع <b>A</b> لو 90 أو أكتر، <b>B</b> لو 80 أو أكتر، وغير كده <b>C</b>",
-    "starter": "let g = 85;\n",
+    "example": "let n = 0;\nif (n > 0) {\n  console.log(\"موجب\");\n} else if (n < 0) {\n  console.log(\"سالب\");\n} else {\n  console.log(\"صفر\");\n}",
+    "task": "لو الرقم -5 اطبع «سالب».",
+    "starter": "// اكتب الحل هنا\n",
     "mode": "output",
-    "expected": "B",
+    "expected": "سالب",
     "hints": [
-     "else if (g >= 80) بيتكتب بين الشرطين.",
-     "let g = 85;\nif (g >= 90) {\n  console.log(\"A\");\n} else if (g >= 80) {\n  console.log(\"B\");\n} else {\n  console.log(\"C\");\n}"
+     "-5 أصغر من صفر.",
+     "let n = -5;\nif (n > 0) {\n  console.log(\"موجب\");\n} else if (n < 0) {\n  console.log(\"سالب\");\n} else {\n  console.log(\"صفر\");\n}"
+    ]
+   },
+   {
+    "id": "jsr7d",
+    "ch": 7,
+    "title": "مراجعة",
+    "dros": [
+     "مراجعة"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "else if بتخلي القرار متعدد المستويات.",
+     "الترتيب مهم.",
+     "لو كل الشروط غلط بيتنفذ else."
+    ],
+    "example": "let grade = 65;\nif (grade >= 85) {\n  console.log(\"A\");\n} else if (grade >= 65) {\n  console.log(\"B\");\n} else {\n  console.log(\"C\");\n}",
+    "task": "لو الدرجة 90 اطبع التقدير بنفس القواعد.",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "A",
+    "hints": [
+     "90 أكبر من 85.",
+     "let grade = 90;\nif (grade >= 85) {\n  console.log(\"A\");\n} else if (grade >= 65) {\n  console.log(\"B\");\n} else {\n  console.log(\"C\");\n}"
     ]
    }
   ]
@@ -581,25 +848,51 @@ window.UNITS = [
    {
     "id": "jsc8",
     "ch": 8,
-    "title": "مراجعة الفهم",
+    "title": "مراجعة من الفصل 5 إلى 7",
     "dros": [
      "مراجعة من الفصل 5 إلى 7"
     ],
-    "emoji": "🔁",
+    "emoji": "📘",
     "lang": "js",
     "xp": 10,
     "intro": [
-     "مراجعة الفصول من 5 لـ 7: افتكر أهم حاجة في كل فصل، وبعدين حلّ التمرين ده لوحدك.",
-     "لو نسيت فكرة، ارجع للفصل بتاعها الأول، وبعدها اكتب الحل هنا وشغّله."
+     "المراجعة بتجمع if وelse if وelse.",
+     "المقارنة بـ === والمنطق بـ && و||.",
+     "الترتيب بيفرق."
     ],
-    "example": "let g = 85;\nif (g >= 90) {\n  console.log(\"A\");\n} else if (g >= 80) {\n  console.log(\"B\");\n} else {\n  console.log(\"C\");\n}",
-    "task": "مراجعة: لو <b>g</b> = 85: اطبع <b>A</b> لو 90 أو أكتر، <b>B</b> لو 80 أو أكتر، وغير كده <b>C</b>",
-    "starter": "let g = 85;\n",
+    "example": "let score = 80;\nlet pass = score >= 50;\nif (pass) {\n  console.log(\"ناجح\");\n}",
+    "task": "لو الدرجة 40: اطبع «راسب» لو أقل من 50 و«ناجح» غير كده.",
+    "starter": "// اكتب الحل هنا\n",
     "mode": "output",
-    "expected": "B",
+    "expected": "راسب",
     "hints": [
-     "else if (g >= 80) بيتكتب بين الشرطين.",
-     "let g = 85;\nif (g >= 90) {\n  console.log(\"A\");\n} else if (g >= 80) {\n  console.log(\"B\");\n} else {\n  console.log(\"C\");\n}"
+     "شرط واحد.",
+     "let score = 40;\nif (score >= 50) {\n  console.log(\"ناجح\");\n} else {\n  console.log(\"راسب\");\n}"
+    ]
+   },
+   {
+    "id": "jsr8b",
+    "ch": 8,
+    "title": "اختبار منتصف الطريق",
+    "dros": [
+     "اختبار منتصف الطريق"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "الاختبار بيسأل في الشروط المتعددة.",
+     "استخدم else if للترتيب.",
+     "الناتج لازم يطابق حرفيًا."
+    ],
+    "example": "let n = 15;\nif (n > 10) {\n  console.log(\"كبير\");\n} else if (n > 5) {\n  console.log(\"وسط\");\n} else {\n  console.log(\"صغير\");\n}",
+    "task": "لو الرقم 7 اطبع «وسط» بنفس الشروط.",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "وسط",
+    "hints": [
+     "7 أكبر من 5 وأقل من 10.",
+     "let n = 7;\nif (n > 10) {\n  console.log(\"كبير\");\n} else if (n > 5) {\n  console.log(\"وسط\");\n} else {\n  console.log(\"صغير\");\n}"
     ]
    }
   ]
@@ -614,27 +907,76 @@ window.UNITS = [
    {
     "id": "jsc9",
     "ch": 9,
-    "title": "العامل المنطقي",
+    "title": "المعاملات المنطقية",
     "dros": [
-     "المعاملات المنطقية",
+     "المعاملات المنطقية"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "<code>&&</code> بتحتاج الشرطين صح.",
+     "<code>||</code> بتكفي واحد صح.",
+     "<code>!</code> بتعكس القيمة."
+    ],
+    "example": "console.log(true && false);\nconsole.log(true || false);",
+    "task": "اطبع نتيجة false && true.",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "false",
+    "hints": [
+     "&& بتحتاج الاتنين.",
+     "console.log(false && true);"
+    ]
+   },
+   {
+    "id": "jsr9b",
+    "ch": 9,
+    "title": "استخدام العوامل المنطقية",
+    "dros": [
      "استخدام العوامل المنطقية"
     ],
     "emoji": "📘",
     "lang": "js",
     "xp": 10,
     "intro": [
-     "العوامل المنطقية بتربط شرطين: <code>&&</code> معناها «و» (الاتنين لازم صح)، و<code>||</code> معناها «أو» (واحد يكفي).",
-     "و<code>!</code> معناها «نفي»: بتحوّل الصح غلط والغلط صح.",
-     "استخدمهم عشان تكتب شرط مركّب في سطر واحد بدل if جوه if."
+     "تقدر تدمج شرطين في if واحدة.",
+     "<code>!</code> بتعكس.",
+     "المعاملات بتوفر التداخل."
     ],
-    "example": "let age = 20, hasId = true;\nif (age >= 18 && hasId) {\n  console.log(\"مسموح\");\n} else {\n  console.log(\"ممنوع\");\n}",
-    "task": "لو <b>age</b> = 20 و<b>hasId</b> = true، اطبع <b>مسموح</b> لو السن 18 أو أكتر ومعه بطاقة",
-    "starter": "let age = 20, hasId = true;\n",
+    "example": "let age = 16;\nlet hasId = true;\nif (age >= 15 && hasId) {\n  console.log(\"مسموح\");\n}",
+    "task": "لو العمر 20 وفيه تصريح اطبع «مسموح» باستخدام &&.",
+    "starter": "// اكتب الحل هنا\n",
     "mode": "output",
     "expected": "مسموح",
     "hints": [
-     "استخدم && بين الشرطين.",
-     "let age = 20, hasId = true;\nif (age >= 18 && hasId) {\n  console.log(\"مسموح\");\n} else {\n  console.log(\"ممنوع\");\n}"
+     "شرطين بـ &&.",
+     "let age = 20;\nlet hasId = true;\nif (age >= 15 && hasId) {\n  console.log(\"مسموح\");\n}"
+    ]
+   },
+   {
+    "id": "jsr9c",
+    "ch": 9,
+    "title": "مراجعة",
+    "dros": [
+     "مراجعة"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "المعاملات المنطقية بتربط الشروط.",
+     "&& أصعب من || في التحقق.",
+     "! بتقلب النتيجة."
+    ],
+    "example": "let x = 5;\nif (x > 0 && x < 10) {\n  console.log(\"جوه\");\n}\nconsole.log(!false);",
+    "task": "اطبع نتيجة !true.",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "false",
+    "hints": [
+     "! بتعكس.",
+     "console.log(!true);"
     ]
    }
   ]
@@ -649,30 +991,151 @@ window.UNITS = [
    {
     "id": "jsc10",
     "ch": 10,
+    "title": "كسر السطر (في البرنامج)",
+    "dros": [
+     "كسر السطر (في البرنامج)"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "كل <code>console.log</code> بيطبع سطر جديد.",
+     "ممكن تطبع سطر فاضي بـ <code>console.log(\"\");</code>.",
+     "<code>\\n</code> جوه النص بتنزل سطر جديد."
+    ],
+    "example": "console.log(\"أول\");\nconsole.log(\"\");\nconsole.log(\"تالت\");",
+    "task": "اطبع «أ» و«ب» وبينهم سطر فاضي.",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "أ\n\nب",
+    "hints": [
+     "console.log(\"\").",
+     "console.log(\"أ\");\nconsole.log(\"\");\nconsole.log(\"ب\");"
+    ]
+   },
+   {
+    "id": "jsr10b",
+    "ch": 10,
     "title": "العملية التكرارية",
     "dros": [
-     "كسر السطر (في البرنامج)",
-     "العملية التكرارية",
-     "تدريب على for (1)",
-     "الزيادة (Increment)",
+     "العملية التكرارية"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "<code>for</code> بتكرر نفس السطور عدد مرات.",
+     "<code>for (let i = 0; i < 3; i++)</code> بتلف 3 مرات.",
+     "الكود اللي جوه الأقواس بيتنفذ في كل لفة."
+    ],
+    "example": "for (let i = 0; i < 3; i++) {\n  console.log(i);\n}",
+    "task": "اطبع الأرقام 1 و2 و3 باستخدام for.",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "1\n2\n3",
+    "hints": [
+     "ابدأ من 1 بـ <=",
+     "for (let i = 1; i <= 3; i++) {\n  console.log(i);\n}"
+    ]
+   },
+   {
+    "id": "jsr10c",
+    "ch": 10,
+    "title": "تدريب على for (1)",
+    "dros": [
+     "تدريب على for (1)"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "البداية والشرط والزيادة كلهم في سطر for.",
+     "الشرط بيتفحص قبل كل لفة.",
+     "لو الشرط غلط من الأول، الحلقة مش بتتنفذ."
+    ],
+    "example": "for (let i = 2; i < 6; i++) {\n  console.log(i);\n}",
+    "task": "اطبع الأرقام من 5 لـ 8 باستخدام for.",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "5\n6\n7\n8",
+    "hints": [
+     "النهاية 8 بـ <=",
+     "for (let i = 5; i <= 8; i++) {\n  console.log(i);\n}"
+    ]
+   },
+   {
+    "id": "jsr10d",
+    "ch": 10,
+    "title": "الزيادة (Increment)",
+    "dros": [
+     "الزيادة (Increment)"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "<code>i++</code> معناها زوّد واحد.",
+     "<code>i += 2</code> معناها زوّد اتنين.",
+     "الزيادة بتحصل بعد كل لفة."
+    ],
+    "example": "for (let i = 0; i < 6; i += 2) {\n  console.log(i);\n}",
+    "task": "اطبع الأرقام من 1 لـ 9 بخطوة 2.",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "1\n3\n5\n7\n9",
+    "hints": [
+     "i += 2.",
+     "for (let i = 1; i < 10; i += 2) {\n  console.log(i);\n}"
+    ]
+   },
+   {
+    "id": "jsr10e",
+    "ch": 10,
+    "title": "تدريب (2)",
+    "dros": [
      "تدريب (2)"
     ],
     "emoji": "📘",
     "lang": "js",
     "xp": 10,
     "intro": [
-     "الحلقة <code>for</code> بتكرر الكود عدد مرات معروف من غير ما تكتبه كذا مرة.",
-     "فيها تلات حاجات: البداية، الشرط اللي بيفضل يشتغل طول ما هو صح، والزيادة بعد كل لفة.",
-     "بنستخدم <code>console.log</code> جوه الحلقة عشان نشوف كل لفة."
+     "تقدر تجمع في متغير جوه الحلقة.",
+     "المتغير بيتعمل قبل الحلقة.",
+     "النتيجة بتتجمع مع كل لفة."
     ],
-    "example": "for (let i = 1; i <= 3; i++) {\n  console.log(i);\n}",
-    "task": "اطبع الأرقام من <b>1</b> لـ <b>3</b> باستخدام حلقة for",
-    "starter": "for (let i = 1; i <= 3; i++) {\n  console.log(i);\n}",
+    "example": "let total = 0;\nfor (let i = 1; i <= 3; i++) {\n  total = total + i;\n}\nconsole.log(total);",
+    "task": "اجمع الأرقام من 1 لـ 4 واطبع الناتج.",
+    "starter": "// اكتب الحل هنا\n",
     "mode": "output",
-    "expected": "1\n2\n3",
+    "expected": "10",
     "hints": [
-     "i++ معناها زوّد واحد بعد كل لفة.",
-     "for (let i = 1; i <= 3; i++) {\n  console.log(i);\n}"
+     "1+2+3+4 = 10.",
+     "let total = 0;\nfor (let i = 1; i <= 4; i++) {\n  total = total + i;\n}\nconsole.log(total);"
+    ]
+   },
+   {
+    "id": "jsr10f",
+    "ch": 10,
+    "title": "مراجعة",
+    "dros": [
+     "مراجعة"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "الحلقة بتعيد التنفيذ، والشرط بيوقفها.",
+     "الزيادة بتحدد الخطوة.",
+     "المتغير اللي برة الحلقة بيتجمع فيه."
+    ],
+    "example": "let sum = 0;\nfor (let i = 2; i <= 6; i += 2) {\n  sum += i;\n}\nconsole.log(sum);",
+    "task": "اجمع الأرقام الزوجية من 2 لـ 6 واطبع الناتج.",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "12",
+    "hints": [
+     "2+4+6 = 12.",
+     "let sum = 0;\nfor (let i = 2; i <= 6; i += 2) {\n  sum += i;\n}\nconsole.log(sum);"
     ]
    }
   ]
