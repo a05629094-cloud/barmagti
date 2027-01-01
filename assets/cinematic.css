@@ -353,3 +353,32 @@ header .brand,header .topmid,header .topbtn{color:#f7f5ff!important}
 @media(max-width:650px){
  #page-board #boardHost .bcanvas{height:clamp(360px,calc(100dvh - 290px),720px)!important;min-height:360px!important}
 }
+
+
+/* ===== Home screen: teacher dashboard hero fills its card ===== */
+#page-home .hero{
+  width:100%!important;
+  min-height:clamp(290px,42vh,470px)!important;
+  box-sizing:border-box!important;
+  display:flex!important;
+  align-items:center!important;
+  padding:clamp(26px,5vw,64px)!important;
+  overflow:hidden!important;
+  border-radius:26px!important;
+}
+#page-home .hero .content{
+  width:100%!important;
+  max-width:900px!important;
+  margin:0!important;
+  position:relative!important;
+  z-index:2!important;
+}
+#page-home .hero h1{max-width:100%;line-height:1.35}
+#page-home .hero p{max-width:680px;line-height:1.9}
+#page-home .grid{width:100%;align-items:stretch}
+#page-home .grid>.card{height:100%;box-sizing:border-box}
+@media(max-width:650px){
+ #page-home .hero{min-height:310px!important;padding:24px 20px!important;border-radius:20px!important}
+ #page-home .hero .content{max-width:100%!important}
+ #page-home .hero h1{font-size:clamp(27px,8vw,36px)!important}
+}
