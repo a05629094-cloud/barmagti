@@ -1214,31 +1214,151 @@ window.PY_UNITS = [
    {
     "id": "pyc12",
     "ch": 12,
-    "title": "الدالة (1)",
+    "title": "ما هي الدالة؟",
     "dros": [
-     "ما هي الدالة؟",
-     "التدرب على استخدام الدوال",
-     "كيفية استخدام الدوال",
-     "التدرب على استخدام الدوال (2)",
-     "التدرب على استخدام الدوال (3)",
-     "مراجعة"
+     "ما هي الدالة؟"
     ],
-    "emoji": "🔧",
+    "emoji": "📘",
     "lang": "python",
     "xp": 10,
     "intro": [
-     "الدالة = اسم + أقواس + قيم جواها. <code>print()</code> نفسها دالة.",
-     "لو الدالة جوه مكتبة، اكتب <code>import</code> الأول واستخدم <code>اسم_المكتبة.اسم_الدالة</code>.",
-     "<code>len()</code> بترجع عدد الحروف في النص، و<code>math.floor</code> بترجع العدد الصحيح اللي تحت."
+     "الدالة مجموعة أوامر مجمعة تحت اسم واحد.",
+     "بتنفذ لما تنده عليها باسمها.",
+     "ممكن تاخد قيم وممكن ترجع نتيجة."
     ],
-    "example": "import math\nprint(len(\"بايثون\"))\nprint(math.floor(4.9))\nprint(abs(-7))",
-    "task": "اطبع عدد حروف كلمة <b>programming</b> (استخدم <code>len</code>)",
+    "example": "print(len(\"بايثون\"))\nprint(max(3, 9))",
+    "task": "اطبع طول كلمة \"برمجة\" باستخدام len.",
     "starter": "# اكتب الحل هنا\n",
     "mode": "output",
-    "expected": "11",
+    "expected": "5",
     "hints": [
-     "len بترجع عدد الحروف في النص.",
-     "print(len(\"programming\"))"
+     "len بترجع عدد الحروف.",
+     "print(len(\"برمجة\"))"
+    ]
+   },
+   {
+    "id": "pyr12b",
+    "ch": 12,
+    "title": "التدرب على استخدام الدوال",
+    "dros": [
+     "التدرب على استخدام الدوال"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "الدوال الجاهزة زي <code>len</code> و<code>max</code> و<code>min</code> و<code>abs</code>.",
+     "كل واحدة ليها شغل محدد.",
+     "بترجع قيمة تقدر تطبعها أو تخزنها."
+    ],
+    "example": "print(max(5, 2, 8))\nprint(min(5, 2, 8))",
+    "task": "اطبع أصغر رقم في 4 و9 و1 باستخدام min.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "1",
+    "hints": [
+     "min بترجع الأصغر.",
+     "print(min(4, 9, 1))"
+    ]
+   },
+   {
+    "id": "pyr12c",
+    "ch": 12,
+    "title": "كيفية استخدام الدوال",
+    "dros": [
+     "كيفية استخدام الدوال"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "الدالة بتتنادى باسمها وأقواس فيها القيم.",
+     "لو مفيش قيم، الأقواس بتفضل فاضية.",
+     "النتيجة بترجع للمكان اللي ندهت منه."
+    ],
+    "example": "name = \"علي\"\nprint(len(name))",
+    "task": "خزّن كلمة \"بايثون\" في متغير واطبع طولها.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "6",
+    "hints": [
+     "len على المتغير.",
+     "word = \"بايثون\"\nprint(len(word))"
+    ]
+   },
+   {
+    "id": "pyr12d",
+    "ch": 12,
+    "title": "التدرب على استخدام الدوال (2)",
+    "dros": [
+     "التدرب على استخدام الدوال (2)"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "ممكن تخزن نتيجة الدالة في متغير.",
+     "وممكن تستخدمها جوه حساب.",
+     "الدالة مش بتطبع، بترجع قيمة."
+    ],
+    "example": "n = len(\"مرحبا\")\nprint(n + 1)",
+    "task": "اطبع ضعف طول كلمة \"كود\" (اضرب الناتج في 2).",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "6",
+    "hints": [
+     "خزّن len وبعدها اضرب.",
+     "n = len(\"كود\")\nprint(n * 2)"
+    ]
+   },
+   {
+    "id": "pyr12e",
+    "ch": 12,
+    "title": "التدرب على استخدام الدوال (3)",
+    "dros": [
+     "التدرب على استخدام الدوال (3)"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "تقدر تدمج أكتر من دالة في سطر واحد.",
+     "الترتيب من الداخل للخارج.",
+     "<code>abs</code> بتشيل الإشارة السالبة."
+    ],
+    "example": "print(abs(-9))\nprint(len(\"abc\") + len(\"de\"))",
+    "task": "اطبع ناتج abs(-4) + 3.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "7",
+    "hints": [
+     "abs بترجع 4.",
+     "print(abs(-4) + 3)"
+    ]
+   },
+   {
+    "id": "pyr12f",
+    "ch": 12,
+    "title": "مراجعة",
+    "dros": [
+     "مراجعة"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "الدوال الجاهزة بتوفر وقت.",
+     "كل دالة ليها وسائط ونتيجة.",
+     "تقدر تخزن النتيجة أو تطبعها."
+    ],
+    "example": "print(max(len(\"علي\"), len(\"سارة\")))",
+    "task": "اطبع أكبر رقم في 3 و7 و5.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "7",
+    "hints": [
+     "max بترجع الأكبر.",
+     "print(max(3, 7, 5))"
     ]
    }
   ]
@@ -1253,29 +1373,101 @@ window.PY_UNITS = [
    {
     "id": "pyc13",
     "ch": 13,
-    "title": "الدالة (2)",
+    "title": "تدريب على إنشاء الدوال (1)",
     "dros": [
-     "تدريب على إنشاء الدوال (1)",
-     "كيفية إنشاء دالة",
-     "تدريب على إنشاء الدوال (2)",
-     "مراجعة"
+     "تدريب على إنشاء الدوال (1)"
     ],
-    "emoji": "🛠️",
+    "emoji": "📘",
     "lang": "python",
     "xp": 10,
     "intro": [
-     "بتعمل دالتك بـ <code>def</code>، وبتنادي عليها باسمها.",
-     "الدالة بتاخد وسائط بعدد محدد، وبترجّع قيمة بـ <code>return</code>.",
-     "الكود اللي جوه الدالة مش بيتنفذ غير لما تنادي عليها."
+     "بتعرّف دالتك بـ <code>def</code> وبعدها الاسم والأقواس.",
+     "<code>return</code> بترجع القيمة.",
+     "اللي جوه الدالة بمسافة."
     ],
-    "example": "def square(n):\n    return n * n\n\nprint(square(4))",
-    "task": "اعمل دالة اسمها <b>add</b> بتاخد رقمين وبترجع مجموعهم، واطبع <code>add(3, 4)</code>",
+    "example": "def add(a, b):\n    return a + b\nprint(add(2, 3))",
+    "task": "اعمل دالة اسمها sub ترجع الفرق بين رقمين، واطبع sub(9, 4).",
     "starter": "# اكتب الحل هنا\n",
     "mode": "output",
-    "expected": "7",
+    "expected": "5",
     "hints": [
-     "def add(a, b): وجواها return a + b.",
-     "def add(a, b):\n    return a + b\n\nprint(add(3, 4))"
+     "return a - b.",
+     "def sub(a, b):\n    return a - b\nprint(sub(9, 4))"
+    ]
+   },
+   {
+    "id": "pyr13b",
+    "ch": 13,
+    "title": "كيفية إنشاء دالة",
+    "dros": [
+     "كيفية إنشاء دالة"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "اسم الدالة بيبدأ بحرف أو _ ومفيهوش مسافات.",
+     "الوسائط بتتكتب بين الأقواس.",
+     "الدالة لازم تتنادى بعد تعريفها."
+    ],
+    "example": "def greet(name):\n    return \"أهلاً \" + name\nprint(greet(\"علي\"))",
+    "task": "اعمل دالة اسمها double ترجع ضعف الرقم، واطبع double(7).",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "14",
+    "hints": [
+     "return n * 2.",
+     "def double(n):\n    return n * 2\nprint(double(7))"
+    ]
+   },
+   {
+    "id": "pyr13c",
+    "ch": 13,
+    "title": "تدريب على إنشاء الدوال (2)",
+    "dros": [
+     "تدريب على إنشاء الدوال (2)"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "ممكن الدالة تطبع بدل ما ترجع.",
+     "لو مفيش return بترجع None.",
+     "الأفضل ترجع القيمة وتطبع برة."
+    ],
+    "example": "def show(n):\n    print(\"الرقم: \" + str(n))\nshow(5)",
+    "task": "اعمل دالة اسمها square تطبع مربع الرقم، وناديها على 4.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "16",
+    "hints": [
+     "الطباعة جوه الدالة.",
+     "def square(n):\n    print(n * n)\nsquare(4)"
+    ]
+   },
+   {
+    "id": "pyr13d",
+    "ch": 13,
+    "title": "مراجعة",
+    "dros": [
+     "مراجعة"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "الدالة بتجمع منطق متكرر في مكان واحد.",
+     "return بترجع، print بتطبع.",
+     "الوسائط بتدخل القيم."
+    ],
+    "example": "def avg(a, b):\n    return (a + b) / 2\nprint(avg(10, 20))",
+    "task": "اعمل دالة اسمها area ترجع مساحة مستطيل (الطول × العرض)، واطبع area(4, 5).",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "20",
+    "hints": [
+     "return w * h.",
+     "def area(w, h):\n    return w * h\nprint(area(4, 5))"
     ]
    }
   ]
@@ -1351,31 +1543,151 @@ window.PY_UNITS = [
    {
     "id": "pyc15",
     "ch": 15,
-    "title": "المصفوفة (1)",
+    "title": "ما هي القائمة؟",
     "dros": [
-     "ما هي القائمة؟",
-     "تمرين القائمة (1)",
-     "القوائم وجملة for",
-     "تمرين القائمة (2)",
-     "طول القائمة",
-     "مراجعة"
+     "ما هي القائمة؟"
     ],
-    "emoji": "📚",
+    "emoji": "📘",
     "lang": "python",
     "xp": 10,
     "intro": [
-     "القائمة بتشيل كذا قيمة في متغير واحد: <code>nums = [10, 20, 30]</code>.",
-     "فهرس أول عنصر 0، وفهرس آخر عنصر len ناقص 1، و<code>len()</code> بترجع عدد العناصر.",
-     "المجموع بيتحسب بمتغير بيبدأ من 0 وحلقة بتضيف عنصر كل لفة."
+     "القائمة بتخزن أكتر من قيمة في متغير واحد.",
+     "بتتكتب بين أقواس مربعة وبينها فاصلة.",
+     "العناصر بتتوصل بالفهرس اللي يبدأ من 0."
     ],
-    "example": "nums = [10, 20, 30]\nprint(nums[0])\nprint(len(nums))\ntotal = 0\nfor n in nums:\n    total = total + n\nprint(total)",
-    "task": "قائمة <code>[5, 10, 15]</code> — اطبع مجموعها باستخدام حلقة",
+    "example": "nums = [10, 20, 30]\nprint(nums[0])\nprint(nums[2])",
+    "task": "اعمل قائمة فيها \"أ\" و\"ب\" واطبع أول عنصر.",
     "starter": "# اكتب الحل هنا\n",
     "mode": "output",
-    "expected": "30",
+    "expected": "أ",
     "hints": [
-     "ابدأ total = 0 وزوّد عليه كل عنصر جوه الحلقة.",
-     "nums = [5, 10, 15]\ntotal = 0\nfor n in nums:\n    total = total + n\nprint(total)"
+     "الفهرس 0.",
+     "items = [\"أ\", \"ب\"]\nprint(items[0])"
+    ]
+   },
+   {
+    "id": "pyr15b",
+    "ch": 15,
+    "title": "تمرين القائمة (1)",
+    "dros": [
+     "تمرين القائمة (1)"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "ممكن تعدل عنصر بفهرسه.",
+     "<code>append</code> بتضيف في الآخر.",
+     "القائمة بتحفظ الترتيب."
+    ],
+    "example": "nums = [1, 2, 3]\nnums.append(4)\nprint(nums)",
+    "task": "اعمل قائمة [5, 6] وزوّد عليها 7 واطبعها.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "[5, 6, 7]",
+    "hints": [
+     "append بتضيف في الآخر.",
+     "nums = [5, 6]\nnums.append(7)\nprint(nums)"
+    ]
+   },
+   {
+    "id": "pyr15c",
+    "ch": 15,
+    "title": "القوائم وعبارة for",
+    "dros": [
+     "القوائم وعبارة for"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "<code>for x in list</code> بيلف على العناصر نفسها.",
+     "مش محتاج فهرس لو عايز القيم.",
+     "اللي جوه الحلقة بيتنفذ لكل عنصر."
+    ],
+    "example": "nums = [2, 4, 6]\nfor n in nums:\n    print(n)",
+    "task": "اطبع كل عنصر في القائمة [\"أ\", \"ب\"] في سطر.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "أ\nب",
+    "hints": [
+     "for على القائمة.",
+     "items = [\"أ\", \"ب\"]\nfor x in items:\n    print(x)"
+    ]
+   },
+   {
+    "id": "pyr15d",
+    "ch": 15,
+    "title": "تمرين القائمة (2)",
+    "dros": [
+     "تمرين القائمة (2)"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "ممكن تجمع عناصر القائمة في متغير.",
+     "وممكن تطبع عنصر مضروب في رقم.",
+     "الحلقة بتشتغل على أي عدد عناصر."
+    ],
+    "example": "nums = [1, 2, 3]\ntotal = 0\nfor n in nums:\n    total = total + n\nprint(total)",
+    "task": "عندك [2, 4, 6] اطبع كل عنصر مضروب في 2.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "4\n8\n12",
+    "hints": [
+     "n * 2 جوه الحلقة.",
+     "nums = [2, 4, 6]\nfor n in nums:\n    print(n * 2)"
+    ]
+   },
+   {
+    "id": "pyr15e",
+    "ch": 15,
+    "title": "طول القائمة",
+    "dros": [
+     "طول القائمة"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "<code>len(nums)</code> بترجع عدد العناصر.",
+     "آخر فهرس = len - 1.",
+     "ممكن تستخدم len في range عشان تلف بالفهارس."
+    ],
+    "example": "nums = [3, 6, 9]\nprint(len(nums))\nprint(nums[len(nums) - 1])",
+    "task": "اطبع طول القائمة [1, 2, 3, 4, 5].",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "5",
+    "hints": [
+     "len بترجع العدد.",
+     "nums = [1, 2, 3, 4, 5]\nprint(len(nums))"
+    ]
+   },
+   {
+    "id": "pyr15f",
+    "ch": 15,
+    "title": "مراجعة",
+    "dros": [
+     "مراجعة"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "القوائم بتخزن مجموعة قيم.",
+     "الفهرس من 0، وlen بترجع العدد.",
+     "for بتلف على العناصر."
+    ],
+    "example": "nums = [4, 8]\nnums[1] = 10\nprint(nums)\nprint(len(nums))",
+    "task": "اعمل قائمة [1, 2] واطبع مجموعها.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "3",
+    "hints": [
+     "اجمع بالفهرس.",
+     "nums = [1, 2]\nprint(nums[0] + nums[1])"
     ]
    }
   ]
@@ -1390,29 +1702,101 @@ window.PY_UNITS = [
    {
     "id": "pyc16",
     "ch": 16,
-    "title": "المصفوفة (2)",
+    "title": "ما هي المصفوفة؟",
     "dros": [
-     "ما هي المصفوفة؟",
-     "تدريب على المصفوفات",
-     "حول المصفوفات الأخرى",
-     "مراجعة"
+     "ما هي المصفوفة؟"
     ],
-    "emoji": "🧱",
+    "emoji": "📘",
     "lang": "python",
     "xp": 10,
     "intro": [
-     "المصفوفة في بايثون قائمة بنوع واحد إجباري، وبتتعمل بـ <code>array.array('i', [...])</code> بعد <code>import array</code>.",
-     "الفهرس و<code>len</code> زي القائمة بالظبط.",
-     "الحرف <code>'i'</code> معناه أرقام صحيحة."
+     "المصفوفة في بايثون نوع من القوائم بنوع واحد إجباري.",
+     "بتتعمل بـ <code>array.array('i', [...])</code> بعد <code>import array</code>.",
+     "بتشتغل بنفس الفهرس وlen."
     ],
-    "example": "import array\na = array.array('i', [3, 4, 5])\nprint(a[1])\nprint(len(a))",
-    "task": "اعمل مصفوفة <code>array.array('i', [1, 2, 3, 4])</code> واطبع مجموعها",
+    "example": "import array\na = array.array(\"i\", [3, 4, 5])\nprint(a[0])\nprint(len(a))",
+    "task": "اعمل مصفوفة فيها 7 و8 واطبع أول عنصر.",
     "starter": "# اكتب الحل هنا\n",
     "mode": "output",
-    "expected": "10",
+    "expected": "7",
     "hints": [
-     "import array الأول، وبعدها array.array('i', [...])",
-     "import array\na = array.array('i', [1, 2, 3, 4])\ntotal = 0\nfor n in a:\n    total = total + n\nprint(total)"
+     "import array الأول.",
+     "import array\na = array.array(\"i\", [7, 8])\nprint(a[0])"
+    ]
+   },
+   {
+    "id": "pyr16b",
+    "ch": 16,
+    "title": "تدريب على المصفوفات",
+    "dros": [
+     "تدريب على المصفوفات"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "الحرف <code>'i'</code> معناه أرقام صحيحة.",
+     "الفهرس والطول زي القائمة.",
+     "ممكن تلف عليها بـ for."
+    ],
+    "example": "import array\na = array.array(\"i\", [1, 2, 3])\nfor n in a:\n    print(n)",
+    "task": "اعمل مصفوفة فيها 2 و4 واطبع مجموعها.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "6",
+    "hints": [
+     "اجمع بالفهرس.",
+     "import array\na = array.array(\"i\", [2, 4])\nprint(a[0] + a[1])"
+    ]
+   },
+   {
+    "id": "pyr16c",
+    "ch": 16,
+    "title": "حول المصفوفات الأخرى",
+    "dros": [
+     "حول المصفوفات الأخرى"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "<code>array</code> بيدعم أنواع مختلفة زي <code>'f'</code> للأرقام العشرية.",
+     "<code>'i'</code> للأعداد الصحيحة.",
+     "لو حاولت تحط نوع غلط بيطلع خطأ."
+    ],
+    "example": "import array\na = array.array(\"i\", [1, 2])\na.append(3)\nprint(len(a))",
+    "task": "زوّد 9 على مصفوفة فيها 5 واطبع الطول.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "2",
+    "hints": [
+     "append بتضيف.",
+     "import array\na = array.array(\"i\", [5])\na.append(9)\nprint(len(a))"
+    ]
+   },
+   {
+    "id": "pyr16d",
+    "ch": 16,
+    "title": "مراجعة",
+    "dros": [
+     "مراجعة"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "المصفوفة والقائمة متشابهين في الاستخدام.",
+     "المصفوفة بتفرض نوع واحد.",
+     "len والفهرس شغالين في الاتنين."
+    ],
+    "example": "import array\na = array.array(\"i\", [10, 20])\nprint(a[1])\nprint(len(a))",
+    "task": "اعمل مصفوفة فيها 6 و7 و8 واطبع آخر عنصر.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "8",
+    "hints": [
+     "آخر فهرس 2.",
+     "import array\na = array.array(\"i\", [6, 7, 8])\nprint(a[2])"
     ]
    }
   ]
