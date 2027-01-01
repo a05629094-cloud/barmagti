@@ -288,12 +288,13 @@
         });
       });
       if (c) { state.course = c.id; state.unit = ui; }
-      var bar = document.createElement("div");
-      bar.className = "toolbar";
-      bar.style.marginBottom = "14px";
-      bar.innerHTML = '<button class="btn" onclick="sharhGoChapters()">← رجوع للفصل</button>' +
-        '<button class="btn ' + (isDone(id) ? "primary" : "") + '" id="doneBtn" onclick="sharhMarkDone(\'' + id + '\')">' + (isDone(id) ? "✓ اتشرح" : "✓ علّمه كإنه اتشرح") + "</button>";
-      body.insertBefore(bar, body.firstChild);
+      var slot = document.querySelector("#page-lesson-view .qx-l");
+      var oldAct = document.querySelector("#page-lesson-view .qx-acts");
+      if (oldAct) oldAct.remove();
+      var bar = document.createElement("span");
+      bar.className = "qx-acts";
+      bar.innerHTML = '<button class="qx-pill' + (isDone(id) ? " on" : "") + '" id="doneBtn" onclick="sharhMarkDone(\'' + id + '\')">' + (isDone(id) ? "✓ اتشرح" : "✓ علّمه كإنه اتشرح") + "</button>";
+      if (slot) slot.appendChild(bar);
     };
   }
   window.sharhGoChapters = function () { window.go("chapters"); };
@@ -302,7 +303,7 @@
     var b = document.getElementById("doneBtn");
     if (b) {
       b.textContent = now ? "✓ اتشرح" : "✓ علّمه كإنه اتشرح";
-      b.className = "btn" + (now ? " primary" : "");
+      b.className = "qx-pill" + (now ? " on" : "");
     }
     if (window.toast) toast(now ? "تمام، الدرس اتعلّم كإنه اتشرح" : "شيلنا علامة الشرح");
   };
