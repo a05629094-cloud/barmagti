@@ -326,3 +326,30 @@ header .brand,header .topmid,header .topbtn{color:#f7f5ff!important}
  #page-lesson-view .ls-vio{width:112px!important}
 }
 @media(prefers-reduced-motion:reduce){#page-lesson-view .ls-vio,#page-lesson-view .ls-ava img{animation:none!important}}
+
+
+/* ===== Full-size teacher whiteboard ===== */
+#page-board{width:100%;min-width:0}
+#page-board #boardHost{width:100%;max-width:none;margin:0 auto}
+#page-board #boardHost .boardapp,
+#page-board #boardHost .board-shell,
+#page-board #boardHost .bwrap{width:100%;max-width:none;box-sizing:border-box}
+#page-board #boardHost .btop{width:100%;box-sizing:border-box}
+#page-board #boardHost .bcanvas{
+  width:100%!important;
+  height:clamp(430px,calc(100vh - 245px),900px)!important;
+  min-height:430px!important;
+  border-radius:16px!important;
+  box-sizing:border-box!important;
+  background:#fff!important;
+  overflow:hidden!important;
+  box-shadow:0 16px 42px rgba(0,0,0,.3),0 0 0 1px rgba(157,139,255,.24)!important;
+}
+#page-board #boardHost .bcanvas canvas{
+  width:100%!important;height:100%!important;
+  inset:0!important;display:block!important;
+}
+#page-board #boardHost .bpages{width:100%;box-sizing:border-box}
+@media(max-width:650px){
+ #page-board #boardHost .bcanvas{height:clamp(360px,calc(100dvh - 290px),720px)!important;min-height:360px!important}
+}
