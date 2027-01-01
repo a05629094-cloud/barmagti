@@ -214,9 +214,11 @@
       placeOn(lessons, "on-lessons", [take(homeStrip, ".td3-cubeWrap"), flow3d()]);
     }
 
-    /* ٣) محرر الأكواد: الكيبورد + الحشرة + بلوكات الكود */
+    /* ٣) محرر الأكواد: الكيبورد + الحشرة + بلوكات الكود
+       الكيبورد اللي في صفحة الأقسام يفضل مكانه زي ما كان قبل التوزيع، واللي هنا نسخة جديدة */
     if (editorPage && !editorPage.querySelector(".td3b-strip.on-editor")) {
-      placeOn(editorPage, "on-editor", [bug3d(), take(langsStrip, ".td3-blocks")]);
+      var kbEditor = window.td3Keyboard ? window.td3Keyboard() : null;
+      placeOn(editorPage, "on-editor", [kbEditor, bug3d(), take(langsStrip, ".td3-blocks")]);
     }
 
     /* ٤) الكتب: الموبايل + الأصفار والواحدات */

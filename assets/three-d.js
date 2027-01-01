@@ -132,6 +132,8 @@
   }
 
   /* ---------- التركيب ---------- */
+  /* الكيبورد مكشوف كمان عشان صفحة محرر الأكواد تعمل نسخة ليها، واللي في صفحة الأقسام يفضل مكانه */
+  window.td3Keyboard = keyboard3d;
   function strip(cls, items) {
     var s = el("div", "td3-strip " + cls);
     items.forEach(function (n) { s.appendChild(n); });

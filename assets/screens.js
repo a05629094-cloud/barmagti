@@ -402,3 +402,18 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { window.sharhRenderLangs(); });
   else window.sharhRenderLangs();
 })();
+
+/* زرار «خروج» في شاشة اختيار القسم:
+   كان بينقلك للرئيسية وبس، وكلاس qpickmode بيفضل على البودي، فالهيدر والسايدبار بيفضلوا مخفيين
+   والصفحة تطلع من غير قائمة خالص. هنا بنشيل كلاسات وضع الاختيار قبل ما نخرج. */
+(function () {
+  var baseGo = window.go;
+  if (typeof baseGo !== "function") return;
+  window.go = function (p) {
+    if (p !== "langs") {
+      document.body.classList.remove("qpickmode", "qflowmode");
+      window.scrollTo(0, 0);
+    }
+    return baseGo.apply(this, arguments);
+  };
+})();
