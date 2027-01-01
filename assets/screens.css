@@ -1079,3 +1079,24 @@ h1,h2,h3,.hero h1,.hero p,.hero em{color:var(--dk-text)!important}
 .ls-apps{width:100%!important;grid-template-columns:repeat(auto-fill,minmax(78px,1fr))!important}
 .ls-app{min-width:0}
 .ls-app span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+/* استعادة ألوان التصميم الأصلي الكحلي والأزرق والبرتقالي — دون المساس بالمحتوى أو المكونات */
+:root{
+  --dk-bg:#070d18;
+  --dk-bar:#081321;
+  --dk-card:#11243a;
+  --dk-card2:#0d1d30;
+  --dk-deep:#071321;
+  --dk-line:#294765;
+  --dk-line2:#355474;
+  --dk-text:#edf5ff;
+  --dk-muted:#91a7c0;
+  --dk-gold:#ff9826;
+  --kq-page:#070d18;
+  --kq-panel:#11243a;
+  --kq-line:#294765;
+  --kq-band:#081321;
+  --kq-active:#ff9826;
+  --line:#294765;
+  --muted:#91a7c0;
+}
