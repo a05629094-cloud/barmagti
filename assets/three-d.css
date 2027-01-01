@@ -105,6 +105,5 @@ html.td3-hidden .td3 *{animation-play-state:paused!important}
   .td3-strip.on-langs .td3-blocks{display:block!important;width:min(240px,80vw)!important}
 }
 
-/* الكيبورد في صفحة الأقسام: يفضل تحت الكارتين على طول، وقايمة الفصول بعديه */
+/* الكيبورد في صفحة الأقسام: يفضل تحت الكارتين على طول (قايمة الفصول اتشالت بطلب علي) */
 .qpick .qp-body>.td3-strip.on-langs{order:1}
-.qpick .qp-body>.qp-units{order:2}
