@@ -99,3 +99,8 @@ html.td3-hidden .td3 *{animation-play-state:paused!important}
   .td3-cubeWrap{padding:6px 0 2px}
   .td3-cubeHint{margin-top:10px;font-size:12px;line-height:1.6}
 }
+
+/* الموبايل: بلوكات الكود تظهر برضه (كانت متخفية) */
+@media(max-width:760px){
+  .td3-strip.on-langs .td3-blocks{display:block!important;width:min(240px,80vw)!important}
+}
