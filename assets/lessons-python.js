@@ -1,422 +1,1222 @@
-/* شرح — منهج بايثون: نفس فصول ودروس كتاب بايثون بالترتيب */
+/* شرح — منهج بايثون: 25 فصل بنفس ترتيب كيرو (شرح + محطات مراجعة الفهم) */
 window.PY_UNITS = [
-  {
-    id: "p1",
-    title: "أول برنامج: الطباعة والتعليق",
-    subtitle: "الوحدة الأولى · الفصل 1",
-    emoji: "🐍",
-    color: "#3E7DBB",
-    lessons: [
-      {
-        id: "pyc1",
-        ch: 1,
-        title: "مقدمة",
-        dros: ["ما هي البرمجة؟ (1)", "ما هي البرمجة؟ (2)", "كيفية استخدام المحرر", "وحدة التحكم", "تعليق", "التعليق لتعطيل التنفيذ"],
-        emoji: "👋",
-        lang: "python",
-        xp: 10,
-        intro: [
-          "البرنامج مجموعة أوامر مكتوبة بالترتيب، والكمبيوتر بينفذها واحد ورا التاني من فوق لتحت — مش بيرتب، ومش بيصلّح، ومش بيخمّن.",
-          "أول أمر في بايثون هو <code>print</code>: معناه «اطبع اللي جوه القوسين على الشاشة». بيتكتب بحروف صغيرة كلها، ولو كتبته <code>Print</code> بايثون مش هيعرفه.",
-          "أي سطر بيبدأ بـ <code>#</code> بايثون بيتجاهله — ده <b>التعليق</b>، بتستخدمه عشان تشرح كودك أو تعطّل سطر من غير ما تمسحه."
-        ],
-        example: 'print("Hello")\nprint("أنا بتعلم بايثون")\n# السطر ده تعليق، بايثون مش بيقراه\nprint(3 + 4)',
-        task: 'اطبع سطرين: <b>Hello</b> وبعده <b>أنا بتعلم بايثون</b>',
-        starter: "# اكتب الأمرين هنا\n",
-        mode: "output",
-        expected: "Hello\nأنا بتعلم بايثون",
-        hints: [
-          "كل أمر print في سطر لوحده، من غير فاصلة منقوطة.",
-          'print("Hello")\nprint("أنا بتعلم بايثون")'
-        ]
-      }
+ {
+  "id": "p1",
+  "title": "مقدمة",
+  "subtitle": "الفصل 1",
+  "emoji": "🐍",
+  "color": "#3E7DBB",
+  "lessons": [
+   {
+    "id": "pyc1",
+    "ch": 1,
+    "title": "مقدمة",
+    "dros": [
+     "ما هي البرمجة؟ (1)",
+     "ما هي البرمجة؟ (2)",
+     "كيفية استخدام المحرر",
+     "وحدة التحكم",
+     "تعليق",
+     "التعليق لتعطيل التنفيذ"
+    ],
+    "emoji": "👋",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "البرنامج مجموعة أوامر مكتوبة بالترتيب، والكمبيوتر بينفذها واحد ورا التاني من فوق لتحت — مش بيرتب، ومش بيصلّح، ومش بيخمّن.",
+     "أول أمر في بايثون هو <code>print</code>: معناه «اطبع اللي جوه القوسين على الشاشة». بيتكتب بحروف صغيرة كلها، ولو كتبته <code>Print</code> بايثون مش هيعرفه.",
+     "أي سطر بيبدأ بـ <code>#</code> بايثون بيتجاهله — ده <b>التعليق</b>، بتستخدمه عشان تشرح كودك أو تعطّل سطر من غير ما تمسحه."
+    ],
+    "example": "print(\"Hello\")\nprint(\"أنا بتعلم بايثون\")\n# السطر ده تعليق، بايثون مش بيقراه\nprint(3 + 4)",
+    "task": "اطبع سطرين: <b>Hello</b> وبعده <b>أنا بتعلم بايثون</b>",
+    "starter": "# اكتب الأمرين هنا\n",
+    "mode": "output",
+    "expected": "Hello\nأنا بتعلم بايثون",
+    "hints": [
+     "كل أمر print في سطر لوحده، من غير فاصلة منقوطة.",
+     "print(\"Hello\")\nprint(\"أنا بتعلم بايثون\")"
     ]
-  },
-  {
-    id: "p2",
-    title: "الحساب والنصوص والمتغيرات",
-    subtitle: "الوحدة التانية · الفصول 2 و 3",
-    emoji: "🧮",
-    color: "#2F9E8F",
-    lessons: [
-      {
-        id: "pyc2",
-        ch: 2,
-        title: "الحسابات والنصوص",
-        dros: ["طريقة الطباعة في وحدة التحكم", "طريقة الحساب", "ربط النصوص والصيغ الحسابية (1)", "ربط النصوص والصيغ الحسابية (2)", "اختلاف أنواع البيانات"],
-        emoji: "➕",
-        lang: "python",
-        xp: 10,
-        intro: [
-          "لو الحاجة بين علامتي تنصيص فهي <b>نص</b>، ولو مش بينهم فهي <b>رقم</b> بيتحسب: <code>print(7 + 5)</code> بيطلع 12، و<code>print(\"7 + 5\")</code> بيطلع 7 + 5.",
-          "الجمع بين نصين بيلزقهم: <code>\"أهلاً \" + \"علي\"</code> بيطلع <b>أهلاً علي</b>.",
-          "لو عايز تلزق رقم على نص لازم تحوّله الأول بـ <code>str()</code>، و<code>type()</code> بيقولك نوع أي قيمة."
-        ],
-        example: 'print(7 + 5)\nprint("7 + 5")\nprint("أهلاً " + "علي")\nprint("السن: " + str(15))\nprint(type(15))',
-        task: 'اطبع سطر فيه <b>السن: 15</b> — اعمل متغير <code>age = 15</code> واستخدم <code>str()</code>',
-        starter: "# اكتب الحل هنا\n",
-        mode: "output",
-        expected: "السن: 15",
-        hints: [
-          "الرقم لازم يتحوّل لنص قبل ما تلزقه على نص.",
-          'age = 15\nprint("السن: " + str(age))'
-        ]
-      },
-      {
-        id: "pyc3",
-        ch: 3,
-        title: "المتغيرات",
-        dros: ["إسناد القيم إلى المتغيرات", "التدرب على المتغيرات"],
-        emoji: "📦",
-        lang: "python",
-        xp: 10,
-        intro: [
-          "المتغير اسم بيشاور على قيمة: <code>apples = 10</code> معناها احسب اليمين الأول، وبعدين خزّن الناتج في الشمال.",
-          "القيمة بتتغير بالسطر: <code>apples = apples + 3</code> بتخلي apples بقت 13.",
-          "الفرق بين المتغير والنص: <code>print(apples)</code> بيطبع القيمة، و<code>print(\"apples\")</code> بيطبع الكلمة نفسها."
-        ],
-        example: 'apples = 10\napples = apples + 3\nprint(apples)\nprint("apples")',
-        task: 'اعمل متغير <b>price</b> بـ 20، وزوّد عليه 5، واطبع الناتج',
-        starter: "# اكتب الحل هنا\n",
-        mode: "output",
-        expected: "25",
-        hints: [
-          "الزيادة بتتكتب price = price + 5.",
-          "price = 20\nprice = price + 5\nprint(price)"
-        ]
-      }
+   }
+  ]
+ },
+ {
+  "id": "p2",
+  "title": "الحسابات والنصوص",
+  "subtitle": "الفصل 2",
+  "emoji": "🐍",
+  "color": "#3E7DBB",
+  "lessons": [
+   {
+    "id": "pyc2",
+    "ch": 2,
+    "title": "الحسابات والنصوص",
+    "dros": [
+     "طريقة الطباعة في وحدة التحكم",
+     "طريقة الحساب",
+     "ربط النصوص والصيغ الحسابية (1)",
+     "ربط النصوص والصيغ الحسابية (2)",
+     "اختلاف أنواع البيانات"
+    ],
+    "emoji": "➕",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "لو الحاجة بين علامتي تنصيص فهي <b>نص</b>، ولو مش بينهم فهي <b>رقم</b> بيتحسب: <code>print(7 + 5)</code> بيطلع 12، و<code>print(\"7 + 5\")</code> بيطلع 7 + 5.",
+     "الجمع بين نصين بيلزقهم: <code>\"أهلاً \" + \"علي\"</code> بيطلع <b>أهلاً علي</b>.",
+     "لو عايز تلزق رقم على نص لازم تحوّله الأول بـ <code>str()</code>، و<code>type()</code> بيقولك نوع أي قيمة."
+    ],
+    "example": "print(7 + 5)\nprint(\"7 + 5\")\nprint(\"أهلاً \" + \"علي\")\nprint(\"السن: \" + str(15))\nprint(type(15))",
+    "task": "اطبع سطر فيه <b>السن: 15</b> — اعمل متغير <code>age = 15</code> واستخدم <code>str()</code>",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "السن: 15",
+    "hints": [
+     "الرقم لازم يتحوّل لنص قبل ما تلزقه على نص.",
+     "age = 15\nprint(\"السن: \" + str(age))"
     ]
-  },
-  {
-    id: "p3",
-    title: "الشروط: البرنامج ياخد قرار",
-    subtitle: "الوحدة التالتة · الفصول 5 و 6 و 7",
-    emoji: "🔀",
-    color: "#7C5CFF",
-    lessons: [
-      {
-        id: "pyc5",
-        ch: 5,
-        title: "جملة if",
-        dros: ["عبارة if", "التدرب على عبارة if", "آلية عمل عبارة if"],
-        emoji: "❓",
-        lang: "python",
-        xp: 10,
-        intro: [
-          "<code>if</code> بتخلي البرنامج ياخد قرار: لو الشرط صح بيتنفذ اللي جوه، ولو غلط بيتخطاه خالص.",
-          "الشرط بيتكتب بعد if وبعده نقطتين <code>:</code>، والأوامر اللي جوه بتتزحزح 4 مسافات بالظبط.",
-          "المقارنة بـ <code>==</code> مش <code>=</code>: الأولى بتسأل، والتانية بتخزّن."
-        ],
-        example: 'score = 80\nif score == 80:\n    print("تمام")\nprint("خلصنا")',
-        task: 'اعمل متغير <code>x = 5</code>، ولو <code>x == 5</code> اطبع <b>خمسة</b>',
-        starter: "# اكتب الحل هنا\n",
-        mode: "output",
-        expected: "خمسة",
-        hints: [
-          "الشرط بعد if، وبعده نقطتين، والأمر جواه متزحزح 4 مسافات.",
-          'x = 5\nif x == 5:\n    print("خمسة")'
-        ]
-      },
-      {
-        id: "pyc6",
-        ch: 6,
-        title: "جمل if - else",
-        dros: ["التفرع الشرطي (عبارة if-else)", "التدرب على عبارة if-else", "معاملات المقارنة (1)", "معاملات المقارنة (2)", "عدم التساوي"],
-        emoji: "⚖️",
-        lang: "python",
-        xp: 10,
-        intro: [
-          "<code>else</code> بتضمن إن فيه طريق تاني: لو الشرط غلط بيتنفذ اللي بعد else.",
-          "معاملات المقارنة: <code>==</code> يساوي، <code>!=</code> مش يساوي، <code>&gt;</code> أكبر، <code>&lt;</code> أصغر، و<code>&gt;=</code> و<code>&lt;=</code>.",
-          "else ملهاش شرط — مفيش بعدها غير نقطتين."
-        ],
-        example: 'degree = 45\nif degree >= 50:\n    print("ناجح")\nelse:\n    print("راسب")',
-        task: 'اعمل متغير <code>n = 3</code>: لو أكبر من 5 اطبع <b>كبير</b>، وإلا اطبع <b>صغير</b>',
-        starter: "# اكتب الحل هنا\n",
-        mode: "output",
-        expected: "صغير",
-        hints: [
-          "الشرط n > 5، والحالة التانية في else.",
-          'n = 3\nif n > 5:\n    print("كبير")\nelse:\n    print("صغير")'
-        ]
-      },
-      {
-        id: "pyc7",
-        ch: 7,
-        title: "جمل elif",
-        dros: ["التدرب على (elif) 1", "التدرب على (elif) 2"],
-        emoji: "🪜",
-        lang: "python",
-        xp: 10,
-        intro: [
-          "<code>elif</code> بتضيف شرط تاني بعد الأول: بايثون بيسأل بالترتيب، وأول شرط صح هو اللي بيتنفذ والباقي بيتخطى كله.",
-          "الترتيب مهم: لو حطيت الشرط الأوسع الأول، الشروط اللي بعده مش هتوصلها.",
-          "<code>else</code> في الآخر بتمسك أي حالة تانية."
-        ],
-        example: 'degree = 75\nif degree >= 90:\n    print("A")\nelif degree >= 75:\n    print("B")\nelse:\n    print("C")',
-        task: 'متغير <code>grade = 75</code> — اطبع <b>B</b> بالقواعد دي: 90 وأكثر A، و75 وأكثر B، وغير كده C',
-        starter: "# اكتب الحل هنا\n",
-        mode: "output",
-        expected: "B",
-        hints: [
-          "ابدأ بالشرط الأعلى، وبعده elif، وبعدهم else.",
-          'grade = 75\nif grade >= 90:\n    print("A")\nelif grade >= 75:\n    print("B")\nelse:\n    print("C")'
-        ]
-      }
+   }
+  ]
+ },
+ {
+  "id": "p3",
+  "title": "المتغيرات",
+  "subtitle": "الفصل 3",
+  "emoji": "🐍",
+  "color": "#3E7DBB",
+  "lessons": [
+   {
+    "id": "pyc3",
+    "ch": 3,
+    "title": "المتغيرات",
+    "dros": [
+     "إسناد القيم إلى المتغيرات",
+     "التدرب على المتغيرات"
+    ],
+    "emoji": "📦",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "المتغير اسم بيشاور على قيمة: <code>apples = 10</code> معناها احسب اليمين الأول، وبعدين خزّن الناتج في الشمال.",
+     "القيمة بتتغير بالسطر: <code>apples = apples + 3</code> بتخلي apples بقت 13.",
+     "الفرق بين المتغير والنص: <code>print(apples)</code> بيطبع القيمة، و<code>print(\"apples\")</code> بيطبع الكلمة نفسها."
+    ],
+    "example": "apples = 10\napples = apples + 3\nprint(apples)\nprint(\"apples\")",
+    "task": "اعمل متغير <b>price</b> بـ 20، وزوّد عليه 5، واطبع الناتج",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "25",
+    "hints": [
+     "الزيادة بتتكتب price = price + 5.",
+     "price = 20\nprice = price + 5\nprint(price)"
     ]
-  },
-  {
-    id: "p4",
-    title: "العوامل المنطقية والتكرار",
-    subtitle: "الوحدة الرابعة · الفصول 9 و 10",
-    emoji: "🔁",
-    color: "#E0793A",
-    lessons: [
-      {
-        id: "pyc9",
-        ch: 9,
-        title: "العامل المنطقي",
-        dros: ["المعامل المنطقي", "استخدام العوامل المنطقية", "مراجعة"],
-        emoji: "🔗",
-        lang: "python",
-        xp: 10,
-        intro: [
-          "<code>and</code> لازم الاتنين صح، و<code>or</code> واحد يكفي.",
-          "كل جزء في الشرط لازم يكون مقارنة كاملة بمتغيرها: <code>age &gt;= 18 and age &lt;= 60</code>.",
-          "متكتبش <code>18 &lt;= age &lt;= 60</code> — اكتب الشرطين كاملين."
-        ],
-        example: 'age = 20\nif age >= 18 and age <= 60:\n    print("داخل")\nelse:\n    print("برة")',
-        task: 'متغير <code>n = 7</code> — اطبع <b>جوه</b> لو n بين 5 و10 (بما فيهم)، وغير كده <b>برة</b>',
-        starter: "# اكتب الحل هنا\n",
-        mode: "output",
-        expected: "جوه",
-        hints: [
-          "استخدم and بين الشرطين، وكل شرط كامل لوحده.",
-          'n = 7\nif n >= 5 and n <= 10:\n    print("جوه")\nelse:\n    print("برة")'
-        ]
-      },
-      {
-        id: "pyc10",
-        ch: 10,
-        title: "العملية التكرارية",
-        dros: ["فواصل الأسطر في البرنامج", "التكرار (الحلقات)", "التدرب على عبارة for (1)", "التدرب على عبارة for (2)", "مراجعة"],
-        emoji: "🔄",
-        lang: "python",
-        xp: 10,
-        intro: [
-          "<code>for i in range(3):</code> بتكرر اللي جواها 3 مرات، وi بياخد 0 ثم 1 ثم 2.",
-          "<code>range(start, stop)</code> من start لحد قبل stop، و<code>range(n)</code> من 0 لحد قبل n.",
-          "المسافة البادئة (4 مسافات) هي اللي بتحدد إيه اللي بيتكرر."
-        ],
-        example: 'for i in range(3):\n    print(i)\nfor i in range(1, 4):\n    print(i)',
-        task: 'اطبع الأرقام من 1 لـ 3، كل رقم في سطر (استخدم <code>for</code> و<code>range</code>)',
-        starter: "# اكتب الحل هنا\n",
-        mode: "output",
-        expected: "1\n2\n3",
-        hints: [
-          "range(1, 4) بيدي 1 و2 و3.",
-          "for i in range(1, 4):\n    print(i)"
-        ]
-      }
+   }
+  ]
+ },
+ {
+  "id": "p4",
+  "title": "مراجعة الفهم — الفصل 4",
+  "subtitle": "الفصل 4",
+  "emoji": "🐍",
+  "color": "#3E7DBB",
+  "lessons": [
+   {
+    "id": "pyr4a",
+    "ch": 4,
+    "title": "مراجعة الدروس 1 إلى 3",
+    "dros": [
+     "مراجعة الدروس 1 إلى 3"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "أول تلات فصول كانوا عن الطباعة والتعليق والمتغيرات والحساب والنصوص.",
+     "الطباعة بـ <code>print()</code>، والتعليق بـ <code>#</code> ومش بيتنفذ.",
+     "الفرق المهم: <code>print(7 + 5)</code> بيطبع 12، و<code>print(\"7 + 5\")</code> بيطبع 7 + 5 زي ما هي."
+    ],
+    "example": "name = \"علي\"\nage = 16\nprint(\"اسمي \" + name)\nprint(\"عمري \" + str(age))\n# السطر ده تعليق ومش بيتنفذ\nprint(age + 4)",
+    "task": "اكتب برنامج فيه اسمك وسنك في متغيرين، واطبع جملة واحدة فيهم الاسم والسن، وبعدها اطبع سنك بعد 5 سنين.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "اسمي سارة وعمري 15\n20",
+    "hints": [
+     "السن رقم، فلازم str(age) عشان تلزقه في نص.",
+     "name = \"سارة\"\nage = 15\nprint(\"اسمي \" + name + \" وعمري \" + str(age))\nprint(age + 5)"
     ]
-  },
-  {
-    id: "p5",
-    title: "الدوال: من الجاهز للي بتعمله بنفسك",
-    subtitle: "الوحدة الخامسة · الفصول 12 و 13",
-    emoji: "🧩",
-    color: "#3E9E5B",
-    lessons: [
-      {
-        id: "pyc12",
-        ch: 12,
-        title: "الدالة (1)",
-        dros: ["ما هي الدالة؟", "التدرب على استخدام الدوال", "كيفية استخدام الدوال", "التدرب على استخدام الدوال (2)", "التدرب على استخدام الدوال (3)", "مراجعة"],
-        emoji: "🔧",
-        lang: "python",
-        xp: 10,
-        intro: [
-          "الدالة = اسم + أقواس + قيم جواها. <code>print()</code> نفسها دالة.",
-          "لو الدالة جوه مكتبة، اكتب <code>import</code> الأول واستخدم <code>اسم_المكتبة.اسم_الدالة</code>.",
-          "<code>len()</code> بترجع عدد الحروف في النص، و<code>math.floor</code> بترجع العدد الصحيح اللي تحت."
-        ],
-        example: 'import math\nprint(len("بايثون"))\nprint(math.floor(4.9))\nprint(abs(-7))',
-        task: 'اطبع عدد حروف كلمة <b>programming</b> (استخدم <code>len</code>)',
-        starter: "# اكتب الحل هنا\n",
-        mode: "output",
-        expected: "11",
-        hints: [
-          "len بترجع عدد الحروف في النص.",
-          'print(len("programming"))'
-        ]
-      },
-      {
-        id: "pyc13",
-        ch: 13,
-        title: "الدالة (2)",
-        dros: ["تدريب على إنشاء الدوال (1)", "كيفية إنشاء دالة", "تدريب على إنشاء الدوال (2)", "مراجعة"],
-        emoji: "🛠️",
-        lang: "python",
-        xp: 10,
-        intro: [
-          "بتعمل دالتك بـ <code>def</code>، وبتنادي عليها باسمها.",
-          "الدالة بتاخد وسائط بعدد محدد، وبترجّع قيمة بـ <code>return</code>.",
-          "الكود اللي جوه الدالة مش بيتنفذ غير لما تنادي عليها."
-        ],
-        example: 'def square(n):\n    return n * n\n\nprint(square(4))',
-        task: 'اعمل دالة اسمها <b>add</b> بتاخد رقمين وبترجع مجموعهم، واطبع <code>add(3, 4)</code>',
-        starter: "# اكتب الحل هنا\n",
-        mode: "output",
-        expected: "7",
-        hints: [
-          "def add(a, b): وجواها return a + b.",
-          "def add(a, b):\n    return a + b\n\nprint(add(3, 4))"
-        ]
-      }
+   },
+   {
+    "id": "pyr4b",
+    "ch": 4,
+    "title": "اختبار منتصف الطريق",
+    "dros": [
+     "مراجعة الدروس 1 إلى 3",
+     "اختبار منتصف الطريق"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "السؤال المتكرر: إيه اللي بيحصل لو جمعت نص ورقم على طول؟",
+     "بايثون بيرفض: <code>\"المجموع: \" + 15</code> بيطلع خطأ لأن الأنواع مختلفة.",
+     "الحل إنك تحوّل الرقم لنص بـ <code>str()</code> الأول."
+    ],
+    "example": "print(\"المجموع: \" + str(10 + 5))\nprint(\"الفرق: \" + str(10 - 5))",
+    "task": "اطبع جملة فيها حاصل ضرب 6 × 7 مع كلمة «الناتج» في نفس السطر.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "الناتج: 42",
+    "hints": [
+     "str(6 * 7) بتحول الناتج لنص قبل اللزق.",
+     "print(\"الناتج: \" + str(6 * 7))"
     ]
-  },
-  {
-    id: "p6",
-    title: "القوائم والمصفوفات",
-    subtitle: "الوحدة السادسة · الفصول 15 و 16",
-    emoji: "📋",
-    color: "#B4539E",
-    lessons: [
-      {
-        id: "pyc15",
-        ch: 15,
-        title: "المصفوفة (1)",
-        dros: ["ما هي القائمة؟", "تمرين القائمة (1)", "القوائم وجملة for", "تمرين القائمة (2)", "طول القائمة", "مراجعة"],
-        emoji: "📚",
-        lang: "python",
-        xp: 10,
-        intro: [
-          "القائمة بتشيل كذا قيمة في متغير واحد: <code>nums = [10, 20, 30]</code>.",
-          "فهرس أول عنصر 0، وفهرس آخر عنصر len ناقص 1، و<code>len()</code> بترجع عدد العناصر.",
-          "المجموع بيتحسب بمتغير بيبدأ من 0 وحلقة بتضيف عنصر كل لفة."
-        ],
-        example: 'nums = [10, 20, 30]\nprint(nums[0])\nprint(len(nums))\ntotal = 0\nfor n in nums:\n    total = total + n\nprint(total)',
-        task: 'قائمة <code>[5, 10, 15]</code> — اطبع مجموعها باستخدام حلقة',
-        starter: "# اكتب الحل هنا\n",
-        mode: "output",
-        expected: "30",
-        hints: [
-          "ابدأ total = 0 وزوّد عليه كل عنصر جوه الحلقة.",
-          "nums = [5, 10, 15]\ntotal = 0\nfor n in nums:\n    total = total + n\nprint(total)"
-        ]
-      },
-      {
-        id: "pyc16",
-        ch: 16,
-        title: "المصفوفة (2)",
-        dros: ["ما هي المصفوفة؟", "تدريب على المصفوفات", "حول المصفوفات الأخرى", "مراجعة"],
-        emoji: "🧱",
-        lang: "python",
-        xp: 10,
-        intro: [
-          "المصفوفة في بايثون قائمة بنوع واحد إجباري، وبتتعمل بـ <code>array.array('i', [...])</code> بعد <code>import array</code>.",
-          "الفهرس و<code>len</code> زي القائمة بالظبط.",
-          "الحرف <code>'i'</code> معناه أرقام صحيحة."
-        ],
-        example: "import array\na = array.array('i', [3, 4, 5])\nprint(a[1])\nprint(len(a))",
-        task: "اعمل مصفوفة <code>array.array('i', [1, 2, 3, 4])</code> واطبع مجموعها",
-        starter: "# اكتب الحل هنا\n",
-        mode: "output",
-        expected: "10",
-        hints: [
-          "import array الأول، وبعدها array.array('i', [...])",
-          "import array\na = array.array('i', [1, 2, 3, 4])\ntotal = 0\nfor n in a:\n    total = total + n\nprint(total)"
-        ]
-      }
+   }
+  ]
+ },
+ {
+  "id": "p5",
+  "title": "جملة if",
+  "subtitle": "الفصل 5",
+  "emoji": "🐍",
+  "color": "#3E7DBB",
+  "lessons": [
+   {
+    "id": "pyc5",
+    "ch": 5,
+    "title": "جملة if",
+    "dros": [
+     "عبارة if",
+     "التدرب على عبارة if",
+     "آلية عمل عبارة if"
+    ],
+    "emoji": "❓",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "<code>if</code> بتخلي البرنامج ياخد قرار: لو الشرط صح بيتنفذ اللي جوه، ولو غلط بيتخطاه خالص.",
+     "الشرط بيتكتب بعد if وبعده نقطتين <code>:</code>، والأوامر اللي جوه بتتزحزح 4 مسافات بالظبط.",
+     "المقارنة بـ <code>==</code> مش <code>=</code>: الأولى بتسأل، والتانية بتخزّن."
+    ],
+    "example": "score = 80\nif score == 80:\n    print(\"تمام\")\nprint(\"خلصنا\")",
+    "task": "اعمل متغير <code>x = 5</code>، ولو <code>x == 5</code> اطبع <b>خمسة</b>",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "خمسة",
+    "hints": [
+     "الشرط بعد if، وبعده نقطتين، والأمر جواه متزحزح 4 مسافات.",
+     "x = 5\nif x == 5:\n    print(\"خمسة\")"
     ]
-  },
-  {
-    id: "p7",
-    title: "bool والعشري والعشوائي",
-    subtitle: "الوحدة السابعة · الفصول 18 و 19",
-    emoji: "✅",
-    color: "#C9A227",
-    lessons: [
-      {
-        id: "pyc18",
-        ch: 18,
-        title: "bool",
-        dros: ["المتغيرات وقيم bool", "إسناد قيم bool", "مراجعة"],
-        emoji: "🔘",
-        lang: "python",
-        xp: 10,
-        intro: [
-          "<code>True</code> و<code>False</code> قيم من غير تنصيص — لو حطيتهم بين علامتي تنصيص بقوا نص.",
-          "أي نص غير فاضي بيتعامل كـ True في الشرط.",
-          "القرار اللي هتحتاجه أكتر من مرة خزّنه في متغير."
-        ],
-        example: 'is_ready = True\nif is_ready:\n    print("جاهز")\nelse:\n    print("مش جاهز")',
-        task: 'متغير <code>logged = False</code> — اطبع <b>داخل</b> لو logged بـ True، وغير كده <b>برة</b>',
-        starter: "# اكتب الحل هنا\n",
-        mode: "output",
-        expected: "برة",
-        hints: [
-          "if logged: مش محتاجة == True.",
-          'logged = False\nif logged:\n    print("داخل")\nelse:\n    print("برة")'
-        ]
-      },
-      {
-        id: "pyc19",
-        ch: 19,
-        title: "الدوال (3)",
-        dros: ["دوال جاهزة", "مراجعة import", "مراجعة"],
-        emoji: "🎲",
-        lang: "python",
-        xp: 10,
-        intro: [
-          "<code>math.floor</code> بترجع العدد الصحيح اللي تحت، و<code>round</code> بتقرّب لأقرب عدد صحيح.",
-          "<code>random.random()</code> بترجع رقم من 0 لأقل من 1.",
-          "كل مستوى تداخل بيزوّد 4 مسافات."
-        ],
-        example: 'import math\nimport random\nprint(math.floor(3.9))\nprint(round(3.5))\nprint(random.random() < 1)',
-        task: 'اطبع نتيجة <code>math.floor(7.8)</code>',
-        starter: "# اكتب الحل هنا\n",
-        mode: "output",
-        expected: "7",
-        hints: [
-          "import math الأول.",
-          "import math\nprint(math.floor(7.8))"
-        ]
-      }
+   }
+  ]
+ },
+ {
+  "id": "p6",
+  "title": "جمل if - else",
+  "subtitle": "الفصل 6",
+  "emoji": "🐍",
+  "color": "#3E7DBB",
+  "lessons": [
+   {
+    "id": "pyc6",
+    "ch": 6,
+    "title": "جمل if - else",
+    "dros": [
+     "التفرع الشرطي (عبارة if-else)",
+     "التدرب على عبارة if-else",
+     "معاملات المقارنة (1)",
+     "معاملات المقارنة (2)",
+     "عدم التساوي"
+    ],
+    "emoji": "⚖️",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "<code>else</code> بتضمن إن فيه طريق تاني: لو الشرط غلط بيتنفذ اللي بعد else.",
+     "معاملات المقارنة: <code>==</code> يساوي، <code>!=</code> مش يساوي، <code>&gt;</code> أكبر، <code>&lt;</code> أصغر، و<code>&gt;=</code> و<code>&lt;=</code>.",
+     "else ملهاش شرط — مفيش بعدها غير نقطتين."
+    ],
+    "example": "degree = 45\nif degree >= 50:\n    print(\"ناجح\")\nelse:\n    print(\"راسب\")",
+    "task": "اعمل متغير <code>n = 3</code>: لو أكبر من 5 اطبع <b>كبير</b>، وإلا اطبع <b>صغير</b>",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "صغير",
+    "hints": [
+     "الشرط n > 5، والحالة التانية في else.",
+     "n = 3\nif n > 5:\n    print(\"كبير\")\nelse:\n    print(\"صغير\")"
     ]
-  },
-  {
-    id: "p8",
-    title: "for والمصفوفة",
-    subtitle: "الوحدة التامنة · الفصل 23",
-    emoji: "🎯",
-    color: "#5B8DEF",
-    lessons: [
-      {
-        id: "pyc23",
-        ch: 23,
-        title: "جملة for والمصفوفة",
-        dros: ["مراجعة معالجة التكرار", "التكرار باستخدام القوائم", "تدرب على استخدام for والقوائم", "مراجعة"],
-        emoji: "🏁",
-        lang: "python",
-        xp: 10,
-        intro: [
-          "عايز العناصر بس؟ <code>for x in list</code>. عايز الفهرس؟ <code>for i in range(len(list))</code>.",
-          "الاتنين بيلفوا نفس اللفات، والفرق في اللي بيوصلك في كل لفة.",
-          "المخطط الانسيابي بيتحول لكود سطر بسطر: كل قرار <code>if</code>، وكل مخرج <code>print</code>، وكل ما تنزل مستوى تزوّد 4 مسافات."
-        ],
-        example: 'names = ["علي", "سارة", "محمود"]\nfor n in names:\n    print(n)\nfor i in range(len(names)):\n    print(i)',
-        task: 'قائمة <code>[2, 4, 6]</code> — اطبع كل عنصر مضروب في 2، كل واحد في سطر',
-        starter: "# اكتب الحل هنا\n",
-        mode: "output",
-        expected: "4\n8\n12",
-        hints: [
-          "for x in nums: ثم print(x * 2)",
-          "nums = [2, 4, 6]\nfor x in nums:\n    print(x * 2)"
-        ]
-      }
+   }
+  ]
+ },
+ {
+  "id": "p7",
+  "title": "جمل elif",
+  "subtitle": "الفصل 7",
+  "emoji": "🐍",
+  "color": "#3E7DBB",
+  "lessons": [
+   {
+    "id": "pyc7",
+    "ch": 7,
+    "title": "جمل elif",
+    "dros": [
+     "التدرب على (elif) 1",
+     "التدرب على (elif) 2"
+    ],
+    "emoji": "🪜",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "<code>elif</code> بتضيف شرط تاني بعد الأول: بايثون بيسأل بالترتيب، وأول شرط صح هو اللي بيتنفذ والباقي بيتخطى كله.",
+     "الترتيب مهم: لو حطيت الشرط الأوسع الأول، الشروط اللي بعده مش هتوصلها.",
+     "<code>else</code> في الآخر بتمسك أي حالة تانية."
+    ],
+    "example": "degree = 75\nif degree >= 90:\n    print(\"A\")\nelif degree >= 75:\n    print(\"B\")\nelse:\n    print(\"C\")",
+    "task": "متغير <code>grade = 75</code> — اطبع <b>B</b> بالقواعد دي: 90 وأكثر A، و75 وأكثر B، وغير كده C",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "B",
+    "hints": [
+     "ابدأ بالشرط الأعلى، وبعده elif، وبعدهم else.",
+     "grade = 75\nif grade >= 90:\n    print(\"A\")\nelif grade >= 75:\n    print(\"B\")\nelse:\n    print(\"C\")"
     ]
-  }
+   }
+  ]
+ },
+ {
+  "id": "p8",
+  "title": "مراجعة الفهم — الفصل 8",
+  "subtitle": "الفصل 8",
+  "emoji": "🐍",
+  "color": "#3E7DBB",
+  "lessons": [
+   {
+    "id": "pyr8a",
+    "ch": 8,
+    "title": "مراجعة الفصول 5 إلى 7",
+    "dros": [
+     "مراجعة الفصول من 5 إلى 7",
+     "اختبار منتصف الطريق"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "الفصول 5 و6 و7 كلها قرارات: <code>if</code> لو الشرط صح، <code>elif</code> لشرط تاني، <code>else</code> لو مفيش حاجة منهم.",
+     "الشرط بيتكتب بعد نقطتين <code>:</code> والجملة اللي جواه بتتزحزح 4 مسافات.",
+     "بايثون بيقف عند أول شرط صح وبعدها بيطنش الباقي."
+    ],
+    "example": "score = 72\nif score >= 80:\n    print(\"امتياز\")\nelif score >= 65:\n    print(\"جيد\")\nelif score >= 50:\n    print(\"ناجح\")\nelse:\n    print(\"راسب\")",
+    "task": "اكتب برنامج بياخد رقم في متغير اسمه temp، ويطبع «حار» لو أكبر من 30، و«معتدل» لو من 20 لـ 30، و«بارد» لو أقل من 20.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "معتدل",
+    "hints": [
+     "ابدأ بالأكبر: if temp > 30، وبعدها elif temp >= 20، وبعدها else.",
+     "temp = 24\nif temp > 30:\n    print(\"حار\")\nelif temp >= 20:\n    print(\"معتدل\")\nelse:\n    print(\"بارد\")"
+    ]
+   },
+   {
+    "id": "pyr8b",
+    "ch": 8,
+    "title": "اختبار منتصف الطريق",
+    "dros": [
+     "مراجعة الفصول من 5 إلى 7",
+     "اختبار منتصف الطريق"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "معاملات المقارنة: <code>==</code> يساوي، <code>!=</code> مش يساوي، <code>&gt;</code> و<code>&lt;</code> و<code>&gt;=</code> و<code>&lt;=</code>.",
+     "خد بالك: <code>=</code> إسناد، و<code>==</code> مقارنة.",
+     "الشرط اللي ناتجه False بيتنفذ معاه else."
+    ],
+    "example": "a = 8\nb = 5\nif a != b:\n    print(\"مختلفين\")\nif a > b:\n    print(\"a أكبر\")",
+    "task": "اكتب برنامج بيقارن رقمين ويطبع الأكبر فيهم، ولو متساويين يطبع «متساويين».",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "متساويين",
+    "hints": [
+     "غالبًا محتاج elif عشان الحالة التالتة.",
+     "x = 12\ny = 12\nif x > y:\n    print(x)\nelif y > x:\n    print(y)\nelse:\n    print(\"متساويين\")"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p9",
+  "title": "العامل المنطقي",
+  "subtitle": "الفصل 9",
+  "emoji": "🐍",
+  "color": "#3E7DBB",
+  "lessons": [
+   {
+    "id": "pyc9",
+    "ch": 9,
+    "title": "العامل المنطقي",
+    "dros": [
+     "المعامل المنطقي",
+     "استخدام العوامل المنطقية",
+     "مراجعة"
+    ],
+    "emoji": "🔗",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "<code>and</code> لازم الاتنين صح، و<code>or</code> واحد يكفي.",
+     "كل جزء في الشرط لازم يكون مقارنة كاملة بمتغيرها: <code>age &gt;= 18 and age &lt;= 60</code>.",
+     "متكتبش <code>18 &lt;= age &lt;= 60</code> — اكتب الشرطين كاملين."
+    ],
+    "example": "age = 20\nif age >= 18 and age <= 60:\n    print(\"داخل\")\nelse:\n    print(\"برة\")",
+    "task": "متغير <code>n = 7</code> — اطبع <b>جوه</b> لو n بين 5 و10 (بما فيهم)، وغير كده <b>برة</b>",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "جوه",
+    "hints": [
+     "استخدم and بين الشرطين، وكل شرط كامل لوحده.",
+     "n = 7\nif n >= 5 and n <= 10:\n    print(\"جوه\")\nelse:\n    print(\"برة\")"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p10",
+  "title": "العملية التكرارية",
+  "subtitle": "الفصل 10",
+  "emoji": "🐍",
+  "color": "#3E7DBB",
+  "lessons": [
+   {
+    "id": "pyc10",
+    "ch": 10,
+    "title": "العملية التكرارية",
+    "dros": [
+     "فواصل الأسطر في البرنامج",
+     "التكرار (الحلقات)",
+     "التدرب على عبارة for (1)",
+     "التدرب على عبارة for (2)",
+     "مراجعة"
+    ],
+    "emoji": "🔄",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "<code>for i in range(3):</code> بتكرر اللي جواها 3 مرات، وi بياخد 0 ثم 1 ثم 2.",
+     "<code>range(start, stop)</code> من start لحد قبل stop، و<code>range(n)</code> من 0 لحد قبل n.",
+     "المسافة البادئة (4 مسافات) هي اللي بتحدد إيه اللي بيتكرر."
+    ],
+    "example": "for i in range(3):\n    print(i)\nfor i in range(1, 4):\n    print(i)",
+    "task": "اطبع الأرقام من 1 لـ 3، كل رقم في سطر (استخدم <code>for</code> و<code>range</code>)",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "1\n2\n3",
+    "hints": [
+     "range(1, 4) بيدي 1 و2 و3.",
+     "for i in range(1, 4):\n    print(i)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p11",
+  "title": "مراجعة الفهم — الفصل 11",
+  "subtitle": "الفصل 11",
+  "emoji": "🐍",
+  "color": "#3E7DBB",
+  "lessons": [
+   {
+    "id": "pyr11a",
+    "ch": 11,
+    "title": "مراجعة الفصلين 9 و10",
+    "dros": [
+     "مراجعة الفصلين 9 و10",
+     "اختبار منتصف الطريق"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "العامل المنطقي <code>and</code> لازم الشرطين يبقوا صح، و<code>or</code> يكفي واحد، و<code>not</code> بيعكس.",
+     "التكرار <code>for i in range(3)</code> بيلف 3 مرات والقيم 0 و1 و2.",
+     "<code>range(1, 4)</code> بيبدأ من 1 ويقف قبل 4."
+    ],
+    "example": "age = 16\nhas_id = True\nif age >= 15 and has_id:\n    print(\"مسموح\")\nfor i in range(1, 4):\n    print(i)",
+    "task": "اطبع الأرقام من 1 لـ 5 بس لو الرقم أكبر من 3، باستخدام for وif جوه بعض.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "4\n5",
+    "hints": [
+     "الـ if بتتكتب جوه الـ for وبمسافة زيادة.",
+     "for i in range(1, 6):\n    if i > 3:\n        print(i)"
+    ]
+   },
+   {
+    "id": "pyr11b",
+    "ch": 11,
+    "title": "اختبار منتصف الطريق",
+    "dros": [
+     "مراجعة الفصلين 9 و10",
+     "اختبار منتصف الطريق"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "<code>range(2, 11, 2)</code> بيمشي بخطوة 2 فيطلع الأرقام الزوجية.",
+     "ممكن تجمع في متغير جوه الحلقة: <code>total = total + i</code>.",
+     "المتغير اللي برة الحلقة بيفضل شايل آخر قيمة."
+    ],
+    "example": "total = 0\nfor i in range(1, 6):\n    total = total + i\nprint(total)",
+    "task": "اجمع الأرقام الزوجية من 2 لـ 10 واطبع الناتج.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "30",
+    "hints": [
+     "range(2, 11, 2) بتديك 2 و4 و6 و8 و10.",
+     "total = 0\nfor i in range(2, 11, 2):\n    total = total + i\nprint(total)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p12",
+  "title": "الدالة (1)",
+  "subtitle": "الفصل 12",
+  "emoji": "🐍",
+  "color": "#3E7DBB",
+  "lessons": [
+   {
+    "id": "pyc12",
+    "ch": 12,
+    "title": "الدالة (1)",
+    "dros": [
+     "ما هي الدالة؟",
+     "التدرب على استخدام الدوال",
+     "كيفية استخدام الدوال",
+     "التدرب على استخدام الدوال (2)",
+     "التدرب على استخدام الدوال (3)",
+     "مراجعة"
+    ],
+    "emoji": "🔧",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "الدالة = اسم + أقواس + قيم جواها. <code>print()</code> نفسها دالة.",
+     "لو الدالة جوه مكتبة، اكتب <code>import</code> الأول واستخدم <code>اسم_المكتبة.اسم_الدالة</code>.",
+     "<code>len()</code> بترجع عدد الحروف في النص، و<code>math.floor</code> بترجع العدد الصحيح اللي تحت."
+    ],
+    "example": "import math\nprint(len(\"بايثون\"))\nprint(math.floor(4.9))\nprint(abs(-7))",
+    "task": "اطبع عدد حروف كلمة <b>programming</b> (استخدم <code>len</code>)",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "11",
+    "hints": [
+     "len بترجع عدد الحروف في النص.",
+     "print(len(\"programming\"))"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p13",
+  "title": "الدالة (2)",
+  "subtitle": "الفصل 13",
+  "emoji": "🐍",
+  "color": "#3E7DBB",
+  "lessons": [
+   {
+    "id": "pyc13",
+    "ch": 13,
+    "title": "الدالة (2)",
+    "dros": [
+     "تدريب على إنشاء الدوال (1)",
+     "كيفية إنشاء دالة",
+     "تدريب على إنشاء الدوال (2)",
+     "مراجعة"
+    ],
+    "emoji": "🛠️",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "بتعمل دالتك بـ <code>def</code>، وبتنادي عليها باسمها.",
+     "الدالة بتاخد وسائط بعدد محدد، وبترجّع قيمة بـ <code>return</code>.",
+     "الكود اللي جوه الدالة مش بيتنفذ غير لما تنادي عليها."
+    ],
+    "example": "def square(n):\n    return n * n\n\nprint(square(4))",
+    "task": "اعمل دالة اسمها <b>add</b> بتاخد رقمين وبترجع مجموعهم، واطبع <code>add(3, 4)</code>",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "7",
+    "hints": [
+     "def add(a, b): وجواها return a + b.",
+     "def add(a, b):\n    return a + b\n\nprint(add(3, 4))"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p14",
+  "title": "مراجعة الفهم — الفصل 14",
+  "subtitle": "الفصل 14",
+  "emoji": "🐍",
+  "color": "#3E7DBB",
+  "lessons": [
+   {
+    "id": "pyr14a",
+    "ch": 14,
+    "title": "مراجعة الفصلين 12 و13",
+    "dros": [
+     "مراجعة الفصلين 12 و13",
+     "اختبار منتصف الطريق"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "الدالة الجاهزة بتتنده باسمها زي <code>len()</code> و<code>max()</code> و<code>min()</code>.",
+     "الدالة اللي بتعملها بنفسك بتتعرف بـ <code>def</code> وبترجع قيمة بـ <code>return</code>.",
+     "اللي جوه الدالة مش بيظهر برة إلا لو رجعته بـ return."
+    ],
+    "example": "def area(w, h):\n    return w * h\nprint(area(4, 5))\nprint(max(3, 9, 2))",
+    "task": "اعمل دالة اسمها half بتاخد رقم وترجع نصه، واطبع half(20).",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "10.0",
+    "hints": [
+     "return n / 2 جوه الدالة، والطباعة برة.",
+     "def half(n):\n    return n / 2\nprint(half(20))"
+    ]
+   },
+   {
+    "id": "pyr14b",
+    "ch": 14,
+    "title": "اختبار منتصف الطريق",
+    "dros": [
+     "مراجعة الفصلين 12 و13",
+     "اختبار منتصف الطريق"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "الدالة ممكن تاخد أكتر من وسيط: <code>def add(a, b)</code>.",
+     "الترتيب مهم: أول قيمة بتروح لأول وسيط.",
+     "لو نسيت return الدالة بترجع None."
+    ],
+    "example": "def add(a, b):\n    return a + b\nprint(add(3, 7))",
+    "task": "اعمل دالة اسمها avg بتاخد رقمين وترجع المتوسط، واطبع avg(10, 20).",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "15.0",
+    "hints": [
+     "المتوسط = (الأول + التاني) ÷ 2.",
+     "def avg(a, b):\n    return (a + b) / 2\nprint(avg(10, 20))"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p15",
+  "title": "المصفوفة (1)",
+  "subtitle": "الفصل 15",
+  "emoji": "🐍",
+  "color": "#3E7DBB",
+  "lessons": [
+   {
+    "id": "pyc15",
+    "ch": 15,
+    "title": "المصفوفة (1)",
+    "dros": [
+     "ما هي القائمة؟",
+     "تمرين القائمة (1)",
+     "القوائم وجملة for",
+     "تمرين القائمة (2)",
+     "طول القائمة",
+     "مراجعة"
+    ],
+    "emoji": "📚",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "القائمة بتشيل كذا قيمة في متغير واحد: <code>nums = [10, 20, 30]</code>.",
+     "فهرس أول عنصر 0، وفهرس آخر عنصر len ناقص 1، و<code>len()</code> بترجع عدد العناصر.",
+     "المجموع بيتحسب بمتغير بيبدأ من 0 وحلقة بتضيف عنصر كل لفة."
+    ],
+    "example": "nums = [10, 20, 30]\nprint(nums[0])\nprint(len(nums))\ntotal = 0\nfor n in nums:\n    total = total + n\nprint(total)",
+    "task": "قائمة <code>[5, 10, 15]</code> — اطبع مجموعها باستخدام حلقة",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "30",
+    "hints": [
+     "ابدأ total = 0 وزوّد عليه كل عنصر جوه الحلقة.",
+     "nums = [5, 10, 15]\ntotal = 0\nfor n in nums:\n    total = total + n\nprint(total)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p16",
+  "title": "المصفوفة (2)",
+  "subtitle": "الفصل 16",
+  "emoji": "🐍",
+  "color": "#3E7DBB",
+  "lessons": [
+   {
+    "id": "pyc16",
+    "ch": 16,
+    "title": "المصفوفة (2)",
+    "dros": [
+     "ما هي المصفوفة؟",
+     "تدريب على المصفوفات",
+     "حول المصفوفات الأخرى",
+     "مراجعة"
+    ],
+    "emoji": "🧱",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "المصفوفة في بايثون قائمة بنوع واحد إجباري، وبتتعمل بـ <code>array.array('i', [...])</code> بعد <code>import array</code>.",
+     "الفهرس و<code>len</code> زي القائمة بالظبط.",
+     "الحرف <code>'i'</code> معناه أرقام صحيحة."
+    ],
+    "example": "import array\na = array.array('i', [3, 4, 5])\nprint(a[1])\nprint(len(a))",
+    "task": "اعمل مصفوفة <code>array.array('i', [1, 2, 3, 4])</code> واطبع مجموعها",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "10",
+    "hints": [
+     "import array الأول، وبعدها array.array('i', [...])",
+     "import array\na = array.array('i', [1, 2, 3, 4])\ntotal = 0\nfor n in a:\n    total = total + n\nprint(total)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p17",
+  "title": "مراجعة الفهم — الفصل 17",
+  "subtitle": "الفصل 17",
+  "emoji": "🐍",
+  "color": "#3E7DBB",
+  "lessons": [
+   {
+    "id": "pyr17a",
+    "ch": 17,
+    "title": "مراجعة الفصلين 15 و16",
+    "dros": [
+     "مراجعة الفصلين 15 و16",
+     "اختبار منتصف الطريق"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "القائمة بتتكتب بين أقواس مربعة: <code>nums = [10, 20, 30]</code>.",
+     "الفهرس يبدأ من 0، و<code>len(nums)</code> بيرجع عدد العناصر.",
+     "<code>array.array('i', [...])</code> مصفوفة أرقام صحيحة ولازم <code>import array</code>."
+    ],
+    "example": "nums = [10, 20, 30]\nprint(nums[0])\nprint(len(nums))\nprint(nums[1] + nums[2])",
+    "task": "اعمل قائمة فيها 5 و10 و15، واطبع أول عنصر وآخر عنصر.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "5\n15",
+    "hints": [
+     "آخر عنصر في قائمة من 3 عناصر فهرسه 2.",
+     "nums = [5, 10, 15]\nprint(nums[0])\nprint(nums[2])"
+    ]
+   },
+   {
+    "id": "pyr17b",
+    "ch": 17,
+    "title": "اختبار منتصف الطريق",
+    "dros": [
+     "مراجعة الفصلين 15 و16",
+     "اختبار منتصف الطريق"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "تقدر تعدل عنصر في القائمة: <code>nums[1] = 99</code>.",
+     "<code>sum(nums)</code> بتجمع عناصر القائمة.",
+     "المصفوفة array بتشتغل بنفس الفهرس."
+    ],
+    "example": "nums = [1, 2, 3]\nnums[1] = 9\nprint(nums)\nprint(sum(nums))",
+    "task": "اعمل قائمة [2, 4, 6] واطبع مجموعها بعد ما تغيّر أول عنصر لـ 10.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "20",
+    "hints": [
+     "غيّر nums[0] الأول وبعدها sum.",
+     "nums = [2, 4, 6]\nnums[0] = 10\nprint(sum(nums))"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p18",
+  "title": "bool",
+  "subtitle": "الفصل 18",
+  "emoji": "🐍",
+  "color": "#3E7DBB",
+  "lessons": [
+   {
+    "id": "pyc18",
+    "ch": 18,
+    "title": "bool",
+    "dros": [
+     "المتغيرات وقيم bool",
+     "إسناد قيم bool",
+     "مراجعة"
+    ],
+    "emoji": "🔘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "<code>True</code> و<code>False</code> قيم من غير تنصيص — لو حطيتهم بين علامتي تنصيص بقوا نص.",
+     "أي نص غير فاضي بيتعامل كـ True في الشرط.",
+     "القرار اللي هتحتاجه أكتر من مرة خزّنه في متغير."
+    ],
+    "example": "is_ready = True\nif is_ready:\n    print(\"جاهز\")\nelse:\n    print(\"مش جاهز\")",
+    "task": "متغير <code>logged = False</code> — اطبع <b>داخل</b> لو logged بـ True، وغير كده <b>برة</b>",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "برة",
+    "hints": [
+     "if logged: مش محتاجة == True.",
+     "logged = False\nif logged:\n    print(\"داخل\")\nelse:\n    print(\"برة\")"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p19",
+  "title": "الدوال (3)",
+  "subtitle": "الفصل 19",
+  "emoji": "🐍",
+  "color": "#3E7DBB",
+  "lessons": [
+   {
+    "id": "pyc19",
+    "ch": 19,
+    "title": "الدوال (3)",
+    "dros": [
+     "دوال جاهزة",
+     "مراجعة import",
+     "مراجعة"
+    ],
+    "emoji": "🎲",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "<code>math.floor</code> بترجع العدد الصحيح اللي تحت، و<code>round</code> بتقرّب لأقرب عدد صحيح.",
+     "<code>random.random()</code> بترجع رقم من 0 لأقل من 1.",
+     "كل مستوى تداخل بيزوّد 4 مسافات."
+    ],
+    "example": "import math\nimport random\nprint(math.floor(3.9))\nprint(round(3.5))\nprint(random.random() < 1)",
+    "task": "اطبع نتيجة <code>math.floor(7.8)</code>",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "7",
+    "hints": [
+     "import math الأول.",
+     "import math\nprint(math.floor(7.8))"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p20",
+  "title": "مراجعة الفهم — الفصل 20",
+  "subtitle": "الفصل 20",
+  "emoji": "🐍",
+  "color": "#3E7DBB",
+  "lessons": [
+   {
+    "id": "pyr20a",
+    "ch": 20,
+    "title": "مراجعة الفصلين 18 و19",
+    "dros": [
+     "مراجعة الفصلين 18-19",
+     "اختبار منتصف الطريق"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "قيم bool نوعين بس: <code>True</code> و<code>False</code>.",
+     "أي مقارنة بترجع bool: <code>5 &gt; 3</code> ناتجها True.",
+     "المكتبات بتتجاب بـ <code>import</code> زي <code>math</code> و<code>random</code>."
+    ],
+    "example": "is_ready = 5 > 3\nprint(is_ready)\nprint(type(is_ready))\nimport math\nprint(math.sqrt(16))",
+    "task": "اعمل متغيرين bool واحد True وواحد False، واطبع ناتج and بينهم.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "False",
+    "hints": [
+     "and بترجع True بس لو الاتنين True.",
+     "a = True\nb = False\nprint(a and b)"
+    ]
+   },
+   {
+    "id": "pyr20b",
+    "ch": 20,
+    "title": "اختبار منتصف الطريق",
+    "dros": [
+     "مراجعة الفصلين 18-19",
+     "اختبار منتصف الطريق"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "<code>math.floor(4.9)</code> بتنزل لأقرب صحيح تحت، و<code>round(4.9)</code> بتقرب.",
+     "<code>abs(-7)</code> بتشيل الإشارة.",
+     "<code>random.randint(1, 6)</code> بترجع رقم عشوائي بين 1 و6."
+    ],
+    "example": "import math\nprint(math.floor(4.9))\nprint(abs(-7))\nprint(round(4.4))",
+    "task": "استخدم math عشان تطبع الجذر التربيعي لـ 81.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "9.0",
+    "hints": [
+     "math.sqrt هي دالة الجذر.",
+     "import math\nprint(math.sqrt(81))"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p21",
+  "title": "مراجعة الفهم — الفصل 21",
+  "subtitle": "الفصل 21",
+  "emoji": "🐍",
+  "color": "#3E7DBB",
+  "lessons": [
+   {
+    "id": "pyr21a",
+    "ch": 21,
+    "title": "الشروط المتداخلة",
+    "dros": [
+     "الشروط المتداخلة",
+     "تدرب على عبارات if المتداخلة"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "الشرط المتداخل معناه if جوه if: التاني بيتفحص بس لو الأول صح.",
+     "كل مستوى تداخل بياخد 4 مسافات زيادة.",
+     "لو الشرط الخارجي غلط، اللي جواه بيتطنش خالص."
+    ],
+    "example": "age = 20\nhas_ticket = True\nif age >= 18:\n    if has_ticket:\n        print(\"ادخل\")\n    else:\n        print(\"هات تذكرة\")\nelse:\n    print(\"ممنوع\")",
+    "task": "اكتب برنامج: لو الرقم أكبر من 0، وفيه خانة زوجي/فردي جواه: اطبع «زوجي» لو باقي القسمة على 2 صفر، وغير كده «فردي».",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "فردي",
+    "hints": [
+     "n % 2 == 0 بيعرفك الزوجي.",
+     "n = 7\nif n > 0:\n    if n % 2 == 0:\n        print(\"زوجي\")\n    else:\n        print(\"فردي\")\nelse:\n    print(\"مش موجب\")"
+    ]
+   },
+   {
+    "id": "pyr21b",
+    "ch": 21,
+    "title": "تداخل عبارة for وعبارة if",
+    "dros": [
+     "تداخل عبارة for وعبارة if",
+     "التدرب على التداخل"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "ممكن تحط if جوه for عشان تفلتر عناصر.",
+     "وممكن for جوه for عشان تعد على كل الزوجين.",
+     "المسافات هي اللي بتقول لبايثون إيه جوه إيه."
+    ],
+    "example": "for i in range(1, 6):\n    if i % 2 == 1:\n        print(i)",
+    "task": "اطبع الأرقام من 1 لـ 10 اللي بتقبل القسمة على 3.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "3\n6\n9",
+    "hints": [
+     "i % 3 == 0 معناه بيقبل القسمة على 3.",
+     "for i in range(1, 11):\n    if i % 3 == 0:\n        print(i)"
+    ]
+   },
+   {
+    "id": "pyr21c",
+    "ch": 21,
+    "title": "نطاق المتغير في الدالة",
+    "dros": [
+     "نطاق المتغير في الدالة",
+     "دالة بدون وسائط"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "المتغير اللي بيتعمل جوه الدالة ملكها هي بس (نطاق محلي).",
+     "المتغير اللي برة الدالة ممكن تتقرا جواها.",
+     "الدالة بدون وسائط بتتعرف بـ <code>def name():</code> وبتتنادى بـ <code>name()</code>."
+    ],
+    "example": "x = 5\ndef show():\n    y = 10\n    print(x + y)\nshow()",
+    "task": "اعمل دالة بدون وسائط اسمها hello بتطبع «أهلاً»، ونده عليها.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "أهلاً",
+    "hints": [
+     "الدالة بدون وسائط أقواسها فاضية.",
+     "def hello():\n    print(\"أهلاً\")\nhello()"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p22",
+  "title": "مراجعة الفهم — الفصل 22",
+  "subtitle": "الفصل 22",
+  "emoji": "🐍",
+  "color": "#3E7DBB",
+  "lessons": [
+   {
+    "id": "pyr22a",
+    "ch": 22,
+    "title": "استخدام i في عبارة for",
+    "dros": [
+     "استخدام i في عبارة for",
+     "تدرب على تكرار الحساب"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "<code>i</code> بتتغير في كل لفة، فتقدر تستخدمها في الحساب.",
+     "<code>for i in range(1, 4)</code> بتديك 1 و2 و3.",
+     "تقدر تطبع جدول ضرب بسطرين."
+    ],
+    "example": "for i in range(1, 4):\n    print(i * 5)",
+    "task": "اطبع جدول ضرب 3 من 1 لـ 4 (3×1 لحد 3×4).",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "3\n6\n9\n12",
+    "hints": [
+     "خلّي 3 ثابتة وi هي المتغيرة.",
+     "for i in range(1, 5):\n    print(3 * i)"
+    ]
+   },
+   {
+    "id": "pyr22b",
+    "ch": 22,
+    "title": "الجمع بين التكرار والقوائم",
+    "dros": [
+     "الجمع بين التكرار والقوائم",
+     "القوائم والتكرار والشروط"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "<code>for x in nums</code> بيلف على عناصر القائمة واحد واحد.",
+     "ممكن تجمع العناصر في متغير جوه الحلقة.",
+     "وممكن تضيف شرط جوه الحلقة تفلتر بيه."
+    ],
+    "example": "nums = [4, 9, 12]\ntotal = 0\nfor n in nums:\n    total = total + n\nprint(total)",
+    "task": "عندك قائمة [5, 12, 8]، اطبع مجموع الأرقام الأكبر من 7 بس.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "20",
+    "hints": [
+     "الشرط جوه الحلقة قبل الجمع.",
+     "nums = [5, 12, 8]\ntotal = 0\nfor n in nums:\n    if n > 7:\n        total = total + n\nprint(total)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p23",
+  "title": "جملة for والمصفوفة",
+  "subtitle": "الفصل 23",
+  "emoji": "🐍",
+  "color": "#3E7DBB",
+  "lessons": [
+   {
+    "id": "pyc23",
+    "ch": 23,
+    "title": "جملة for والمصفوفة",
+    "dros": [
+     "مراجعة معالجة التكرار",
+     "التكرار باستخدام القوائم",
+     "تدرب على استخدام for والقوائم",
+     "مراجعة"
+    ],
+    "emoji": "🏁",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "عايز العناصر بس؟ <code>for x in list</code>. عايز الفهرس؟ <code>for i in range(len(list))</code>.",
+     "الاتنين بيلفوا نفس اللفات، والفرق في اللي بيوصلك في كل لفة.",
+     "المخطط الانسيابي بيتحول لكود سطر بسطر: كل قرار <code>if</code>، وكل مخرج <code>print</code>، وكل ما تنزل مستوى تزوّد 4 مسافات."
+    ],
+    "example": "names = [\"علي\", \"سارة\", \"محمود\"]\nfor n in names:\n    print(n)\nfor i in range(len(names)):\n    print(i)",
+    "task": "قائمة <code>[2, 4, 6]</code> — اطبع كل عنصر مضروب في 2، كل واحد في سطر",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "4\n8\n12",
+    "hints": [
+     "for x in nums: ثم print(x * 2)",
+     "nums = [2, 4, 6]\nfor x in nums:\n    print(x * 2)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p24",
+  "title": "مراجعة الفهم — الفصل 24",
+  "subtitle": "الفصل 24",
+  "emoji": "🐍",
+  "color": "#3E7DBB",
+  "lessons": [
+   {
+    "id": "pyr24a",
+    "ch": 24,
+    "title": "الحسابات في العبارات الشرطية",
+    "dros": [
+     "الحسابات في العبارات الشرطية",
+     "ممارسة الشروط المتداخلة"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "ممكن الشرط نفسه يكون فيه حساب: <code>if total * 2 &gt; 100</code>.",
+     "بايثون بيحسب الحساب الأول وبعدها يقارن.",
+     "ده بيوفر متغير زيادة."
+    ],
+    "example": "qty = 3\nprice = 20\nif qty * price > 50:\n    print(\"فاتورة كبيرة\")\nelse:\n    print(\"فاتورة صغيرة\")",
+    "task": "عندك عدد 4 وسعر 15: اطبع «خصم» لو الإجمالي أكبر من 50، وغير كده «مفيش خصم».",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "خصم",
+    "hints": [
+     "احسب qty * price جوه الشرط.",
+     "qty = 4\nprice = 15\nif qty * price > 50:\n    print(\"خصم\")\nelse:\n    print(\"مفيش خصم\")"
+    ]
+   },
+   {
+    "id": "pyr24b",
+    "ch": 24,
+    "title": "الشروط المتداخلة المتقدمة",
+    "dros": [
+     "الشروط المتداخلة المتقدمة",
+     "لنراجع"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "التداخل بيسمح بشروط مركبة: لازم الأول والتاني يبقوا صح.",
+     "تقدر تستخدم and بدل التداخل لو الشرطين على نفس المستوى.",
+     "الترتيب بيفرق: الشرط الأرخص والأسهل يتفحص الأول."
+    ],
+    "example": "score = 85\nattendance = 90\nif score >= 80:\n    if attendance >= 80:\n        print(\"ممتاز\")\n    else:\n        print(\"درجة عالية وحضور ضعيف\")\nelse:\n    print(\"محتاج تحسين\")",
+    "task": "اكتب برنامج: لو العمر 18 أو أكتر وفيه رخصة، اطبع «يقدر يسوق»، ولو العمر 18 أو أكتر وبدون رخصة اطبع «محتاج رخصة».",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "محتاج رخصة",
+    "hints": [
+     "حالتين جوه الشرط الخارجي.",
+     "age = 19\nhas_license = False\nif age >= 18:\n    if has_license:\n        print(\"يقدر يسوق\")\n    else:\n        print(\"محتاج رخصة\")"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p25",
+  "title": "مراجعة الفهم — الفصل 25",
+  "subtitle": "الفصل 25",
+  "emoji": "🐍",
+  "color": "#3E7DBB",
+  "lessons": [
+   {
+    "id": "pyr25a",
+    "ch": 25,
+    "title": "دالة بثلاث قيم",
+    "dros": [
+     "دالة بثلاث قيم(1)",
+     "دالة بثلاث قيم(2)"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "الدالة ممكن تاخد 3 وسائط أو أكتر.",
+     "النداء لازم يبعت نفس العدد بالترتيب.",
+     "return بترجع قيمة واحدة، لكن ممكن ترجع مجموع أو متوسط."
+    ],
+    "example": "def total(a, b, c):\n    return a + b + c\nprint(total(2, 3, 4))",
+    "task": "اعمل دالة اسمها avg3 بتاخد 3 أرقام وترجع متوسطهم، واطبع avg3(6, 9, 12).",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "9.0",
+    "hints": [
+     "اجمع التلاتة واقسم على 3.",
+     "def avg3(a, b, c):\n    return (a + b + c) / 3\nprint(avg3(6, 9, 12))"
+    ]
+   },
+   {
+    "id": "pyr25b",
+    "ch": 25,
+    "title": "الشروط والحسابات",
+    "dros": [
+     "الشروط والحسابات",
+     "لنراجع"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "تقدر تجمع بين الحساب والشرط والدالة في برنامج واحد.",
+     "الدالة ممكن جواها شرط وترجع نتيجتين مختلفتين.",
+     "ده شكل أغلب أسئلة الامتحان."
+    ],
+    "example": "def grade(score):\n    if score >= 50:\n        return \"ناجح\"\n    return \"راسب\"\nprint(grade(65))\nprint(grade(40))",
+    "task": "اعمل دالة check بتاخد رقم وترجع «موجب» لو أكبر من صفر و«سالب» لو أصغر، و«صفر» لو صفر.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "سالب",
+    "hints": [
+     "elif n < 0 وبعدها return \"صفر\" للنهاية.",
+     "def check(n):\n    if n > 0:\n        return \"موجب\"\n    elif n < 0:\n        return \"سالب\"\n    return \"صفر\"\nprint(check(-3))"
+    ]
+   },
+   {
+    "id": "pyr25c",
+    "ch": 25,
+    "title": "مخطط انسيابي",
+    "dros": [
+     "مخطط انسيابي (1)",
+     "مخطط انسيابي (2)"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "المخطط الانسيابي بيرسم البرنامج: كل قرار معيّن، وكل مخرج سهم.",
+     "كل if في المخطط بتتحول لسطر شرط في الكود.",
+     "كل «اطبع» في المخطط بيبقى <code>print()</code>."
+    ],
+    "example": "num = 8\nif num % 2 == 0:\n    print(\"زوجي\")\nelse:\n    print(\"فردي\")",
+    "task": "حوّل المخطط ده لكود: خد رقم، لو أكبر من 10 اطبع «كبير»، وغير كده اطبع «صغير».",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "كبير",
+    "hints": [
+     "قرار واحد معناه if واحدة وelse.",
+     "num = 12\nif num > 10:\n    print(\"كبير\")\nelse:\n    print(\"صغير\")"
+    ]
+   }
+  ]
+ }
 ];
 
 window.COURSES = [
