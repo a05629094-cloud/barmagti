@@ -171,13 +171,35 @@
 
   function mount() {
     var home = document.getElementById("page-home");
-    if (home && !home.querySelector(".td3b-strip.on-home")) {
-      var s = strip("on-home", [terminal3d(), bits3d()]);
-      var first = home.querySelector(".td3-strip.on-home");
-      var anchor = home.querySelector(".sectionhead");
-      if (first && first.parentNode) first.parentNode.insertBefore(s, first.nextSibling);
-      else if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(s, anchor);
-      else home.appendChild(s);
+    var first = home ? home.querySelector(".td3-strip.on-home") : null;
+    if (home && !home.querySelector(".td3b-term")) {
+      /* الرئيسية هادية: فيو + التيرمنال بس */
+      var term = terminal3d();
+      if (first) first.appendChild(term);
+      else {
+        var s = strip("on-home", [term]);
+        var anchor = home.querySelector(".sectionhead");
+        if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(s, anchor);
+        else home.appendChild(s);
+      }
+    }
+    /* المحرر والمكعب والأصفار: مكانهم صفحة الدروس، مش الرئيسية */
+    var lessons = document.getElementById("page-lessons");
+    if (lessons && !lessons.querySelector(".td3b-strip.on-lessons")) {
+      var moved = [];
+      if (first) {
+        var ed = first.querySelector(".td3-editor");
+        var cb = first.querySelector(".td3-cubeWrap");
+        if (ed) moved.push(ed);
+        if (cb) moved.push(cb);
+      }
+      moved.push(bits3d());
+      var extra = strip("on-lessons", moved);
+      var list = lessons.querySelector(".list");
+      var intro = lessons.querySelector(".muted");
+      if (intro && intro.parentNode) intro.parentNode.insertBefore(extra, intro.nextSibling);
+      else if (list && list.parentNode) list.parentNode.insertBefore(extra, list);
+      else lessons.appendChild(extra);
     }
     var langs = document.getElementById("page-langs");
     if (langs && !langs.querySelector(".td3b-strip.on-langs")) {
