@@ -1150,25 +1150,51 @@ window.UNITS = [
    {
     "id": "jsc11",
     "ch": 11,
-    "title": "مراجعة الفهم",
+    "title": "مراجعة من 9 إلى 10",
     "dros": [
      "مراجعة من 9 إلى 10"
     ],
-    "emoji": "🔁",
+    "emoji": "📘",
     "lang": "js",
     "xp": 10,
     "intro": [
-     "مراجعة الفصول من 9 لـ 10: افتكر أهم حاجة في كل فصل، وبعدين حلّ التمرين ده لوحدك.",
-     "لو نسيت فكرة، ارجع للفصل بتاعها الأول، وبعدها اكتب الحل هنا وشغّله."
+     "المراجعة بتجمع الشروط المنطقية والحلقات.",
+     "&& و|| بيربطوا الشروط.",
+     "for بتلف بعدد معروف."
     ],
-    "example": "for (let i = 1; i <= 3; i++) {\n  console.log(i);\n}",
-    "task": "مراجعة: اطبع الأرقام من <b>1</b> لـ <b>3</b> باستخدام حلقة for",
-    "starter": "for (let i = 1; i <= 3; i++) {\n  console.log(i);\n}",
+    "example": "let n = 4;\nif (n % 2 === 0 && n > 0) {\n  console.log(\"زوجي موجب\");\n}\nfor (let i = 1; i <= 3; i++) {\n  console.log(i);\n}",
+    "task": "لو الرقم 5 فردي وموجب اطبع «فردي موجب».",
+    "starter": "// اكتب الحل هنا\n",
     "mode": "output",
-    "expected": "1\n2\n3",
+    "expected": "فردي موجب",
     "hints": [
-     "i++ معناها زوّد واحد بعد كل لفة.",
-     "for (let i = 1; i <= 3; i++) {\n  console.log(i);\n}"
+     "% 2 !== 0 معناه فردي.",
+     "let n = 5;\nif (n % 2 !== 0 && n > 0) {\n  console.log(\"فردي موجب\");\n}"
+    ]
+   },
+   {
+    "id": "jsr11b",
+    "ch": 11,
+    "title": "اختبار منتصف الطريق",
+    "dros": [
+     "اختبار منتصف الطريق"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "الاختبار بيسأل في الحلقات والشروط.",
+     "ممكن تفلتر جوه الحلقة.",
+     "الناتج لازم يطابق."
+    ],
+    "example": "for (let i = 1; i <= 5; i++) {\n  if (i > 3) {\n    console.log(i);\n  }\n}",
+    "task": "اطبع الأرقام الأكبر من 2 من 1 لـ 5.",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "3\n4\n5",
+    "hints": [
+     "الشرط i > 2.",
+     "for (let i = 1; i <= 5; i++) {\n  if (i > 2) {\n    console.log(i);\n  }\n}"
     ]
    }
   ]
@@ -1183,29 +1209,151 @@ window.UNITS = [
    {
     "id": "jsc12",
     "ch": 12,
-    "title": "الدالة (1)",
+    "title": "ما هي الدالة؟",
     "dros": [
-     "ما هي الدالة؟",
-     "ممارسة استخدام الدوال",
-     "ما هي الدالة؟",
-     "ممارسة استخدام الدوال (2)",
+     "ما هي الدالة؟"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "الدالة مجموعة أوامر تحت اسم واحد.",
+     "بتنفذ لما تنده عليها.",
+     "<code>Math.max</code> و<code>Math.min</code> دوال جاهزة."
+    ],
+    "example": "console.log(Math.max(3, 9, 2));\nconsole.log(Math.min(3, 9, 2));",
+    "task": "اطبع أكبر رقم في 4 و8 باستخدام Math.max.",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "8",
+    "hints": [
+     "Math.max.",
+     "console.log(Math.max(4, 8));"
+    ]
+   },
+   {
+    "id": "jsr12b",
+    "ch": 12,
+    "title": "ممارسة استخدام الدوال",
+    "dros": [
+     "ممارسة استخدام الدوال"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "الدوال الجاهزة بترجع قيمة.",
+     "تقدر تخزنها في متغير.",
+     "<code>Math.abs</code> بتشيل الإشارة."
+    ],
+    "example": "let n = Math.abs(-7);\nconsole.log(n);",
+    "task": "اطبع Math.abs(-3) + 1.",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "4",
+    "hints": [
+     "abs(-3) = 3.",
+     "console.log(Math.abs(-3) + 1);"
+    ]
+   },
+   {
+    "id": "jsr12c",
+    "ch": 12,
+    "title": "ما هي الدالة؟ (٢)",
+    "dros": [
+     "ما هي الدالة؟ (٢)"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "الدالة اللي بتعملها بنفسك بتتعرف بـ <code>function</code>.",
+     "بترجع قيمة بـ <code>return</code>.",
+     "لازم تتنادى بعد التعريف."
+    ],
+    "example": "function add(a, b) {\n  return a + b;\n}\nconsole.log(add(2, 3));",
+    "task": "اعمل دالة اسمها sub ترجع الفرق، واطبع sub(9, 4).",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "5",
+    "hints": [
+     "return a - b.",
+     "function sub(a, b) {\n  return a - b;\n}\nconsole.log(sub(9, 4));"
+    ]
+   },
+   {
+    "id": "jsr12d",
+    "ch": 12,
+    "title": "ممارسة استخدام الدوال (2)",
+    "dros": [
+     "ممارسة استخدام الدوال (2)"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "الوسائط بتتكتب بين الأقواس.",
+     "الدالة ممكن ترجع نص.",
+     "الترتيب مهم."
+    ],
+    "example": "function greet(name) {\n  return \"أهلاً \" + name;\n}\nconsole.log(greet(\"علي\"));",
+    "task": "اعمل دالة اسمها double ترجع ضعف الرقم، واطبع double(7).",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "14",
+    "hints": [
+     "return n * 2.",
+     "function double(n) {\n  return n * 2;\n}\nconsole.log(double(7));"
+    ]
+   },
+   {
+    "id": "jsr12e",
+    "ch": 12,
+    "title": "ممارسة استخدام الدوال (٣)",
+    "dros": [
      "ممارسة استخدام الدوال (٣)"
     ],
     "emoji": "📘",
     "lang": "js",
     "xp": 10,
     "intro": [
-     "الدالة مجموعة أوامر ليها اسم، بتكتبها مرة وتستدعيها كل ما تحتاجها — بدل ما تكرر نفس الكود.",
-     "بنعرّفها بكلمة <code>function</code> ثم الاسم ثم قوسين ثم الكود بين قوسين مجعّدين، وبنستدعيها بكتابة اسمها وقوسين."
+     "ممكن الدالة تطبع بدل ما ترجع.",
+     "الدالة اللي مش بترجع بترجع undefined.",
+     "الأفضل ترجع القيمة."
     ],
-    "example": "function greet() {\n  console.log(\"أهلاً\");\n}\ngreet();\ngreet();",
-    "task": "اعمل دالة اسمها <b>greet</b> تطبع <b>أهلاً</b>، واستدعيها مرتين",
-    "starter": "function greet() {\n}\n",
+    "example": "function show(n) {\n  console.log(\"الرقم: \" + n);\n}\nshow(5);",
+    "task": "اعمل دالة اسمها square تطبع مربع الرقم، وناديها على 4.",
+    "starter": "// اكتب الحل هنا\n",
     "mode": "output",
-    "expected": "أهلاً\nأهلاً",
+    "expected": "16",
     "hints": [
-     "التعريف الأول، وبعدين الاستدعاء greet();",
-     "function greet() {\n  console.log(\"أهلاً\");\n}\ngreet();\ngreet();"
+     "الطباعة جوه الدالة.",
+     "function square(n) {\n  console.log(n * n);\n}\nsquare(4);"
+    ]
+   },
+   {
+    "id": "jsr12f",
+    "ch": 12,
+    "title": "مراجعة",
+    "dros": [
+     "مراجعة"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "الدالة بتجمع منطق متكرر.",
+     "return بترجع وprint/console.log بتطبع.",
+     "الوسائط بتدخل القيم."
+    ],
+    "example": "function avg(a, b) {\n  return (a + b) / 2;\n}\nconsole.log(avg(10, 20));",
+    "task": "اعمل دالة اسمها area ترجع مساحة مستطيل، واطبع area(4, 5).",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "20",
+    "hints": [
+     "return w * h.",
+     "function area(w, h) {\n  return w * h;\n}\nconsole.log(area(4, 5));"
     ]
    }
   ]
@@ -1220,28 +1368,126 @@ window.UNITS = [
    {
     "id": "jsc13",
     "ch": 13,
-    "title": "الدالة (2)",
+    "title": "مراجعة الدوال",
     "dros": [
-     "مراجعة الدوال",
-     "قطع الكسر",
-     "كيفية إنشاء أعداد عشوائية",
+     "مراجعة الدوال"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "الدالة بتتعرف بـ function وترجع بـ return.",
+     "الوسائط بين أقواس.",
+     "النداء بالاسم والأقواس."
+    ],
+    "example": "function mult(a, b) {\n  return a * b;\n}\nconsole.log(mult(6, 7));",
+    "task": "اعمل دالة ترجع مجموع 3 أرقام، واطبعها على (1, 2, 3).",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "6",
+    "hints": [
+     "3 وسائط.",
+     "function total(a, b, c) {\n  return a + b + c;\n}\nconsole.log(total(1, 2, 3));"
+    ]
+   },
+   {
+    "id": "jsr13b",
+    "ch": 13,
+    "title": "قطع الكسر",
+    "dros": [
+     "قطع الكسر"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "<code>Math.floor</code> بتنزل لأقرب صحيح تحت.",
+     "<code>Math.ceil</code> بتطلع لأقرب صحيح فوق.",
+     "<code>Math.round</code> بتقرب لأقرب صحيح."
+    ],
+    "example": "console.log(Math.floor(4.9));\nconsole.log(Math.ceil(4.1));\nconsole.log(Math.round(4.5));",
+    "task": "اطبع Math.floor(7.8).",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "7",
+    "hints": [
+     "floor بتنزل.",
+     "console.log(Math.floor(7.8));"
+    ]
+   },
+   {
+    "id": "jsr13c",
+    "ch": 13,
+    "title": "كيفية إنشاء أعداد عشوائية",
+    "dros": [
+     "كيفية إنشاء أعداد عشوائية"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "<code>Math.random()</code> بترجع رقم من 0 لأقل من 1.",
+     "للحصول على رقم من 1 لـ 6: <code>Math.floor(Math.random() * 6) + 1</code>.",
+     "العشوائي بيتغير في كل تشغيل."
+    ],
+    "example": "let n = Math.floor(Math.random() * 10) + 1;\nconsole.log(n >= 1 && n <= 10);",
+    "task": "اطبع نتيجة true/false: هل رقم عشوائي من 1 لـ 6 بين 1 و6؟",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "true",
+    "hints": [
+     "الشرط دايمًا true.",
+     "let n = Math.floor(Math.random() * 6) + 1;\nconsole.log(n >= 1 && n <= 6);"
+    ]
+   },
+   {
+    "id": "jsr13d",
+    "ch": 13,
+    "title": "تدريب على استخدام الدوال",
+    "dros": [
      "تدريب على استخدام الدوال"
     ],
     "emoji": "📘",
     "lang": "js",
     "xp": 10,
     "intro": [
-     "الدالة تقدر تاخد قيم من بره اسمها «معاملات»، وبترجّع نتيجة بكلمة <code>return</code>.",
-     "المعاملات بتتكتب بين القوسين وقت التعريف، والقيم بتتبعت وقت الاستدعاء."
+     "تقدر تدمج دوال جوه بعض.",
+     "الترتيب من الداخل للخارج.",
+     "<code>parseInt</code> بتحول النص لرقم صحيح."
     ],
-    "example": "function add(a, b) {\n  return a + b;\n}\nconsole.log(add(3, 4));",
-    "task": "اعمل دالة <b>add</b> بتجمع رقمين وترجّعهم، واطبع ناتج <b>add(3, 4)</b>",
-    "starter": "function add(a, b) {\n}\n",
+    "example": "console.log(parseInt(\"42\") + 8);",
+    "task": "اطبع parseInt(\"7\") × 3.",
+    "starter": "// اكتب الحل هنا\n",
     "mode": "output",
-    "expected": "7",
+    "expected": "21",
     "hints": [
-     "استخدم return a + b;",
-     "function add(a, b) {\n  return a + b;\n}\nconsole.log(add(3, 4));"
+     "parseInt بتحول النص.",
+     "console.log(parseInt(\"7\") * 3);"
+    ]
+   },
+   {
+    "id": "jsr13e",
+    "ch": 13,
+    "title": "مراجعة",
+    "dros": [
+     "مراجعة"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "الدوال الجاهزة بتوفر وقت.",
+     "Math فيها floor وrandom وmax.",
+     "parseInt بتحول النص لرقم."
+    ],
+    "example": "console.log(Math.max(Math.floor(4.9), 3));",
+    "task": "اطبع Math.min(5, 2) + Math.max(1, 4).",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "6",
+    "hints": [
+     "2 + 4 = 6.",
+     "console.log(Math.min(5, 2) + Math.max(1, 4));"
     ]
    }
   ]
@@ -1256,25 +1502,51 @@ window.UNITS = [
    {
     "id": "jsc14",
     "ch": 14,
-    "title": "مراجعة الفهم",
+    "title": "مراجعة من الفصلين 12 إلى 13",
     "dros": [
      "مراجعة من الفصلين 12 إلى 13"
     ],
-    "emoji": "🔁",
+    "emoji": "📘",
     "lang": "js",
     "xp": 10,
     "intro": [
-     "مراجعة الفصول من 12 لـ 13: افتكر أهم حاجة في كل فصل، وبعدين حلّ التمرين ده لوحدك.",
-     "لو نسيت فكرة، ارجع للفصل بتاعها الأول، وبعدها اكتب الحل هنا وشغّله."
+     "المراجعة بتجمع الدوال والعشوائي والتقريب.",
+     "الدالة بترجع قيمة.",
+     "Math.floor مع random بتديك رقم صحيح."
     ],
-    "example": "function add(a, b) {\n  return a + b;\n}\nconsole.log(add(3, 4));",
-    "task": "مراجعة: اعمل دالة <b>add</b> بتجمع رقمين وترجّعهم، واطبع ناتج <b>add(3, 4)</b>",
-    "starter": "function add(a, b) {\n}\n",
+    "example": "function dice() {\n  return Math.floor(Math.random() * 6) + 1;\n}\nlet n = dice();\nconsole.log(n >= 1 && n <= 6);",
+    "task": "اعمل دالة ترجع مربع الرقم واطبع نتيجتها على 5.",
+    "starter": "// اكتب الحل هنا\n",
     "mode": "output",
-    "expected": "7",
+    "expected": "25",
     "hints": [
-     "استخدم return a + b;",
-     "function add(a, b) {\n  return a + b;\n}\nconsole.log(add(3, 4));"
+     "25.",
+     "function square(n) {\n  return n * n;\n}\nconsole.log(square(5));"
+    ]
+   },
+   {
+    "id": "jsr14b",
+    "ch": 14,
+    "title": "اختبار منتصف الطريق",
+    "dros": [
+     "اختبار منتصف الطريق"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "الاختبار بيسأل في الدوال والحساب.",
+     "رجع القيمة بـ return.",
+     "النداء بعد التعريف."
+    ],
+    "example": "function half(n) {\n  return n / 2;\n}\nconsole.log(half(20));",
+    "task": "اعمل دالة ترجع ضعف الرقم واطبعها على 9.",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "18",
+    "hints": [
+     "18.",
+     "function double(n) {\n  return n * 2;\n}\nconsole.log(double(9));"
     ]
    }
   ]
