@@ -45,9 +45,9 @@ window.Q_LESSONS = {
 "x": "يمكنكما صنع الألعاب عن طريق <b>البرمجة</b> على الكمبيوتر.\nلقد صنعت ألعابًا بنفسي، وسأريكما كيف!"
 },
 {
-"k": "sup",
+"k": "apps",
 "title": "لعبة الثعبان",
-"img": "vio-celebrate.png"
+"games": true
 },
 {
 "w": "s",
@@ -70,9 +70,9 @@ window.Q_LESSONS = {
 "x": "هل تعرفان المقهى الذي افتُتح مؤخرًا أمام المحطة؟ في الحقيقة، أنا الذي صممت موقع ذلك المقهى!"
 },
 {
-"k": "sup",
+"k": "apps",
 "title": "قائمة المقهى",
-"img": "vio-idea.png"
+"games": false
 },
 {
 "w": "s",
@@ -83,9 +83,9 @@ window.Q_LESSONS = {
 "x": "من الرائع أن يكون لديك شيء ترغب في صنعه!\nفعندما تتعلم البرمجة، يمكنك صنع أشياء كهذه."
 },
 {
-"k": "sup",
+"k": "apps",
 "title": "تطبيق الدردشة",
-"img": "vio-idea.png"
+"games": false
 },
 {
 "w": "s",
@@ -7646,7 +7646,7 @@ window.Q_LESSONS = {
 ],
 "model": "console.log(Math.random());",
 "lang": "javascript",
-"out": "0.4393764204427373"
+"out": "0.11906182033038393"
 },
 {
 "text": "أدخل البرنامج كما يلي.\n\n<code>Math.random() >= 0.5</code>",
@@ -7656,7 +7656,7 @@ window.Q_LESSONS = {
 ],
 "model": "if (Math.random() >= 0.5) {\n  console.log(\"Lucky today\");\n} else {\n  console.log(\"Unlucky today\");\n}",
 "lang": "javascript",
-"out": "Unlucky today"
+"out": "Lucky today"
 }
 ],
 "codes": [
@@ -7782,7 +7782,7 @@ window.Q_LESSONS = {
 ],
 "model": "console.log(Math.random());",
 "lang": "javascript",
-"out": "0.37236215946888485"
+"out": "0.5710957358209576"
 },
 {
 "text": "أنشئ برنامجك كما يلي.\n\n<code>console.log(Math.random() * 10);</code>",
@@ -7792,7 +7792,7 @@ window.Q_LESSONS = {
 ],
 "model": "console.log(Math.random() * 10);",
 "lang": "javascript",
-"out": "1.384905451266616"
+"out": "5.812399840649329"
 },
 {
 "text": "أنشئ برنامجك كما يلي.\n\n<code>console.log(Math.floor(Math.random() * 10));</code>\n",
@@ -7802,7 +7802,7 @@ window.Q_LESSONS = {
 ],
 "model": "console.log(Math.floor(Math.random() * 10));",
 "lang": "javascript",
-"out": "0"
+"out": "6"
 }
 ],
 "codes": [],
@@ -7990,7 +7990,7 @@ window.Q_LESSONS = {
 ],
 "model": "console.log(Math.random());",
 "lang": "javascript",
-"out": "0.8297817816098432"
+"out": "0.2696709101281627"
 },
 {
 "text": "أنشئ دالة بحيث عند تمرير المبلغ الكلي لها تُرجع القيمة مقسومة على 4.\n\nأنشئ البرنامج كما يلي:\n(1) أنشئ دالة باسم ‎<b>split4</b> واسم وسيطها ‎<b>total</b>.\n(2) صرّح عن متغير باسم ‎<b>result</b> وأسند إليه المعادلة ‎<b>total</b> / 4.\n(3) أرجع قيمة المتغير <b>‎</b>result.\n(4) مرّر الوسيط <b>1200</b> إلى الدالة ‎<b>split4</b> وأخرج النتيجة في الـ console.",
