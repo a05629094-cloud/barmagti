@@ -1561,29 +1561,151 @@ window.UNITS = [
    {
     "id": "jsc15",
     "ch": 15,
-    "title": "الأنواع",
+    "title": "إسناد الأحرف",
     "dros": [
-     "إسناد الأحرف",
-     "أنواع البيانات",
-     "تحديد النوع",
-     "مقارنة القيم والأنواع",
+     "إسناد الأحرف"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "النص بيتكتب بين علامتي تنصيص مفردة أو مزدوجة.",
+     "تقدر تلزق نصوص بـ +.",
+     "النص الطويل ممكن يتقسم على أكتر من سطر بـ +."
+    ],
+    "example": "let first = \"علي\";\nlet last = \"أحمد\";\nconsole.log(first + \" \" + last);",
+    "task": "اعمل متغيرين a = \"برمجها\" و b = \"صح\" واطبعهم بينهم مسافة.",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "برمجها صح",
+    "hints": [
+     "a + \" \" + b.",
+     "let a = \"برمجها\";\nlet b = \"صح\";\nconsole.log(a + \" \" + b);"
+    ]
+   },
+   {
+    "id": "jsr15b",
+    "ch": 15,
+    "title": "أنواع البيانات",
+    "dros": [
+     "أنواع البيانات"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "الأنواع الأساسية: number وstring وboolean.",
+     "<code>typeof</code> بتقولك النوع.",
+     "النوع بيفرق في المقارنة."
+    ],
+    "example": "console.log(typeof 15);\nconsole.log(typeof \"15\");\nconsole.log(typeof true);",
+    "task": "اطبع نوع القيمة 3.5.",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "number",
+    "hints": [
+     "كل الأرقام number.",
+     "console.log(typeof 3.5);"
+    ]
+   },
+   {
+    "id": "jsr15c",
+    "ch": 15,
+    "title": "تحديد النوع",
+    "dros": [
+     "تحديد النوع"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "<code>typeof</code> بترجع نص فيه اسم النوع.",
+     "ممكن تخزنها في متغير.",
+     "بتساعدك تعرف سبب الأخطاء."
+    ],
+    "example": "let t = typeof \"مرحبا\";\nconsole.log(t);",
+    "task": "اطبع نوع القيمة false.",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "boolean",
+    "hints": [
+     "boolean.",
+     "console.log(typeof false);"
+    ]
+   },
+   {
+    "id": "jsr15d",
+    "ch": 15,
+    "title": "مقارنة القيم والأنواع",
+    "dros": [
+     "مقارنة القيم والأنواع"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "<code>==</code> بتقارن القيمة بعد التحويل.",
+     "<code>===</code> بتقارن القيمة والنوع مع بعض.",
+     "الأفضل تستخدم ===."
+    ],
+    "example": "console.log(5 == \"5\");\nconsole.log(5 === \"5\");",
+    "task": "اطبع نتيجة 0 == \"0\" ونتيجة 0 === \"0\".",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "true\nfalse",
+    "hints": [
+     "الأولى true والتانية false.",
+     "console.log(0 == \"0\");\nconsole.log(0 === \"0\");"
+    ]
+   },
+   {
+    "id": "jsr15e",
+    "ch": 15,
+    "title": "التحويل بين الأنواع",
+    "dros": [
      "التحويل بين الأنواع"
     ],
     "emoji": "📘",
     "lang": "js",
     "xp": 10,
     "intro": [
-     "في جافاسكريبت أنواع للقيم: رقم <code>number</code>، نص <code>string</code>، منطقي <code>boolean</code>، و<code>undefined</code> لما القيمة مش موجودة.",
-     "<code>typeof</code> بيقولك نوع القيمة، و<code>Number()</code> و<code>String()</code> بيحولوا بين الأنواع."
+     "<code>Number()</code> بتحول النص لرقم.",
+     "<code>String()</code> بتحول الرقم لنص.",
+     "<code>parseInt</code> بتاخد الجزء الصحيح."
     ],
-    "example": "console.log(typeof 5);\nconsole.log(typeof \"5\");\nconsole.log(Number(\"5\") + 1);",
-    "task": "اطبع نوع الرقم <b>5</b>، ونوع النص <b>\"5\"</b>، وناتج <b>Number(\"5\") + 1</b>",
-    "starter": "console.log(typeof 5);\n\n",
+    "example": "console.log(Number(\"42\") + 8);\nconsole.log(String(42) + 8);",
+    "task": "اطبع Number(\"10\") × 2.",
+    "starter": "// اكتب الحل هنا\n",
     "mode": "output",
-    "expected": "number\nstring\n6",
+    "expected": "20",
     "hints": [
-     "typeof بيتكتب قبل القيمة أو المتغيّر.",
-     "console.log(typeof 5);\nconsole.log(typeof \"5\");\nconsole.log(Number(\"5\") + 1);"
+     "Number بتحول النص.",
+     "console.log(Number(\"10\") * 2);"
+    ]
+   },
+   {
+    "id": "jsr15f",
+    "ch": 15,
+    "title": "مراجعة",
+    "dros": [
+     "مراجعة"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "الأنواع: number وstring وboolean.",
+     "=== بيفرق عن ==.",
+     "التحويل بيغير النوع."
+    ],
+    "example": "let x = Number(\"5\");\nconsole.log(typeof x);\nconsole.log(x + 1);",
+    "task": "اطبع String(7) + 3.",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "73",
+    "hints": [
+     "الناتج 73 كنص.",
+     "console.log(String(7) + 3);"
     ]
    }
   ]
@@ -1598,29 +1720,151 @@ window.UNITS = [
    {
     "id": "jsc16",
     "ch": 16,
-    "title": "المصفوفة",
+    "title": "ما هي المصفوفة؟",
     "dros": [
-     "ما هي المصفوفة؟",
-     "ممارسة المصفوفات (1)",
-     "المصفوفات وجمل for",
-     "ممارسة المصفوفات (2)",
+     "ما هي المصفوفة؟"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "المصفوفة بتخزن أكتر من قيمة في متغير واحد.",
+     "بتتكتب بين أقواس مربعة.",
+     "الفهرس يبدأ من 0."
+    ],
+    "example": "let nums = [10, 20, 30];\nconsole.log(nums[0]);\nconsole.log(nums[2]);",
+    "task": "اعمل مصفوفة فيها \"أ\" و\"ب\" واطبع أول عنصر.",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "أ",
+    "hints": [
+     "الفهرس 0.",
+     "let items = [\"أ\", \"ب\"];\nconsole.log(items[0]);"
+    ]
+   },
+   {
+    "id": "jsr16b",
+    "ch": 16,
+    "title": "ممارسة المصفوفات (1)",
+    "dros": [
+     "ممارسة المصفوفات (1)"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "ممكن تعدل عنصر بفهرسه.",
+     "<code>push</code> بتضيف في الآخر.",
+     "المصفوفة بتحفظ الترتيب."
+    ],
+    "example": "let nums = [1, 2, 3];\nnums.push(4);\nconsole.log(nums);",
+    "task": "اعمل مصفوفة [5, 6] وزوّد عليها 7 واطبعها.",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "[ 5, 6, 7 ]",
+    "hints": [
+     "push.",
+     "let nums = [5, 6];\nnums.push(7);\nconsole.log(nums);"
+    ]
+   },
+   {
+    "id": "jsr16c",
+    "ch": 16,
+    "title": "المصفوفات وجمل for",
+    "dros": [
+     "المصفوفات وجمل for"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "<code>for (let x of list)</code> بيلف على العناصر.",
+     "أو بـ for عادية على الفهارس.",
+     "اللي جوه الحلقة بيتنفذ لكل عنصر."
+    ],
+    "example": "let nums = [2, 4, 6];\nfor (let n of nums) {\n  console.log(n);\n}",
+    "task": "اطبع كل عنصر في [\"أ\", \"ب\"] في سطر.",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "أ\nب",
+    "hints": [
+     "for of.",
+     "let items = [\"أ\", \"ب\"];\nfor (let x of items) {\n  console.log(x);\n}"
+    ]
+   },
+   {
+    "id": "jsr16d",
+    "ch": 16,
+    "title": "ممارسة المصفوفات (2)",
+    "dros": [
+     "ممارسة المصفوفات (2)"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "ممكن تجمع العناصر في متغير.",
+     "وممكن تضرب كل عنصر في رقم.",
+     "الحلقة بتشتغل على أي طول."
+    ],
+    "example": "let nums = [1, 2, 3];\nlet total = 0;\nfor (let n of nums) {\n  total += n;\n}\nconsole.log(total);",
+    "task": "اعمل [2, 4, 6] واطبع كل عنصر مضروب في 2.",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "4\n8\n12",
+    "hints": [
+     "n * 2 جوه الحلقة.",
+     "let nums = [2, 4, 6];\nfor (let n of nums) {\n  console.log(n * 2);\n}"
+    ]
+   },
+   {
+    "id": "jsr16e",
+    "ch": 16,
+    "title": "طول المصفوفة",
+    "dros": [
      "طول المصفوفة"
     ],
     "emoji": "📘",
     "lang": "js",
     "xp": 10,
     "intro": [
-     "المصفوفة (Array) بتحفظ كذا قيمة في متغيّر واحد، وبتتكتب بين قوسين مربعين وبينهم فاصلة.",
-     "كل عنصر ليه رقم مكان (index) يبدأ من <b>0</b>، و<code>length</code> بيقولك عدد العناصر."
+     "<code>nums.length</code> بترجع عدد العناصر.",
+     "آخر فهرس = length - 1.",
+     "ممكن تستخدمها في شرط الحلقة."
     ],
-    "example": "let fruits = [\"تفاح\", \"موز\", \"عنب\"];\nconsole.log(fruits[0]);\nconsole.log(fruits.length);",
-    "task": "اعمل مصفوفة <b>fruits</b> فيها <b>تفاح</b> و<b>موز</b> و<b>عنب</b>، واطبع أول عنصر وعدد العناصر",
-    "starter": "let fruits = [];\n",
+    "example": "let nums = [3, 6, 9];\nconsole.log(nums.length);\nconsole.log(nums[nums.length - 1]);",
+    "task": "اطبع طول المصفوفة [1, 2, 3, 4, 5].",
+    "starter": "// اكتب الحل هنا\n",
     "mode": "output",
-    "expected": "تفاح\n3",
+    "expected": "5",
     "hints": [
-     "أول عنصر رقمه 0 مش 1.",
-     "let fruits = [\"تفاح\", \"موز\", \"عنب\"];\nconsole.log(fruits[0]);\nconsole.log(fruits.length);"
+     "length.",
+     "let nums = [1, 2, 3, 4, 5];\nconsole.log(nums.length);"
+    ]
+   },
+   {
+    "id": "jsr16f",
+    "ch": 16,
+    "title": "مراجعة",
+    "dros": [
+     "مراجعة"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "المصفوفة بتخزن مجموعة قيم.",
+     "الفهرس من 0، وlength بترجع العدد.",
+     "for of بتلف على العناصر."
+    ],
+    "example": "let nums = [4, 8];\nnums[1] = 10;\nconsole.log(nums);\nconsole.log(nums.length);",
+    "task": "اعمل مصفوفة [1, 2] واطبع مجموع عناصرها.",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "3",
+    "hints": [
+     "3.",
+     "let nums = [1, 2];\nconsole.log(nums[0] + nums[1]);"
     ]
    }
   ]
@@ -1635,25 +1879,51 @@ window.UNITS = [
    {
     "id": "jsc17",
     "ch": 17,
-    "title": "مراجعة الفهم",
+    "title": "مراجعة من 15 إلى 16",
     "dros": [
      "مراجعة من 15 إلى 16"
     ],
-    "emoji": "🔁",
+    "emoji": "📘",
     "lang": "js",
     "xp": 10,
     "intro": [
-     "مراجعة الفصول من 15 لـ 16: افتكر أهم حاجة في كل فصل، وبعدين حلّ التمرين ده لوحدك.",
-     "لو نسيت فكرة، ارجع للفصل بتاعها الأول، وبعدها اكتب الحل هنا وشغّله."
+     "المراجعة بتجمع الأنواع والمصفوفات.",
+     "=== بيفرق عن ==.",
+     "length والفهرس أساس المصفوفات."
     ],
-    "example": "let fruits = [\"تفاح\", \"موز\", \"عنب\"];\nconsole.log(fruits[0]);\nconsole.log(fruits.length);",
-    "task": "مراجعة: اعمل مصفوفة <b>fruits</b> فيها <b>تفاح</b> و<b>موز</b> و<b>عنب</b>، واطبع أول عنصر وعدد العناصر",
-    "starter": "let fruits = [];\n",
+    "example": "let arr = [5, 10, 15];\nlet total = 0;\nfor (let n of arr) {\n  total += n;\n}\nconsole.log(total);",
+    "task": "اجمع [1, 2, 3] واطبع الناتج.",
+    "starter": "// اكتب الحل هنا\n",
     "mode": "output",
-    "expected": "تفاح\n3",
+    "expected": "6",
     "hints": [
-     "أول عنصر رقمه 0 مش 1.",
-     "let fruits = [\"تفاح\", \"موز\", \"عنب\"];\nconsole.log(fruits[0]);\nconsole.log(fruits.length);"
+     "6.",
+     "let arr = [1, 2, 3];\nlet total = 0;\nfor (let n of arr) {\n  total += n;\n}\nconsole.log(total);"
+    ]
+   },
+   {
+    "id": "jsr17b",
+    "ch": 17,
+    "title": "اختبار منتصف الطريق",
+    "dros": [
+     "اختبار منتصف الطريق"
+    ],
+    "emoji": "📘",
+    "lang": "js",
+    "xp": 10,
+    "intro": [
+     "الاختبار بيسأل في المصفوفات والأنواع.",
+     "عدد العناصر بـ length.",
+     "الفهرس يبدأ من 0."
+    ],
+    "example": "let arr = [\"أ\", \"ب\", \"ج\"];\nconsole.log(arr[1]);\nconsole.log(arr.length);",
+    "task": "اعمل مصفوفة [7, 8] واطبع آخر عنصر.",
+    "starter": "// اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "8",
+    "hints": [
+     "آخر فهرس 1.",
+     "let arr = [7, 8];\nconsole.log(arr[1]);"
     ]
    }
   ]
