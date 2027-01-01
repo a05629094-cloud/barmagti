@@ -83,7 +83,7 @@
         '<div class="qc-name">' + esc(c.title) + "</div>" +
         '<div class="qc-win a">' + codeWin(code) + "</div>" +
         '<div class="qc-win b">' + codeWin(code2) + "</div>" +
-        '<img class="qc-av" src="vio-avatar.png" alt="">' +
+        '<img class="qc-av" src="vio-wave.png" alt="">' +
         "</button>";
     }).join("");
   };
@@ -205,7 +205,7 @@
       '<div class="qch-band"><span class="qch-dm">' + chDm + "</span>" +
       '<span class="qch-t">' + chLabel + "</span></div>" +
       '<div class="qch-desc"><div class="qch-txt">دعنا نتعلم ' + esc(uTitle) + " في " + esc(c.title) + ".</div>" +
-      '<img class="qch-av" src="vio-avatar.png" alt=""></div></div>';
+      '<img class="qch-av" src="vio-wave.png" alt=""></div></div>';
 
     var chapDone = isDone(l.id);
     var chapLocked = curIdx > 0 && !isDone(tLessons[curIdx - 1].lesson.id) && !chapDone;
