@@ -216,7 +216,7 @@
 
     /* ٣) محرر الأكواد: الكيبورد + الحشرة + بلوكات الكود */
     if (editorPage && !editorPage.querySelector(".td3b-strip.on-editor")) {
-      placeOn(editorPage, "on-editor", [take(langsStrip, ".td3-kb"), bug3d(), take(langsStrip, ".td3-blocks")]);
+      placeOn(editorPage, "on-editor", [bug3d(), take(langsStrip, ".td3-blocks")]);
     }
 
     /* ٤) الكتب: الموبايل + الأصفار والواحدات */
