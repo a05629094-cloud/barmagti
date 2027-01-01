@@ -91,6 +91,28 @@
 
   var Q = window.Q_LESSONS || {};
 
+  /* برامج علي الحقيقية — أيقوناتها من أصلان ستور */
+  var APPS = [
+    { k: "wird", n: "وِرد", u: "https://wird-islam.pages.dev/", i: "icon-wird.png" },
+    { k: "derasaty", n: "دراستي", u: "https://derasaty.pages.dev/", i: "icon-derasaty.png" },
+    { k: "violingo", n: "ڤيولينجو", u: "https://violingo.pages.dev/", i: "icon-violingo.png" },
+    { k: "aslan", n: "أصلان ستور", u: "https://aslan-store.pages.dev/", i: "icon-aslan.png" },
+    { k: "modaty", n: "موداتي", u: "https://modaty.pages.dev/", i: "icon-modaty.png" },
+    { k: "targemo", n: "ترجمو", u: "https://targemo.pages.dev/", i: "icon-targemo.png" },
+    { k: "melfy", n: "ملفي", u: "https://melfy.pages.dev/", i: "icon-melfy.png" },
+    { k: "matbakhy", n: "مطبخي", u: "https://matbakhy-app.pages.dev/", i: "icon-matbakhy.png" },
+    { k: "tamrini", n: "تمريني", u: "https://tamrini-app.pages.dev/", i: "icon-tamrini.png" }
+  ];
+  function appGrid(games) {
+    var list = APPS.slice();
+    if (games) {
+      list.sort(function (a, b) { return (b.k === "modaty" ? 1 : 0) - (a.k === "modaty" ? 1 : 0); });
+    }
+    return '<div class="ls-apps">' + list.map(function (a) {
+      return '<a class="ls-app" href="' + a.u + '" target="_blank" rel="noopener"><img src="' + a.i + '" alt="' + a.n + '"><span>' + a.n + "</span></a>";
+    }).join("") + "</div>";
+  }
+
   function bubbleRich(who, html) {
     var isT = who === "t";
     return '<div class="ls-bub ' + (isT ? "t" : "s") + '">' +
@@ -127,6 +149,7 @@
 
     var dlg = (d.dlg || []).map(function (it) {
       if (it.w) return bubbleRich(it.w, rich(it.x));
+      if (it.k === "apps") return '<div class="ls-supcard"><div class="ls-h">' + rich(it.title || "") + "</div>" + appGrid(it.games) + "</div>";
       if (it.k === "sup") return '<div class="ls-supcard"><img class="ls-vio sm" src="' + esc(it.img || "vio-read.png") + '" alt="فيو"><div class="ls-h">' + rich(it.title || "") + "</div></div>";
       if (it.k === "code") return '<div class="ls-code"><pre>' + esc(it.code) + "</pre></div>";
       if (it.k === "q") return qCard(it.q, "lsQx" + (it.q.text || "").length + "x" + (it.q.opts || []).length);
