@@ -933,3 +933,41 @@ body:has(#page-lesson-view.active) main,body:has(#page-exam.active) main{padding
 .ls-vio{display:block;width:120px;height:auto;margin:4px auto 10px}
 .ls-vio.sm{width:96px;margin:0 0 8px auto}
 @media(max-width:700px){.qpick .qc-av{width:84px!important;right:8px!important;bottom:6px!important}.ls-vio{width:96px}}
+
+/* ===== رجوع ألوان «برمجها صح» الأصلية (نيفي + ذهبي + كريمي) بدل رمادي كيرو ===== */
+:root{--kq-band:#141F3D;--kq-grey:#141F3D;--kq-panel:#eef1f7;--kq-page:#F8F5EC;--kq-active:#28367f;--kq-rev:#eef2fb;--kq-line:#e2e6ee}
+body{background:#F8F5EC!important}
+/* شريط علوي نيفي */
+.qx-top,.qkq-top{background:#141F3D!important;border-bottom:1px solid #0c1429!important}
+.qx-crumb,.qkq-top .crumb{color:#cfd8ee!important}
+.qx-r .nm{color:#fff!important}
+.qx-r .lang,.qkq-top .r .lang{color:#c7d2e8!important;border-inline-start-color:#3a4666!important}
+.qx-chip{background:#C89B45!important;color:#141F3D!important}
+.qx-steps .ls-stepdot{background:#2b3a5c!important;color:#cfd8ee!important;border-color:#3d5177!important}
+.qx-steps .ls-stepdot.done{background:#C89B45!important;color:#141F3D!important;border-color:#C89B45!important}
+.qx-steps .ls-stepdot.now{background:#ffd07a!important;color:#141F3D!important;border-color:#ffd07a!important}
+/* صفحات */
+#page-lesson-view,.qflowmode{background:#F8F5EC!important}
+#page-lesson-view.active,#page-exam{background:#F8F5EC!important}
+/* كروت الدرس */
+.ls-card{background:#fff!important;border:1px solid #e6dfcd!important;box-shadow:0 2px 8px rgba(20,31,61,.07)!important}
+.ls-h{color:#141F3D!important}
+.ls-sub,.ls-card .muted{color:#6b6a63!important}
+.ls-card .btn{background:#fff!important;border:1px solid #d9d3c4!important;color:#1a195b!important}
+.ls-card .btn.primary,.btn.primary{background:#1a195b!important;border-color:#1a195b!important;color:#fff!important}
+.ls-bub .ls-msg{background:#fff!important;border-color:#e6dfcd!important;color:#2a2f3a!important}
+.ls-bub.s .ls-msg{background:#eef2fb!important;border-color:#d8e0f0!important}
+.ls-who{color:#1a195b!important}
+.ls-opt{background:#fff!important;border-color:#d9d3c4!important;color:#2a2f3a!important}
+.ls-code,.ex-code,.ex-opt.codeopt{background:#141F3D!important;border-color:#141F3D!important}
+.ls-code pre,.ex-code pre,.ex-opt.codeopt pre{color:#e9e9e9!important}
+.ls-out,.ls-console,.ls-task{background:#fbf9f3!important;border-color:#e6dfcd!important;color:#2a2f3a!important}
+/* شاشة الفصل والاختبار */
+.qchead2{background:#fff!important;border-color:#e2e6ee!important}
+.qchead2 .qch-band{background:#141F3D!important}
+.qrow,.qrow.reviewrow{background:#fff!important;border-color:#e2e6ee!important}
+.ex-head,.ex-card{background:#fff!important;border-color:#e6dfcd!important}
+.ex-title{color:#141F3D!important}
+.ex-opt{background:#fff!important;border-color:#d9d3c4!important;color:#2a2f3a!important}
+.qwrap{background:#F8F5EC!important}
+.qside{background:#fff!important;border-inline-start-color:#e2e6ee!important}
