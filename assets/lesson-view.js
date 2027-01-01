@@ -34,6 +34,9 @@
   }
 
   function objectives(l) {
+    if (l.dros && l.dros.length > 1) return l.dros.slice(0, 6);
+    var intro = (l.intro || []).map(plain).filter(Boolean);
+    if (intro.length) return intro.slice(0, 6);
     if (l.dros && l.dros.length) return l.dros.slice(0, 6);
     return [l.title];
   }
