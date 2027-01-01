@@ -1079,3 +1079,9 @@ h1,h2,h3,.hero h1,.hero p,.hero em{color:var(--dk-text)!important}
 .ls-apps{width:100%!important;grid-template-columns:repeat(auto-fill,minmax(78px,1fr))!important}
 .ls-app{min-width:0}
 .ls-app span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+/* الأزرار العايمة: ثابتة في كل الصفحات وفوق أي حاجة */
+.lesson-tools{position:fixed!important;left:14px!important;top:42%!important;z-index:60!important;display:flex!important;flex-direction:column;gap:8px}
+.lesson-tools .floattool{width:46px;height:46px;border-radius:13px;font-size:20px;display:flex;align-items:center;justify-content:center}
+@media(max-width:520px){.lesson-tools{left:10px!important;top:auto!important;bottom:16px!important;flex-direction:row!important}}
+/* صورة فيو في الحوار: تبان كاملة (العين بلونها الأصلي) بدل ما تتقص */
+.ls-ava img,.ls-ava img.ls-owl{object-fit:contain!important;object-position:center!important;border-radius:50%!important;background:transparent!important}
