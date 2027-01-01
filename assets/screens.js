@@ -86,7 +86,35 @@
         '<img class="qc-av" src="vio-wave.png" alt="">' +
         "</button>";
     }).join("");
+    renderPickUnits();
   };
+
+  /* ---------- محتوى الصفحة: فصول كل لغة تحت الكارتين (نفس ألوان التصميم) ---------- */
+  function renderPickUnits() {
+    var body = document.querySelector(".qp-body");
+    if (!body) return;
+    var old = body.querySelector(".qp-units");
+    if (old) old.parentNode.removeChild(old);
+    var wrap = document.createElement("div");
+    wrap.className = "qp-units";
+    wrap.innerHTML = COURSES.map(function (c) {
+      var units = c.units || [];
+      var lessons = units.reduce(function (n, u) { return n + ((u.lessons || []).length); }, 0);
+      var rows = units.map(function (u, i) {
+        return '<button class="qpu-item" onclick="sharhOpenCourse(\'' + c.id + '\');sharhOpenUnit(' + i + ')">' +
+          '<span class="qpu-n">' + (i + 1) + '</span>' +
+          '<span class="qpu-t">' + esc(u.title || "") + '</span>' +
+          '<span class="qpu-c">' + ((u.lessons || []).length) + '</span>' +
+          '</button>';
+      }).join("");
+      return '<div class="qpu-col ' + (isPy(c) ? "py" : "js") + '">' +
+        '<div class="qpu-head"><b>' + esc(c.title) + '</b>' +
+        '<span class="qpu-sum">' + units.length + ' فصل · ' + lessons + ' درس</span></div>' +
+        '<div class="qpu-list">' + rows + '</div>' +
+        '</div>';
+    }).join("");
+    body.appendChild(wrap);
+  }
 
   window.sharhOpenCourse = function (id) {
     state.course = id; state.unit = 0; state.term = 0; state.chosen = true;
