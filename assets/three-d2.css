@@ -1,5 +1,11 @@
 /* برمجها صح — ستة مجسّمات 3D جداد (CSS 3D + JS، من غير مكتبات) */
-.td3b-strip.on-lessons,.td3b-strip.on-editor,.td3b-strip.on-books,.td3b-strip.on-certs,.td3b-strip.on-exam{margin:30px 0 38px;gap:40px}
+.td3b-strip.on-lessons,.td3b-strip.on-editor,.td3b-strip.on-books,.td3b-strip.on-certs{margin:30px 0 38px;gap:40px}
+.td3b-strip.on-exam{flex-direction:column;align-items:center;gap:14px;margin:46px auto 26px;max-width:680px}
+.td3b-strip.on-exam .td3-editor{width:min(520px,92vw)}
+.td3b-cap{font-size:13px;color:#8fb0cd}
+.td3b-empty{margin:8px auto 40px;max-width:560px;text-align:center;font-size:13.5px;color:#9fb8ce;line-height:2;
+  background:#132339;border:1px solid #24374f;border-radius:16px;padding:26px 22px;min-height:150px;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px #0006}
 .td3-strip.on-home{gap:46px;margin:30px 0 40px}
 .td3-strip.on-home.pair{justify-content:center}
 .td3b-strip{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:30px;flex-wrap:wrap;margin:34px 0 34px;perspective:900px}

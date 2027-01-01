@@ -225,7 +225,22 @@
 
     /* المحرر الذاتي (من الستة الأصلية) — صفحة الامتحان، عشان مفيش صفحة تزيد عن عنصرين */
     if (exam && !exam.querySelector(".td3b-strip.on-exam")) {
-      placeOn(exam, "on-exam", [take(homeStrip, ".td3-editor")]);
+      var edStrip = strip("on-exam", [take(homeStrip, ".td3-editor")]);
+      edStrip.appendChild(el("div", "td3b-cap", "محرر بيكتب الكود لوحده"));
+      var host = document.getElementById("examHost");
+      if (host && host.parentNode) host.parentNode.insertBefore(edStrip, host);
+      else exam.appendChild(edStrip);
+      if (host) {
+        var hint = el("div", "td3b-empty", "مفيش امتحان مفتوح دلوقتي — افتح امتحان من صفحة الدروس.");
+        host.parentNode.insertBefore(hint, host.nextSibling);
+        var sync = function () {
+          var empty = !host.children.length && !(host.textContent || "").trim();
+          hint.style.display = empty ? "" : "none";
+          edStrip.style.display = empty ? "" : "none";
+        };
+        sync();
+        if ("MutationObserver" in window) new MutationObserver(sync).observe(host, { childList: true, subtree: true, characterData: true });
+      }
     }
     if (langsStrip && !langsStrip.children.length) langsStrip.style.display = "none";
   }
