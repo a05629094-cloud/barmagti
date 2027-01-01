@@ -288,6 +288,10 @@
         '<textarea class="ex-input code" id="exText" rows="8" placeholder="اكتب الكود هنا...">' + esc(saved && saved.text || "") + "</textarea>";
     }
 
+    var crE = document.getElementById("qxCrumbE");
+    if (crE) crE.textContent = "الصفحة الرئيسية › " + cur.def.title;
+    var lgE = document.getElementById("qxLangE");
+    if (lgE) lgE.textContent = /py/i.test(cur.lang || "") ? "Python" : "JavaScript";
     host.innerHTML =
       '<div class="ex-wrap">' +
         '<div class="ex-head">' +
