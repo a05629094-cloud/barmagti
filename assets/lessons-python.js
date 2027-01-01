@@ -1872,28 +1872,101 @@ window.PY_UNITS = [
    {
     "id": "pyc18",
     "ch": 18,
-    "title": "bool",
+    "title": "المتغيرات وقيم bool",
     "dros": [
-     "المتغيرات وقيم bool",
-     "إسناد قيم bool",
-     "مراجعة"
+     "المتغيرات وقيم bool"
     ],
-    "emoji": "🔘",
+    "emoji": "📘",
     "lang": "python",
     "xp": 10,
     "intro": [
-     "<code>True</code> و<code>False</code> قيم من غير تنصيص — لو حطيتهم بين علامتي تنصيص بقوا نص.",
-     "أي نص غير فاضي بيتعامل كـ True في الشرط.",
-     "القرار اللي هتحتاجه أكتر من مرة خزّنه في متغير."
+     "bool نوع بيانات قيمته True أو False بس.",
+     "المتغير ممكن يشيل قيمة bool.",
+     "المقارنة بترجع bool."
     ],
-    "example": "is_ready = True\nif is_ready:\n    print(\"جاهز\")\nelse:\n    print(\"مش جاهز\")",
-    "task": "متغير <code>logged = False</code> — اطبع <b>داخل</b> لو logged بـ True، وغير كده <b>برة</b>",
+    "example": "is_ready = True\nprint(is_ready)",
+    "task": "اعمل متغير is_open فيه False واطبعه.",
     "starter": "# اكتب الحل هنا\n",
     "mode": "output",
-    "expected": "برة",
+    "expected": "False",
     "hints": [
-     "if logged: مش محتاجة == True.",
-     "logged = False\nif logged:\n    print(\"داخل\")\nelse:\n    print(\"برة\")"
+     "False بحرف كبير.",
+     "is_open = False\nprint(is_open)"
+    ]
+   },
+   {
+    "id": "pyr18b",
+    "ch": 18,
+    "title": "bool",
+    "dros": [
+     "bool"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "<code>True</code> و<code>False</code> لازم أول حرف كابيتال.",
+     "<code>type(True)</code> بيرجع bool.",
+     "أي مقارنة ناتجها bool."
+    ],
+    "example": "print(5 > 3)\nprint(type(5 > 3))",
+    "task": "اطبع نوع القيمة True.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "<class 'bool'>",
+    "hints": [
+     "type(True).",
+     "print(type(True))"
+    ]
+   },
+   {
+    "id": "pyr18c",
+    "ch": 18,
+    "title": "إسناد قيم bool",
+    "dros": [
+     "إسناد قيم bool"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "ممكن تسند نتيجة مقارنة لمتغير.",
+     "القيمة بتتحسب مرة واحدة وقت الإسناد.",
+     "لو تغيرت الأرقام، المتغير مش بيتحدث لوحده."
+    ],
+    "example": "x = 10\ny = 5\nbigger = x > y\nprint(bigger)",
+    "task": "اعمل متغير ok يساوي 7 > 9 واطبعه.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "False",
+    "hints": [
+     "7 > 9 غلط يعني False.",
+     "ok = 7 > 9\nprint(ok)"
+    ]
+   },
+   {
+    "id": "pyr18d",
+    "ch": 18,
+    "title": "مراجعة",
+    "dros": [
+     "مراجعة"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "bool بيستخدم في الشروط.",
+     "<code>if</code> بتتعامل مع True وFalse.",
+     "and/or/not شغالين على bool."
+    ],
+    "example": "a = True\nb = False\nprint(a and b)\nprint(a or b)",
+    "task": "اطبع نتيجة not False.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "True",
+    "hints": [
+     "not بتعكس.",
+     "print(not False)"
     ]
    }
   ]
@@ -1908,28 +1981,76 @@ window.PY_UNITS = [
    {
     "id": "pyc19",
     "ch": 19,
-    "title": "الدوال (3)",
+    "title": "دوال جاهزة",
     "dros": [
-     "دوال جاهزة",
-     "مراجعة import",
-     "مراجعة"
+     "دوال جاهزة"
     ],
-    "emoji": "🎲",
+    "emoji": "📘",
     "lang": "python",
     "xp": 10,
     "intro": [
-     "<code>math.floor</code> بترجع العدد الصحيح اللي تحت، و<code>round</code> بتقرّب لأقرب عدد صحيح.",
-     "<code>random.random()</code> بترجع رقم من 0 لأقل من 1.",
-     "كل مستوى تداخل بيزوّد 4 مسافات."
+     "المكتبات بتوفر دوال جاهزة.",
+     "<code>math</code> فيها sqrt وfloor.",
+     "<code>random</code> فيها randint."
     ],
-    "example": "import math\nimport random\nprint(math.floor(3.9))\nprint(round(3.5))\nprint(random.random() < 1)",
-    "task": "اطبع نتيجة <code>math.floor(7.8)</code>",
+    "example": "import math\nprint(math.sqrt(25))\nprint(math.floor(4.9))",
+    "task": "اطبع الجذر التربيعي لـ 49.",
     "starter": "# اكتب الحل هنا\n",
     "mode": "output",
-    "expected": "7",
+    "expected": "7.0",
     "hints": [
-     "import math الأول.",
-     "import math\nprint(math.floor(7.8))"
+     "math.sqrt.",
+     "import math\nprint(math.sqrt(49))"
+    ]
+   },
+   {
+    "id": "pyr19b",
+    "ch": 19,
+    "title": "مراجعة import",
+    "dros": [
+     "مراجعة import"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "<code>import math</code> بتجيب المكتبة كلها.",
+     "بعدها بتستخدم <code>math.اسم_الدالة</code>.",
+     "الاستيراد لازم يكون قبل الاستخدام."
+    ],
+    "example": "import math\nprint(math.floor(7.8))\nprint(abs(-3))",
+    "task": "استخدم math عشان تطبع 2 أس 3 (pow).",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "8.0",
+    "hints": [
+     "math.pow(2, 3).",
+     "import math\nprint(math.pow(2, 3))"
+    ]
+   },
+   {
+    "id": "pyr19c",
+    "ch": 19,
+    "title": "مراجعة",
+    "dros": [
+     "مراجعة"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "الدوال الجاهزة بتسرّع الشغل.",
+     "كل مكتبة ليها دوالها.",
+     "import مرة واحدة في أول البرنامج."
+    ],
+    "example": "import math\nprint(math.sqrt(16))\nprint(round(3.6))",
+    "task": "اطبع تقريب 3.2 باستخدام round.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "3",
+    "hints": [
+     "round بتقرب.",
+     "print(round(3.2))"
     ]
    }
   ]
@@ -2648,29 +2769,101 @@ window.PY_UNITS = [
    {
     "id": "pyc23",
     "ch": 23,
-    "title": "جملة for والمصفوفة",
+    "title": "مراجعة معالجة التكرار",
     "dros": [
-     "مراجعة معالجة التكرار",
-     "التكرار باستخدام القوائم",
-     "تدرب على استخدام for والقوائم",
-     "مراجعة"
+     "مراجعة معالجة التكرار"
     ],
-    "emoji": "🏁",
+    "emoji": "📘",
     "lang": "python",
     "xp": 10,
     "intro": [
-     "عايز العناصر بس؟ <code>for x in list</code>. عايز الفهرس؟ <code>for i in range(len(list))</code>.",
-     "الاتنين بيلفوا نفس اللفات، والفرق في اللي بيوصلك في كل لفة.",
-     "المخطط الانسيابي بيتحول لكود سطر بسطر: كل قرار <code>if</code>، وكل مخرج <code>print</code>، وكل ما تنزل مستوى تزوّد 4 مسافات."
+     "الحلقة بتكرر سطور بعدد معروف.",
+     "<code>range</code> بتحدد العدد.",
+     "المتغير بيتغير في كل لفة."
     ],
-    "example": "names = [\"علي\", \"سارة\", \"محمود\"]\nfor n in names:\n    print(n)\nfor i in range(len(names)):\n    print(i)",
-    "task": "قائمة <code>[2, 4, 6]</code> — اطبع كل عنصر مضروب في 2، كل واحد في سطر",
+    "example": "for i in range(3):\n    print(\"مرة\")",
+    "task": "اطبع «مرة» 4 مرات باستخدام for.",
     "starter": "# اكتب الحل هنا\n",
     "mode": "output",
-    "expected": "4\n8\n12",
+    "expected": "مرة\nمرة\nمرة\nمرة",
     "hints": [
-     "for x in nums: ثم print(x * 2)",
-     "nums = [2, 4, 6]\nfor x in nums:\n    print(x * 2)"
+     "range(4).",
+     "for i in range(4):\n    print(\"مرة\")"
+    ]
+   },
+   {
+    "id": "pyr23b",
+    "ch": 23,
+    "title": "التكرار باستخدام القوائم",
+    "dros": [
+     "التكرار باستخدام القوائم"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "<code>for x in list</code> بيلف على العناصر.",
+     "مش محتاج range لو عايز القيم.",
+     "الطول مش لازم يكون معروف."
+    ],
+    "example": "fruits = [\"تفاح\", \"موز\"]\nfor f in fruits:\n    print(f)",
+    "task": "اطبع كل عنصر في [10, 20] في سطر.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "10\n20",
+    "hints": [
+     "for على القائمة.",
+     "nums = [10, 20]\nfor n in nums:\n    print(n)"
+    ]
+   },
+   {
+    "id": "pyr23c",
+    "ch": 23,
+    "title": "تدرب على استخدام for والقوائم",
+    "dros": [
+     "تدرب على استخدام for والقوائم"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "ممكن تجمع أو تعدل عناصر القائمة في الحلقة.",
+     "ممكن تفلتر بشرط.",
+     "النتيجة بتتجمع في متغير برة الحلقة."
+    ],
+    "example": "nums = [1, 2, 3]\ntotal = 0\nfor n in nums:\n    total = total + n\nprint(total)",
+    "task": "اجمع [5, 10, 15] واطبع الناتج.",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "30",
+    "hints": [
+     "المجموع 30.",
+     "nums = [5, 10, 15]\ntotal = 0\nfor n in nums:\n    total = total + n\nprint(total)"
+    ]
+   },
+   {
+    "id": "pyr23d",
+    "ch": 23,
+    "title": "مراجعة",
+    "dros": [
+     "مراجعة"
+    ],
+    "emoji": "📘",
+    "lang": "python",
+    "xp": 10,
+    "intro": [
+     "for بتشتغل على range والقوائم.",
+     "المسافات بتحدد اللي جوه الحلقة.",
+     "تقدر تدمج for مع if."
+    ],
+    "example": "nums = [2, 4, 6]\nfor n in nums:\n    if n > 3:\n        print(n)",
+    "task": "اطبع الأرقام الأكبر من 10 في [8, 12, 15].",
+    "starter": "# اكتب الحل هنا\n",
+    "mode": "output",
+    "expected": "12\n15",
+    "hints": [
+     "شرط جوه الحلقة.",
+     "nums = [8, 12, 15]\nfor n in nums:\n    if n > 10:\n        print(n)"
     ]
    }
   ]
