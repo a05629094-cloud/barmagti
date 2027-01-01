@@ -6,7 +6,7 @@
   var BANK = window.QUESTION_BANK || {};
   var TEACHER = "المهندس علي";
   var STUDENT = "فيو";
-  var OWL = '<img class="ls-owl" src="vio-avatar.png" alt="فيو">';
+  var OWL = '<img class="ls-owl" src="vio-read.png" alt="فيو">';
   var ALI = '<img class="ls-ali" src="ali-logo.png" alt="المهندس علي">';
 
   function esc(s) {
@@ -158,7 +158,7 @@
 
     /* 4 — هيا نجرّب */
     steps.push(
-      '<div class="ls-card"><h2 class="ls-h">هيا نجرّب!</h2>' +
+      '<div class="ls-card"><img class="ls-vio sm" src="vio-thumbsup.png" alt="فيو"><h2 class="ls-h">هيا نجرّب!</h2>' +
         '<div class="ls-sub">أدخل نفس البرنامج كما في الأسفل</div>' +
         '<div class="ls-code"><pre id="lsCode">' + esc(l.example || "") + '</pre><button class="btn small" id="lsCopy">نسخ النص</button></div>' +
         '<div class="ls-task">' + (l.task || "") + "</div>" +
@@ -172,7 +172,7 @@
 
     /* 5 — النقاط الأساسية */
     steps.push(
-      '<div class="ls-card"><h2 class="ls-h">تحقق من النقاط الأساسية</h2>' +
+      '<div class="ls-card"><img class="ls-vio sm" src="vio-idea.png" alt="فيو"><h2 class="ls-h">تحقق من النقاط الأساسية</h2>' +
         '<ul class="ls-objs">' + (l.intro || []).map(function (p) { return "<li>" + p + "</li>"; }).join("") + "</ul>" +
         '<button class="btn primary" id="lsGot">فهمت</button></div>'
     );
@@ -181,7 +181,7 @@
     var prev = found.index > 0 ? found.all[found.index - 1].lesson : null;
     var next = found.index + 1 < found.all.length ? found.all[found.index + 1].lesson : null;
     steps.push(
-      '<div class="ls-card"><h2 class="ls-h">خلصت الدرس ✅</h2>' +
+      '<div class="ls-card"><img class="ls-vio" src="vio-celebrate.png" alt="فيو"><h2 class="ls-h">خلصت الدرس ✅</h2>' +
         '<p class="muted">تقدر تراجع الدرس بالاختبار من صفحة الفصل، أو تكمل للدرس اللي بعده.</p>' +
         '<div class="ls-row">' +
           (prev ? '<button class="btn" data-open="' + prev.id + '">← الدرس السابق</button>' : "") +
