@@ -241,7 +241,7 @@ Object.assign(window.Q_LESSONS = window.Q_LESSONS || {}, {
 },
 {
 "w": "t",
-"x": "elif من غير شرط::elif لوحدها elif. SyntaxError محتاجة شرط زي if بالظبط."
+"x": "elif لوحدها من غير شرط: SyntaxError، لأنها محتاجة شرط زي if بالظبط."
 },
 {
 "w": "t",
@@ -422,7 +422,7 @@ Object.assign(window.Q_LESSONS = window.Q_LESSONS || {}, {
 },
 {
 "w": "t",
-"x": "True فـ، = 2> 3:شرط لوحده."
+"x": "شرط لوحده: 3 > 2 = True."
 },
 {
 "w": "t",
@@ -957,7 +957,7 @@ Object.assign(window.Q_LESSONS = window.Q_LESSONS || {}, {
 },
 {
 "w": "t",
-"x": "NameError مش موجودة أصلًا وبيطلع math،بتجيب مكتبة الرياضيات. من غير السطر ده import math."
+"x": "import math بتجيب مكتبة الرياضيات. من غير السطر ده math مش موجودة أصلًا وبيطلع NameError."
 },
 {
 "w": "t",
@@ -1174,7 +1174,7 @@ Object.assign(window.Q_LESSONS = window.Q_LESSONS || {}, {
 },
 {
 "w": "t",
-"x": "return وبتاخد قيم اسمها الوسائط، وبترجّع النتيجة بـ، def."
+"x": "def بتاخد قيم اسمها الوسائط، وبترجّع النتيجة بـ return."
 },
 {
 "w": "t",
@@ -1273,7 +1273,7 @@ Object.assign(window.Q_LESSONS = window.Q_LESSONS || {}, {
 },
 {
 "w": "t",
-"x": "total بتاخد وسيط واحد اسمه split3 دالة اسمها."
+"x": "دالة اسمها split3 بتاخد وسيط واحد اسمه total."
 },
 {
 "w": "t",
@@ -1418,7 +1418,7 @@ Object.assign(window.Q_LESSONS = window.Q_LESSONS || {}, {
 },
 {
 "w": "t",
-"x": "None الاتنين هيطلعوا، return."
+"x": "return من غير قيمة: الاتنين هيطلعوا None."
 },
 {
 "w": "t",
@@ -1442,7 +1442,7 @@ Object.assign(window.Q_LESSONS = window.Q_LESSONS || {}, {
 },
 {
 "w": "t",
-"x": "split3(900) بيطبع وصف الدالة نفسها، مش ناتجها. لازم print(split3):نداء الدالة من غير أقواس."
+"x": "نداء الدالة من غير أقواس: print(split3) بيطبع وصف الدالة نفسها، مش ناتجها. لازم split3(900)."
 },
 {
 "w": "t",
@@ -1642,7 +1642,7 @@ Object.assign(window.Q_LESSONS = window.Q_LESSONS || {}, {
 },
 {
 "w": "t",
-"x": "temp_list[4] بيجيب العنصر اللي فهرسه 4. عدّمن 0: 35 هو 0، 34 هو 1، 26 هو 2، 29 هو 3، 31 هو 4."
+"x": "temp_list[4] بيجيب العنصر اللي فهرسه 4. العدّ من 0: 35 هو 0، 34 هو 1، 26 هو 2، 29 هو 3، 31 هو 4."
 },
 {
 "w": "t",
@@ -1706,7 +1706,7 @@ Object.assign(window.Q_LESSONS = window.Q_LESSONS || {}, {
 },
 {
 "w": "t",
-"x": "len ا دايًم الأخير الفهرس . IndexError: list index out of range هتطلع temp_list[7] كتبت لو"
+"x": "لو كتبت temp_list[7] هتطلع IndexError: list index out of range، لأن آخر فهرس دايمًا len - 1."
 },
 {
 "w": "t",
@@ -2788,7 +2788,7 @@ Object.assign(window.Q_LESSONS = window.Q_LESSONS || {}, {
 },
 {
 "w": "t",
-"x": "green ثم blue ثم red:القائمة مش لازم تكون أرقام. هنا كل عنصر نص، والحلقة بتطبع كل واحد في سطر."
+"x": "القائمة مش لازم تكون أرقام. هنا كل عنصر نص، والحلقة بتطبع كل واحد في سطر: green ثم blue ثم red."
 },
 {
 "w": "t",
