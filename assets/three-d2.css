@@ -98,7 +98,8 @@ html.td3-hidden .td3b *{animation-play-state:paused!important}
 }
 
 /* صفحة الامتحان فاضية: التيرمنال والكارت في نص الشاشة */
-#page-exam.td3b-ex-empty{display:flex;flex-direction:column;min-height:calc(100vh - 78px)}
+/* .active مهمة: من غيرها القاعدة دي بتغلب .page{display:none} فصفحة الامتحان كانت بتظهر تحت كل الصفحات */
+#page-exam.td3b-ex-empty.active{display:flex;flex-direction:column;min-height:calc(100vh - 78px)}
 #page-exam.td3b-ex-empty .qx-top{flex:0 0 auto}
 #page-exam.td3b-ex-empty .td3b-strip.on-exam{margin-top:auto;margin-bottom:0}
 #page-exam.td3b-ex-empty .td3b-empty{margin-top:26px;margin-bottom:auto}
