@@ -196,9 +196,16 @@
     var homeStrip = home ? home.querySelector(".td3-strip.on-home") : null;
     var langsStrip = document.querySelector(".td3-strip.on-langs");
 
-    /* ١) الرئيسية: التيرمنال + فيو */
-    if (home && homeStrip && !homeStrip.querySelector(".td3b-term")) {
-      homeStrip.appendChild(terminal3d());
+    /* ١) الرئيسية: المحرر الذاتي + فيو */
+    if (homeStrip) {
+      var t = homeStrip.querySelector(".td3b-term");
+      if (t) t.parentNode.removeChild(t);
+      var ed = homeStrip.querySelector(".td3-editor");
+      if (!ed) {
+        /* لو المحرر اتحرك قبل كده، رجّعه */
+        var back = document.querySelector(".td3b-strip.on-exam .td3-editor");
+        if (back) homeStrip.insertBefore(back, homeStrip.firstChild);
+      }
       homeStrip.classList.add("pair");
     }
 
@@ -210,7 +217,6 @@
     /* ٣) محرر الأكواد: الكيبورد + الحشرة + بلوكات الكود */
     if (editorPage && !editorPage.querySelector(".td3b-strip.on-editor")) {
       placeOn(editorPage, "on-editor", [take(langsStrip, ".td3-kb"), bug3d(), take(langsStrip, ".td3-blocks")]);
-      if (langsStrip && !langsStrip.children.length) langsStrip.style.display = "none";
     }
 
     /* ٤) الكتب: الموبايل + الأصفار والواحدات */
@@ -223,20 +229,20 @@
       placeOn(certs, "on-certs", [lock3d()]);
     }
 
-    /* المحرر الذاتي (من الستة الأصلية) — صفحة الامتحان، عشان مفيش صفحة تزيد عن عنصرين */
+    /* ٦) صفحة الامتحان: التيرمنال + حالة فاضية واضحة */
     if (exam && !exam.querySelector(".td3b-strip.on-exam")) {
-      var edStrip = strip("on-exam", [take(homeStrip, ".td3-editor")]);
-      edStrip.appendChild(el("div", "td3b-cap", "محرر بيكتب الكود لوحده"));
+      var tStrip = strip("on-exam", [terminal3d()]);
+      tStrip.appendChild(el("div", "td3b-cap", "تيرمنال بيشغّل الكود لوحده"));
       var host = document.getElementById("examHost");
-      if (host && host.parentNode) host.parentNode.insertBefore(edStrip, host);
-      else exam.appendChild(edStrip);
+      if (host && host.parentNode) host.parentNode.insertBefore(tStrip, host);
+      else exam.appendChild(tStrip);
       if (host) {
         var hint = el("div", "td3b-empty", "مفيش امتحان مفتوح دلوقتي — افتح امتحان من صفحة الدروس.");
         host.parentNode.insertBefore(hint, host.nextSibling);
         var sync = function () {
           var empty = !host.children.length && !(host.textContent || "").trim();
           hint.style.display = empty ? "" : "none";
-          edStrip.style.display = empty ? "" : "none";
+          tStrip.style.display = empty ? "" : "none";
         };
         sync();
         if ("MutationObserver" in window) new MutationObserver(sync).observe(host, { childList: true, subtree: true, characterData: true });
